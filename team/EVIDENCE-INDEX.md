@@ -21,7 +21,7 @@ Every work PR includes:
 | fw01 | VM settings, NIC order, installer/version result | `<PENDING>`; previous reference VM had 512 MB and installer failure | `NOT RUN` |
 | Windows / AD | dcdiag, DNS/DHCP, GPO outputs | `<PENDING>` | `NOT RUN` |
 | Linux / Ansible | service versions, syntax/run output, handoff report | `<PENDING>` | `NOT RUN` |
-| Azure / IPsec | region/SKU/quota, cost, tunnel, immutability, deallocation | `<PENDING>` | `NOT RUN` |
+| Azure / IPsec | region/SKU/quota, cost, tunnel, immutability, deallocation | `spaincentral` / `Standard_D2s_v4` provisioned (`158.158.106.107`, `nilecarebkup561983` 365d WORM, Monitor alerts, `VM deallocated`); see `team/azure-resources.txt`; live IPsec tunnel & replica `<PENDING>` Gate 4 | `PARTIAL` |
 | Wazuh / Suricata | agent/alert dashboard and sanitised event summary | `<PENDING>` | `NOT RUN` |
 | Backup / restore | restore timestamps, integrity result, snapshot/object identifiers | `<PENDING>` | `NOT RUN` |
 

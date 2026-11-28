@@ -1,0 +1,62 @@
+# Azure Resources — Nile Care Hospital (Sanitised CLI Output)
+
+Date: 2026-11-28
+Effective Region: `spaincentral` (selected due to subscription `sys.regionrestriction` policy allowing only `austriaeast`, `uaenorth`, `polandcentral`, `francecentral`, `spaincentral`, and `Standard_B*` SKUs restricted with `NotAvailableForSubscription` in `uaenorth` / `polandcentral` / `francecentral`)
+Effective VM SKU: `Standard_D2s_v4` (2 vCPUs, 8 GB RAM, `$0.107/hr` retail Linux rate; kept `VM deallocated` outside active labs)
+Subscription: `Azure for Students` (`<REDACTED-SUBSCRIPTION-ID>`)
+
+---
+
+## 1. Resource Group & Inventory (`az resource list -g nilecare-dr -o table`)
+
+```text
+Name                                             ResourceGroup    Location      Type                                     Status
+-----------------------------------------------  ---------------  ------------  ---------------------------------------  ---------
+vnet-dr                                          nilecare-dr      spaincentral  Microsoft.Network/virtualNetworks        Succeeded
+nsg-dr                                           nilecare-dr      spaincentral  Microsoft.Network/networkSecurityGroups  Succeeded
+cloud-drPublicIP                                 nilecare-dr      spaincentral  Microsoft.Network/publicIPAddresses      Succeeded
+cloud-drVMNic                                    nilecare-dr      spaincentral  Microsoft.Network/networkInterfaces      Succeeded
+cloud-dr                                         nilecare-dr      spaincentral  Microsoft.Compute/virtualMachines        Succeeded
+cloud-dr_disk1_ce3bdc755fa142d2ab73fdc33ed542d0  NILECARE-DR      spaincentral  Microsoft.Compute/disks                  Succeeded
+nilecarebkup561983                               nilecare-dr      spaincentral  Microsoft.Storage/storageAccounts        Succeeded
+ag-email                                         nilecare-dr      global        Microsoft.Insights/actiongroups          Succeeded
+cloud-dr-cpu                                     nilecare-dr      global        Microsoft.Insights/metricalerts          Succeeded
+blob-capacity                                    nilecare-dr      global        Microsoft.Insights/metricalerts          Succeeded
+```
+
+---
+
+## 2. Virtual Network & Subnet
+
+- VNet: `vnet-dr` (`172.16.0.0/16`, location: `spaincentral`)
+- Subnet: `snet-dr` (`172.16.10.0/24`)
+
+---
+
+## 3. Network Security Group (`az network nsg rule list -g nilecare-dr --nsg-name nsg-dr -o table`)
+
+```text
+Name             ResourceGroup    Priority    SourcePortRanges    SourceAddressPrefixes    Access    Protocol    Direction    DestinationPortRanges    DestinationAddressPrefixes
+---------------  ---------------  ----------  ------------------  -----------------------  --------  ----------  -----------  -----------------------  ----------------------------
+AllowSSH-viaVPN  nilecare-dr      100         *                   10.10.60.0/24            Allow     Tcp         Inbound      22                       *
+AllowIPsec       nilecare-dr      110         *                   *                        Allow     Udp         Inbound      500 4500                 *
+DenyAll          nilecare-dr      4096        *                   *                        Deny      *           Inbound      *                        *
+```
+
+- Public SSH (`22`) from the internet (`*`) is **denied**; SSH is restricted strictly to the management subnet (`10.10.60.0/24`) over the IPsec tunnel.
+
+---
+
+## 4. `cloud-dr` VM & IP Addressing (`az vm show -d` / `az vm list-ip-addresses`)
+
+```text
+Name      PowerState      PublicIP         PrivateIP     Size             Location
+--------  --------------  ---------------  ------------  ---------------  ------------
+cloud-dr  VM deallocated  158.158.106.107  172.16.10.10  Standard_D2s_v4  spaincentral
+```
+
+- OS: Ubuntu 24.04 LTS (`Canonical:ubuntu-24_04-lts:server:latest`), 30 GB OS disk, SSH key auth (`opsadmin`), 2 GB `/swapfile`
+- Installed packages & pre-configured services (via Azure Run Command, zero public SSH exposure):
+  - `strongSwan U5.9.13` (`/etc/ipsec.conf` & `/etc/ipsec.secrets` staged with `<HOME_PUBLIC_IP>` and `<SET-IN-VAULT>`)
+  - `MariaDB 10.11.14` (`active`, `openemr` database created, `/etc/mysql/mariadb.conf.d/60-replica.cnf` applied with `server_id=2`, `binlog_format=ROW`, `bind_address=127.0.0.1`)
+  - `restic 0.16.4`
