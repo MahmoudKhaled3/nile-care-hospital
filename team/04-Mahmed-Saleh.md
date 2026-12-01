@@ -1,4 +1,4 @@
-# Mahmed Salh - Synthetic Data, Sources, Chapters 1-2, and Compliance Review
+# Mahmed Saleh - Synthetic Data, Sources, Chapters 1-2, and Compliance Review
 
 ابدأ بجدول مصادر قبل ما تنزّل الداتا. اكتب مين ناشر كل dataset، ترخيصه، واستخدامه بالظبط في EMR أو PACS. خلّي نص الفصول الرسمي بالإنجليزي.
 
