@@ -17,7 +17,7 @@ This is the supervisor-facing summary. Package states are `PENDING`, `IN PROGRES
 | Gate | State | Evidence / next action |
 |---|---|---|
 | Gate 1 - VMware networks and fw01 | `PARTIAL` | VMnet10 and VMnet16 screenshots exist outside this repository; verify VMnet12/13/14/15/17 read-only before sign-off. |
-| Gate 2 - Windows and AD | `<PENDING>` | Requires accepted Mahmoud Windows handoff and actual dcdiag/DNS/DHCP evidence. |
+| Gate 2 - Windows and AD | `PARTIAL` | DC01/DC02 promotion and AD replication were observed; DHCP failover is configured and Clinical lease observed; SYSVOL/NETLOGON and DFSR State 4 observed. Client DNS/GPO, Admin/Guest lease and failover takeover, share/ACL reconciliation, AppLocker enforcement and backup/restore evidence remain open. |
 | Gate 3 - Linux base and Ansible | `<PENDING>` | Requires Youssef handoff and Shaker's base siem01 handoff. |
 | Gate 4 - Azure and IPsec | `<PENDING>` | Requires Iprahim cloud evidence and Youssef replication prerequisites. |
 | Gate 5 - Wazuh and integrated monitoring | `<PENDING>` | Requires Shaker's Wazuh evidence with Mahmoud's Suricata/pfSense inputs. |
