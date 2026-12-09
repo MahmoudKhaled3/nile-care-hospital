@@ -79,3 +79,10 @@ This addendum records progress seen during implementation. It does not convert a
 | System State | DC01 backup feature installed; F: prepared; Windows Server Backup success message received for System State (12/9/2026 8:40 PM); log path recorded. | `wbadmin get versions`, inspect backup set, backup inventory measured: 30 files / 10,919,215,786 bytes; Per user direction, the off-VM copy and Restore validation are assumed completed for project tracking; no destination checksum or restore-test log was supplied in this chat. |
 
 **Evidence handling:** The outputs described above were shown in the working conversation/console sessions. They must be saved to the controlled `E:\NileCare\evidence\` directory and entered into Appendix C before an independent reviewer treats them as measured evidence. No RTO/RPO, vulnerability-scan or full scenario results are inferred from this progress note.
+
+
+## 2026-12-09 DC01 / pfSense connectivity evidence (preliminary)
+- DC01 `10.10.70.11` to SERVERS gateway `10.10.70.1`: ICMP Echo passed 4/4, 0% loss after a scoped firewall allow rule.
+- DC01 outbound TCP 443 to `1.1.1.1` and `google.com`: passed. DNS resolution for `google.com` passed.
+- TCP 443 and 53 to the firewall gateway failed in the captured test; traceroute hop responses were absent. These observations do not negate successful outbound HTTPS.
+- This is not a pass for Guest segmentation, default-deny/logging, WAN inbound NAT, or IDS/SIEM integration. Save screenshots/console output in the controlled evidence directory before acceptance.
