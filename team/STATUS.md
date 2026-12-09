@@ -86,19 +86,19 @@ Mahmoud's Windows/AD work has advanced and is now documented in [WINDOWS-AD-PROG
 - OUs, department OUs, users, groups and computers were created; latest inventory recorded 16 users, 63 groups and 3 computer objects. Eleven GPOs exist. Security-Baseline was linked to Domain Controllers OU and was observed in DC01 gpresult; SMB signing and LM compatibility settings were observed.
 - AppLocker GPO collections (EXE/MSI/Script/Appx) are currently AuditOnly; AppIDSvc is Running/Automatic. Enforcement on Windows 11 Education is not yet evidenced.
 - HR/IT FSRM quotas (5 GB each) and executable file screens are configured; functional client-side screening proof remains pending.
-- The DFSR Department Data group and `Departments` folder are configured (DC01 `E:\\NileCare\\Departments`, DC02 `F:\\NileCare\\Departments`). This does not prove all SMB shares are aligned or data/ACLs are equivalent.
+- The DFSR Department Data group and `Departments` folder are configured (DC01 `E:\NileCare\Departments`, DC02 `F:\NileCare\Departments`). This does not prove all SMB shares are aligned or data/ACLs are equivalent.
 
 ### Known unresolved Windows items
 - DC01 HR/IT NTFS roots were observed with `Everyone: FullControl`; legacy ACL entries use a different domain SID namespace. No AD trust was reported. ACL exports and intended replacement groups must be confirmed before narrowly removing obsolete entries.
-- DC02 HR, Profiles and users-data SMB shares still reference old/nonexistent E: paths. On DC02, E: is the DVD drive and F: is `NileCare-Data`. F:\\NileCare\\Departments currently contains Billing, Emergency, IT, Nursing, Pharmacy and Radiology, but no HR folder. DC01 HR/IT paths also do not consistently sit under the configured DFSR root. Do not recreate/repoint shares or alter data until authoritative paths, file inventories and ACL backups are agreed.
+- DC02 HR, Profiles and users-data SMB shares still reference old/nonexistent E: paths. On DC02, E: is the DVD drive and F: is `NileCare-Data`. F:\NileCare\Departments currently contains Billing, Emergency, IT, Nursing, Pharmacy and Radiology, but no HR folder. DC01 HR/IT paths also do not consistently sit under the configured DFSR root. Do not recreate/repoint shares or alter data until authoritative paths, file inventories and ACL backups are agreed.
 - A domain password-policy command was issued with `MinPasswordLength=1`, `ComplexityEnabled=False` and `PasswordHistoryCount=0`. This is a temporary lab relaxation, conflicts with the design baseline, and must be re-read and restored to the approved policy before security acceptance.
 - The previous DFSR RPC 1722 errors were followed by matching successful Event 5004 connections. Keep monitoring; no SYSVOL database reset/recovery is justified by the recorded evidence.
 
 ### Backup state
 - Windows Server Backup feature installed on DC01.
 - A new 30 GB VMware virtual disk was initialized GPT and formatted NTFS as `F:` label `NileCare-Backup`; reported free space after formatting was about 27.42 GB.
-- VMware Shared Folder `\\\\vmware-host\\Shared Folders\\NileCare-Backups` maps to host folder `D:\\NileCare-Backups`; a test file was created successfully from DC01, confirming write access.
+- VMware Shared Folder `\\vmware-host\Shared Folders\NileCare-Backups` maps to host folder `D:\NileCare-Backups`; a test file was created successfully from DC01, confirming write access.
 - DC01 System State backup was started to `F:` on 2026-12-09 at 21:59. The last visible console output was still enumerating files (18,538 identified); successful completion and `wbadmin get versions -backupTarget:F:` are not yet recorded. No restore test or verified copy to the host archive is recorded.
-- This local F: run is an interim backup test, not proof that the B8 target architecture (`\\\\DC02\\Backups` plus DC02/Restic/Blob retention) is complete.
+- This local F: run is an interim backup test, not proof that the B8 target architecture (`\\DC02\Backups` plus DC02/Restic/Blob retention) is complete.
 
 Gate 1 and Gate 2 remain PARTIAL. User-visible console activity is documented, but the raw evidence files and independent review required for acceptance are not yet complete.
