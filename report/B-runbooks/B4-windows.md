@@ -250,3 +250,48 @@ New-GPLink -Name "Update-Deferral" -Target "OU=Servers,OU=NileCare,DC=nilecare,D
 | dcdiag-dc01.txt / repadmin-replsummary.png | replication health | §4.6 |
 
 **Power policy:** dc02 and win-client off after this chapter; snapshot `dc02-baseline`, `win-client-baseline` (single baseline snapshot each, per A §5 policy).
+
+
+---
+
+## 11. Implementation progress addendum — 2026-12-09 (DC01/DC02)
+
+This addendum records the lab state observed in Mahmoud's console sessions. The procedures above remain the target runbook; documented deviations and unresolved issues must be reconciled before Gate 2 acceptance.
+
+### Domain and server roles
+- Domain: `nilecare.local`, NetBIOS `NILECARE`.
+- DC01: Windows Server 2025, `10.10.70.11/24`, gateway `10.10.70.1`; PDC and all FSMO roles. AD DS, DNS and DHCP roles installed.
+- DC02: `10.10.70.12/24`; additional domain controller, DNS and Global Catalog. DHCP service is authorised.
+- DC01 DNS forwarders: `1.1.1.1` and `9.9.9.9`.
+- Directory inventory from the final audit: 16 users, 63 groups and 3 computer objects. The NileCare OU tree, department OUs and service/group structure were created.
+- Eleven GPOs were present: Default Domain Policy, Default Domain Controllers Policy, Security-Baseline, Lock-Screen-5min, RPC-Restrict, Update-Deferral, Drive-Mapping-Dept, Block-USB, AppLocker, Windows-Firewall and RDP-Restrict. Security-Baseline was additionally linked to the Domain Controllers OU and appeared in DC01 gpresult. Drive-Mapping-Dept exists, but drive-map preference items were previously found missing.
+- Observed Security-Baseline values included LM Compatibility Level 5 and SMB signing required for both server and workstation settings.
+- AppLocker EXE/MSI/Script/Appx collections are AuditOnly. AppIDSvc was Running/Automatic. This is audit configuration, not proof of enforcement on Windows 11 Education.
+- A password-policy command was issued with minimum length 1, complexity disabled and password history 0. Verify the current result and restore the approved policy baseline before acceptance.
+
+### DHCP, relay and failover
+- Active DHCP scopes: Clinical `10.10.10.100-10.10.10.200`, Admin `10.10.20.100-10.10.20.200`, Guest `10.10.50.50-10.10.50.250`. The legacy `192.168.1.0/24` scope is inactive.
+- Both DC01 and DC02 are authorised DHCP servers.
+- `NileCare-DHCP-Failover` is LoadBalance 50/50, State `Normal`, with the three scopes assigned.
+- pfSense DHCP Relay is configured for CLINICAL, ADMIN and GUEST with DC01/DC02 destinations.
+- A Clinical client obtained `10.10.10.150/24`, gateway `10.10.10.1`, DNS `10.10.70.11` and `10.10.70.12`, suffix `nilecare.local`, from DHCP Server `10.10.70.12`. Admin/Guest leases and controlled failover takeover remain to be evidenced.
+
+### Replication and directory health
+- Latest `repadmin /replsummary` showed zero failures across five naming contexts. DC01 and DC02 are both Global Catalog servers.
+- SYSVOL and NETLOGON are published on both DCs. DC02 Event 4604 records initial SYSVOL sync.
+- DFSR State 4 was observed for SYSVOL and `NileCare-Department-Data / Departments` on both DCs. DC02 Events 2212/2214 record recovery after an unexpected shutdown.
+- DC01 Event 5008 reported RPC 1722 to DC02 for the two replication groups at 17:59. Matching Event 5004 successful inbound connections were recorded at 18:25. SYSVOL backlog checks in both directions returned no entries/errors; retain raw output or capture explicit numeric counts if required.
+- These checks support recovered/healthy replication at the time observed; they do not establish all departmental SMB shares are aligned.
+
+### Shares, NTFS permissions and FSRM
+- FSRM quotas are configured at 5 GB for HR and IT; executable file screens are configured. Harmless client-side block/event verification remains pending.
+- DC01 HR and IT shares point to legacy paths under `E:\Departments`. DC01 HR/IT NTFS roots showed `Everyone: FullControl`; legacy ACL SIDs use a different domain SID namespace than current `nilecare.local`. `Get-ADTrust -Filter *` returned no trusts. Export the ACLs and confirm replacement groups before changing them.
+- DC02 E: is the DVD drive; F: is the healthy `NileCare-Data` volume. DC02 HR, Profiles and users-data share definitions still point to old E: paths that do not exist on DC02.
+- DC02 `F:\NileCare\Departments` currently contains Billing, Emergency, IT, Nursing, Pharmacy and Radiology; HR is absent. On DC01, HR/IT share paths do not consistently sit beneath `E:\NileCare\Departments`. Department content parity and NTFS effective access are not proven.
+- The only narrow ACL recovery performed was on DC01 `E:\Departments\IT\New folder` and its test file; the empty test file hash then succeeded. No department-wide ACL remediation or share repointing has been performed. Do not move data or recreate/repoint shares until authoritative locations, content manifests and ACL backups are agreed.
+
+### Backup preparation
+- Windows Server Backup feature installed on DC01.
+- New 30 GB VMware virtual disk prepared as GPT/NTFS `F:\NileCare-Backup` with about 27.42 GB free after formatting.
+- VMware Shared Folder `\\vmware-host\Shared Folders\NileCare-Backups` maps to host `D:\NileCare-Backups`; a test file was successfully created from DC01.
+- System State backup to F: started at 21:59 on 2026-12-09. The last visible console output was still identifying files (18,538 identified); successful completion, `wbadmin get versions` and restore are pending. B8's intended DC02/Restic/Blob chain is not yet complete.

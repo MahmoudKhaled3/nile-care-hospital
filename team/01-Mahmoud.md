@@ -6,6 +6,18 @@
 
 Own the final working environment on your laptop and connect every member's output into one reproducible project. You are the technical sign-off owner, not the only person who writes every file.
 
+## Implementation progress recorded on 2026-12-09
+
+The current execution state is maintained in [HANDOFF-Mahmoud-Progress-2026-12-09.md](HANDOFF-Mahmoud-Progress-2026-12-09.md) and [WINDOWS-AD-PROGRESS-2026-12-09.md](WINDOWS-AD-PROGRESS-2026-12-09.md).
+
+- **fw01:** pfSense CE 2.9.2-RELEASE reported installed; eight interface gateways, MGMT WebGUI, DNS Resolver/overrides, DHCP Relay and initial aliases/rules configured. Firewall functional checks and final-laptop VMnet evidence remain open.
+- **DC01/DC02:** domain `nilecare.local`; DC01 `10.10.70.11` is PDC/FSMO holder; DC02 `10.10.70.12` is additional DNS/GC DC. AD replication showed 0 failures across five naming contexts. DHCP failover is configured and Normal; Clinical lease observed.
+- **Directory/policy:** OU/group/user inventory and 11 GPOs created. Security-Baseline was linked to Domain Controllers OU. AppLocker is AuditOnly; do not describe it as enforced yet.
+- **File services:** HR/IT FSRM 5 GB quotas and executable file screens configured. DFSR Department Data is State 4 on both DCs, but SMB share path/content/ACL parity remains unresolved. DC01 HR/IT NTFS roots showed Everyone FullControl and legacy SID entries; DC02 HR/Profiles/users-data shares point to missing E: paths.
+- **Backup:** Windows Server Backup installed; new DC01 F: disk prepared; System State run started. Completion, off-host archive copy and restore are pending.
+
+The domain password policy was temporarily relaxed by command (minimum length 1, complexity disabled, history 0); verify and restore the approved design baseline before security acceptance. Gate 1 and Gate 2 remain PARTIAL.
+
 ## Primary work
 
 1. Gate 1: verify the remaining VMnets read-only, correct the fw01 VM to the approved target, install pfSense through B0 §3 or the documented fallback, assign interfaces in NIC order, and record exact pfSense version.

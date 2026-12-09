@@ -1,74 +1,77 @@
 # HANDOFF-Mahmoud — Progress Update
 
 **Date:** 2026-12-09  
-**Branch:** work/mahmoud-progress-handoff-2026-12-09  
+**Branch:** `work/mahmoud-windows-ad-progress-2026-12-09`  
 **Project:** Nile Care Hospital  
-**Status convention:** Reported work is distinguished from work verified by final-lab evidence. This handoff records only the progress described by Mahmoud; it does not replace the required screenshots, command outputs, or final-laptop revalidation.
+**Owner:** Mahmoud  
+**State:** PARTIAL / IN PROGRESS  
+**Evidence convention:** This handoff separates configured/reported work, directly observed command results, and acceptance evidence. Console output in the conversation is not treated as a committed evidence artifact until saved under the controlled evidence folder and reviewed.
 
-## Progress reported by Mahmoud
+## 1. Completed or configured work
 
-| Work package | Reported status | Evidence / acceptance status |
+| Area | Work completed / observed | Current evidence level |
 |---|---|---|
-| VMware lab networks for WAN, VLANs 10/20/30/40/50/60/70 | Configured | Recheck on Mahmoud's final laptop; attach Virtual Network Editor screenshots |
-| fw01 / pfSense installation | Installed; version reported as pfSense 2.9.2-RELEASE | Capture installed version and VM settings on final laptop |
-| fw01 interfaces and gateway addresses | Eight adapters assigned; VLAN gateway addresses configured; WebGUI reachable from MGMT | Attach interface map and test evidence |
-| Firewall aliases and interface rules | Initial aliases/rules created | Ordering, source/destination, logging and functional tests remain to be reviewed |
-| dc01 | VM created; name, address 10.10.70.11/24, gateway and domain DNS suffix configured; AD DS/DNS/DHCP roles installed; DNS forwarders set; DHCP authorization reported | Capture current role/domain health, dcdiag, DNS resolution and DHCP output |
-| dc02 | VM created | Promotion, DNS, replication, shares and backup remain unverified |
-| DHCP scopes | Clinical, Admin and Guest scopes created; old 192.168.1.0 scope disabled | Test relay/leases and attach evidence |
-| pfSense DNS Resolver | Enabled; host overrides added for emr01, pacs01 and portal01 | Confirm domain override and DNS resolution from intended clients |
+| VMware networks | VMnets for WAN and VLANs 10/20/30/40/50/60/70 reported configured. VMnet10 and VMnet16 screenshots existed from the earlier reference host; remaining network screenshots/read-only checks on the final laptop still pending. | PARTIAL / STAGED |
+| fw01 / pfSense | pfSense CE installed; version reported as 2.9.2-RELEASE. Eight interfaces assigned with approved gateway addresses. MGMT WebGUI reachability reported. | Configured / evidence capture pending |
+| pfSense services | DNS Resolver enabled; forwarders 1.1.1.1/9.9.9.9; domain override for nilecare.local to DC01; host overrides reported for emr01, pacs01 and portal01. DHCP Relay configured for CLINICAL, ADMIN and GUEST with DC01/DC02 destinations. | Configured; only Clinical lease independently observed |
+| pfSense policy | Initial aliases and interface firewall rules created. Rule ordering, logging, Guest isolation, default-deny, WAN NAT/443 and IDS/syslog integration still require review and functional evidence. | PARTIAL |
+| DC01 | Windows Server 2025, name DC01, static 10.10.70.11/24, gateway 10.10.70.1. AD DS, DNS and DHCP installed. Domain nilecare.local / NILECARE. DC01 is PDC and holds FSMO roles. DNS forwarders 1.1.1.1/9.9.9.9. | Configured / command output observed |
+| DC02 | Additional DC at 10.10.70.12/24, DNS and Global Catalog. Both DCs participate in AD replication and DHCP authorization/failover. | Configured / command output observed |
+| AD objects and GPOs | NileCare OU structure, department OUs, users, groups and computer objects created. Final inventory recorded 16 users, 63 groups, 3 computers. Eleven GPOs exist. Security-Baseline was linked to Domain Controllers OU and appeared in DC01 gpresult. | Configured; client policy tests pending |
+| AD replication | Latest repadmin summary showed 0 failures across five naming contexts. SYSVOL/NETLOGON present on both DCs. | Observed |
+| DHCP | Clinical/Admin/Guest scopes active; legacy 192.168.1.0/24 scope inactive. Both DCs authorised. NileCare-DHCP-Failover LoadBalance 50/50, State Normal. Clinical client received 10.10.10.150/24, DNS .11/.12, gateway .1, DHCP Server 10.10.70.12. | Clinical lease observed; failover takeover/Admin/Guest client checks pending |
+| DFSR | Department Data group / Departments membership configured DC01 E:\NileCare\Departments and DC02 F:\NileCare\Departments. Both DCs report State 4 for SYSVOL and Department Data. DC02 initial SYSVOL sync Event 4604; recovery Events 2212/2214. DC01 5008 RPC 1722 events at 17:59 were followed by matching successful Event 5004 connections at 18:25. | Observed; share-to-root/content/ACL alignment not accepted |
+| FSRM | HR and IT quotas set to 5 GB; executable file screens configured. | Configuration observed; functional test pending |
+| AppLocker | GPO policy collections EXE/MSI/Script/Appx set AuditOnly; AppIDSvc Running/Automatic. | Audit configuration only; enforcement not proven |
+| Backup preparation | Windows Server Backup feature installed. New 30 GB DC01 VMDK prepared as GPT/NTFS F: label NileCare-Backup. VMware shared folder to host D:\NileCare-Backups tested writable from DC01. System State backup started at 21:59 on 2026-12-09. | In progress; completion/version and restore pending |
 
-## Remaining work owned by Mahmoud
+## 2. Known issues and risks
 
-### Gate 1 — validate network and pfSense
+1. **Password policy:** A command was issued setting MinPasswordLength=1, ComplexityEnabled=False and PasswordHistoryCount=0. This relaxes security and conflicts with the design baseline. Re-read current policy and restore approved settings before acceptance.
+2. **SMB/NTFS permissions:** DC01 HR/IT NTFS roots showed Everyone: FullControl. Legacy ACL SIDs use a different domain SID namespace; no AD trust was reported. Export ACLs and define current replacement groups before narrow cleanup. HR group was not present in the observed group inventory.
+3. **Share paths / DFSR:** DC02 HR, Profiles and users-data shares refer to old E: locations that do not exist on DC02 (E: is the DVD drive; F: is NileCare-Data). DC02 F:\NileCare\Departments contains Billing, Emergency, IT, Nursing, Pharmacy and Radiology, but not HR. DC01 HR/IT shares are not consistently under its DFSR root. Do not repoint shares or move data until authoritative paths and content manifests are agreed.
+4. **DFSR evidence:** State 4 and empty/no-output backlog checks are encouraging, but are not proof that each SMB share's contents and permissions match.
+5. **AppLocker:** AuditOnly is not enforcement. Complete the allow rules and test on Windows 11 Education before recording enforcement.
+6. **Backup:** Last visible wbadmin output stopped during file enumeration. No successful version listing or restore test has been captured. Local F: is an interim destination; B8 expects DC01 -> `\DC02\Backups`, then DC02 Restic -> Azure Blob.
 
-1. Reconcile VMnet8 and VMnet10/12/13/14/15/16/17 on the final laptop with Deliverable A.
-2. Confirm fw01 target settings: 1 GB RAM, 16 GB disk, BIOS, eight NICs in the approved order.
-3. Review each firewall rule and alias against A. Specifically inspect Clinical rule order, Medical default-deny source and PACS01 syslog source, MGMT default-deny behavior while retaining Anti-Lockout, Guest DNS/NTP behavior, and logging on deny rules.
-4. Verify whether the designed WAN TCP 443 forward to 10.10.40.10:443 is required and correctly restricted; do not claim it works without a test.
-5. Confirm DHCP relay for Clinical/Admin/Guest and collect actual leases.
-6. Test Guest internet access and a logged deny to the Servers VLAN. Save screenshots and logs.
-7. Record pfSense version, interface assignments, redacted configuration export, and gate status.
+## 3. Gate status and next actions
 
-### Gate 2 — finish Windows
+### Gate 1 — VMware / pfSense (PARTIAL)
+- Verify VMnet8 and VMnet10/12/13/14/15/16/17 read-only on the final laptop; capture screenshots.
+- Capture fw01 VM settings, interface overview, exact version and redacted config export.
+- Review aliases, interface rule order, source/destination, logging and anti-lockout.
+- Test MGMT access, Guest DNS/HTTPS, logged Guest-to-Servers deny, and only then mark the relevant acceptance items.
+- Verify required WAN NAT/443 behaviour and Suricata/syslog path; do not assume from configured rules.
 
-1. Check the current dc01 domain/forest state; complete the domain promotion if not already done.
-2. Complete DNS zones and validate local and external resolution.
-3. Verify the three DHCP scopes, relay, reservations and actual leases. Add 10.10.70.12 as DNS only after dc02 is promoted and verified as a DNS server.
-4. Finish OUs, groups and synthetic test users; document and resolve the reported ADIdentityNotFoundException.
-5. Configure and verify the approved GPOs, including security baseline, lock screen, removable storage, drive mapping, Windows Firewall, RDP/RPC restrictions and staged update deferral.
-6. Promote existing dc02 as a secondary domain controller; verify with repadmin and dcdiag.
-7. Configure file shares, SMB/NTFS permissions and FSRM on dc02. Use only the harmless empty-file screening test described in B4.
-8. Build/join win-client (Windows 11 Education), confirm its real MAC reservation, and verify domain login/GPO/AppLocker enforcement. Audit-mode evidence is not enforcement evidence.
-9. Configure Windows System State backup and perform the agreed restore validation.
+### Gate 2 — Windows / AD (PARTIAL)
+- Capture fresh repadmin, dcdiag, DNS and DHCP outputs from both DCs and a joined client.
+- Test Admin and Guest DHCP leases plus controlled DHCP failover takeover; Clinical lease is already observed.
+- Reconcile DC01/DC02 HR/IT/department share paths with the Department DFSR roots; create a fail-closed file manifest and compare hashes.
+- Export current SMB/NTFS ACLs, resolve old SID entries, define GRP-HR (or approved replacement) and least-privilege ACLs; back up ACLs before making changes.
+- Verify Drive-Mapping-Dept preference items; test Lock Screen, USB, RDP/RPC, firewall and update deferral from the target client.
+- Keep AppLocker AuditOnly until default/allow rules are complete and enforcement test succeeds on Windows 11 Education.
+- Run harmless FSRM screening test and capture event/log evidence.
+- Reconcile the weak password policy override with the approved design baseline.
 
-### Integration after team dependencies are ready
+### Windows backup / Gate 6 (IN PROGRESS)
+- Check System State backup completion with `wbadmin get versions -backupTarget:F:`.
+- Preserve the complete successful backup set and copy it to the host archive only after completion.
+- Implement the final B8 DC02/Restic/Blob path; the local F: test does not replace it.
+- Perform and document a controlled restore validation before Gate 6 acceptance.
 
-- Configure the pfSense side of IPsec with Iprahim and Youssef using approved endpoint/selectors. Never put a PSK or private key in GitHub or chat.
-- Permit only the approved cloud-dr-to-emr01 TCP 3306 direction and verify the replication wire test with the service owners.
-- Coordinate Windows and pfSense/Suricata agent and event checks with Shaker during Gate 5.
-- Complete Gate 6 and final-lab rehearsal with the relevant owners. Keep concurrent VM RAM at or below 10.5 GB.
-- Create the final integration status and technical sign-off only after actual evidence is reviewed.
+### Later integration
+- Gate 4: pfSense IPsec side with Iprahim; only approved cloud-dr -> emr01 TCP 3306 direction. Never place PSKs/private keys in GitHub.
+- Gate 5: integrate Shaker's siem01/Wazuh agents and pfSense/Suricata/Windows event flow.
+- Gate 6: coordinate Windows/pfSense, Linux/database, Blob and Wazuh configuration recovery with the owners.
 
-## Evidence checklist
+## 4. Evidence to save under controlled local storage
 
-| Evidence | Status |
-|---|---|
-| VMware VMnet screenshots from final laptop | PENDING |
-| fw01 VM settings and interface assignment screenshot | PENDING |
-| pfSense version and redacted configuration export | PENDING |
-| DHCP relay, leases, Guest allowed/denied test logs | PENDING |
-| dcdiag and DNS validation output | PENDING |
-| OUs/groups/users and GPO/gpresult evidence | PENDING |
-| AppLocker enforced block evidence from Windows 11 Education | PENDING |
-| dc02 replication, shares, FSRM evidence | PENDING |
-| Windows System State backup and restore evidence | PENDING |
-| pfSense IPsec status and cloud-to-EMR TCP 3306 test | PENDING |
-| Final-laptop integration status and gate log | PENDING |
+- `vmnet-network-editor.png`, `fw01-interface-assignments.png`, `fw01-version.png`, redacted pfSense export, interface rule screenshots and `fw-default-deny-log.png`.
+- `repadmin-replsummary.txt`, `repadmin-showrepl.txt`, `dcdiag-dc01.txt`, `dcdiag-dc02.txt`, domain-client DNS and DHCP output.
+- DHCP Relay screenshot plus Clinical lease output; later Admin/Guest leases and failover test output.
+- OU/group/user export; `gpresult` from the joined client; GPO report; AppLocker audit/enforcement event proof.
+- DFSR group membership, explicit backlog counts, share-path inventory, fail-closed hash manifests and ACL exports.
+- FSRM quota/file-screen settings and harmless test event.
+- `wbadmin` success/version output, archive-copy inventory and restore validation log.
 
-## Safety and reporting
-
-- Never include passwords, PSKs, private keys, storage keys, or real patient data in this repository.
-- Staging work remains STAGED until reproduced on Mahmoud's final laptop.
-- Use DONE/PASS only when the required command output or screenshot exists and has been reviewed.
-- Preserve unresolved issues and measured fields as PENDING; do not invent results.
+**Acceptance statement:** Gate 1 and Gate 2 remain PARTIAL. Configured services and observed command results are documented, but final-laptop evidence capture, client functional tests, share/ACL reconciliation, and backup/restore validation are not complete. No gate is marked PASS by this handoff.

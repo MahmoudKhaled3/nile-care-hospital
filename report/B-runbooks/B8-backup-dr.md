@@ -163,3 +163,27 @@ RTO = T1 − T0 (placeholder until executed). Failback: reverse `CHANGE REPLICAT
 | restore-verify.png | row counts after scenario-8 restore | §8.2 |
 
 **Reminder:** measured RTO/RPO stay placeholders until Deliverable C scenarios run — never pre-fill them.
+
+
+---
+
+## 8. Windows backup implementation progress — 2026-12-09
+
+### Completed preparation
+- `Windows-Server-Backup` feature and management tools are installed on DC01.
+- A new 30 GB VMware virtual disk was added to DC01, checked as a blank RAW VMware disk, initialized GPT and formatted NTFS as drive `F:` with label `NileCare-Backup`. Reported remaining capacity immediately after formatting: approximately 27.42 GB.
+- VMware Shared Folder `\\vmware-host\Shared Folders\NileCare-Backups` is exposed inside DC01. It maps to the host folder `D:\NileCare-Backups`; creating a test file from DC01 succeeded, confirming write access.
+
+### Current System State run
+- Command started on DC01 at 2026-12-09 21:59:
+  ```powershell
+  & "$env:windir\System32\wbadmin.exe" start systemstatebackup -backuptarget:F: -quiet
+  ```
+- The last console output supplied to the review was still enumerating the system-state files and had reached 18,538 identified files. The transcript does not yet show the final success/failure message.
+- Required next evidence: `wbadmin get versions -backupTarget:F:`, success message, backup size/inventory and a controlled restore validation. Until those exist, System State backup is **IN PROGRESS**, not DONE.
+
+### Design deviation / relationship to the approved B8 chain
+- The B8 design above specifies DC01 System State to `\DC02\Backups`, followed by DC02 Restic protection of `D:\Shares` and `D:\Backups` to Azure Blob.
+- The current run uses a new local F: disk as an interim destination. It does **not** yet implement the final DC02/Restic/Blob chain and does not prove an off-host backup.
+- The host shared folder write test proves file transfer access only. Copying an archive is not a restore test and does not replace the wbadmin version/catalog and restore checks.
+- Do not label Gate 6 accepted until the Windows, database, pfSense, Wazuh and Blob restore paths have measured evidence and the final-lab restore rehearsal is complete.
