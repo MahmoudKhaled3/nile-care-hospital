@@ -64,3 +64,6 @@ Mahmoud's Windows/AD work has advanced and is now documented in [WINDOWS-AD-PROG
 
 
 **IT test-folder ACL recovery (2026-12-09):** On DC01, ownership and BUILTIN\Administrators FullControl were restored only on `E:\Departments\IT\New folder` and its child file. Hashing now succeeds; the file is empty (SHA256 `E3B0...`). This validates access to the test file only; no department-wide ACL changes made.
+
+
+**Legacy ACL SID finding (2026-12-09):** Current domain SID is `S-1-5-21-444392738-327717261-363463681`, while old HR/IT ACL entries use `S-1-5-21-35511398-2390285471-4228557215`. The old `...-500` object is not found in the current domain. Check for any trust to the old SID namespace before removing those ACEs; then replace only with current intended department groups.
