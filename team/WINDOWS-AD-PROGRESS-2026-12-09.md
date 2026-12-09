@@ -134,3 +134,6 @@ Read-only `Get-SmbShare` / `Get-SmbShareAccess` and `Get-Acl` output was collect
 
 
 **Correction from DC02 console screenshot (2026-12-09):** The apparent E: zero-size/no-filesystem entry is the DVD drive, not a failed data disk. File Explorer shows `E:` as DVD Drive and `F:` as `NileCare-Data` with approximately 9.41 GB free. The data volume is mounted and usable. The three SMB shares `HR`, `Profiles`, and `users data` still point to old/nonexistent E: paths; determine intended target directories on F: before updating their share paths. Do not diagnose this as disk failure or alter the volume.
+
+
+**DC02 F: directory inventory (2026-12-09):** `F:\` contains `F:\NileCare\Departments`; its current child directories are Billing, DfsrPrivate, Emergency, IT, Nursing, Pharmacy, and Radiology. There is no HR directory under this root, and there are no `F:\Profiles` or `F:\users data` folders. DC02 SMB shares HR, Profiles, and users data still point at unavailable E: paths. Do not repoint/create these shares until DFSR membership and the intended data ownership/hosting design are confirmed. Existing department paths on F: for Billing/Emergency/IT/Nursing/Pharmacy/Radiology are present.
