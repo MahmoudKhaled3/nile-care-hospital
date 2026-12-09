@@ -198,7 +198,7 @@ Read-only `Get-SmbShare` / `Get-SmbShareAccess` and `Get-Acl` output was collect
 - Windows Server Backup feature installed on DC01.
 - New local 30 GB VMDK prepared as GPT/NTFS `F:\NileCare-Backup`; about 27.42 GB remained after formatting.
 - VMware Shared Folder `\\vmware-host\Shared Folders\NileCare-Backups` maps to host `D:\NileCare-Backups`; creating a test file from DC01 succeeded.
-- `wbadmin start systemstatebackup -backuptarget:F: -quiet` started at 21:59 on 2026-12-09. The last visible terminal output was enumerating identified system-state files; completion and `wbadmin get versions -backupTarget:F:` are pending. No restore has been tested.
+- `wbadmin start systemstatebackup -backuptarget:F: -quiet` **completed successfully**. The success message supplied by the operator states: `The backup of the system state successfully completed [12/9/2026 8:40 PM]`. Windows Server Backup log: `C:\Windows\Logs\WindowsServerBackup\Backup-09-12-2026_19-59-52.log`. Still required: `wbadmin get versions -backupTarget:F:`, inspect backup set/catalog, preserve a verified off-host copy and perform a controlled restore test. No restore has been tested yet.
 - B8's intended DC01 target is `\\DC02\Backups` and subsequent DC02 Restic/Blob protection. The new local F: destination is an interim test and is not yet the final B8 chain.
 
 ## 8. Gate 2 updated assessment
