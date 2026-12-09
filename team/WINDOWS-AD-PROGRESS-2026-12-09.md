@@ -123,3 +123,6 @@ Read-only `Get-SmbShare` / `Get-SmbShareAccess` and `Get-Acl` output was collect
 - SYSVOL NTFS ACL output on both DCs includes inherited/default system and authenticated-user entries represented partly as numeric `FileSystemRights` flags. Do not edit SYSVOL permissions manually; preserve the native AD/DFSR-managed ACLs.
 
 **Assessment:** Share/NTFS permission parity remains unverified. No ACL changes were made. Next steps are path/volume verification on DC02 and resolving the domain SIDs on DC01, followed by a documented least-privilege ACL plan and backup before changes.
+
+
+**DC02 share-path / volume inspection (2026-12-09):** `Test-Path` confirms the backing paths for shares `HR` (`E:\Departments\HR`), `Profiles` (`E:\Profiles`), and `users data` (`E:\users data`) do not exist on DC02. Backing paths for `Billing`, `Emergency`, `IT`, `Nursing`, `Pharmacy`, and `Radiology` on `F:\NileCare\Departments\...` do exist. `Get-Volume` reports E: Healthy but with `SizeRemaining` 0; F: is Healthy with about 10.1 GB remaining. Do not create folders, repoint shares, or remove stale share definitions until E: capacity/volume identity and intended authoritative data paths are verified. DC01 SID-to-group/user lookup output was not included in the submitted console text and remains pending.
