@@ -60,3 +60,22 @@ Scenario 7 measures T0/T1 for cloud failover and records the clinician validatio
 ## Honest-measurement reminder
 
 No result is a pass until its evidence file exists and the actual value is recorded. The Gate-1 network status remains partial until VMnet12/13/14/15/17 are verified.
+
+
+---
+
+## 10. Preliminary implementation observations — 2026-12-09 (not scenario PASS results)
+
+This addendum records progress seen during implementation. It does not convert any of Scenarios 1-9 to PASS; the scenario acceptance criteria and evidence filenames above remain mandatory.
+
+| Area | Observed implementation / preliminary result | Still required |
+|---|---|---|
+| Gate 1 / fw01 | pfSense CE 2.9.2-RELEASE reported installed; eight interface gateways assigned; resolver/host overrides, DHCP relay and initial aliases/rules configured. | Final-laptop VMnet evidence, version/interface screenshots, rule review, Guest internet and logged deny tests. |
+| AD replication | DC01/DC02 latest repadmin summary showed zero failures across five naming contexts. | Fresh saved repadmin and dcdiag outputs from both DCs. |
+| DHCP relay | Clinical client received 10.10.10.150/24, gateway 10.10.10.1, DNS 10.10.70.11/.12 and DHCP Server 10.10.70.12. | Admin/Guest client tests and controlled DHCP failover takeover evidence. |
+| SYSVOL / DFSR | SYSVOL/NETLOGON published; State 4 observed for SYSVOL and Department Data; 5008 RPC error was followed by matching successful 5004 connections. | Fresh health outputs and explicit backlog counts; department share content/ACL parity remains separate and pending. |
+| GPO / AppLocker | Eleven GPOs exist; Security-Baseline applied on DC01. AppLocker collections currently AuditOnly. | Joined-client gpresult and actual lock-screen/USB/AppLocker enforcement tests. |
+| Shares / FSRM | HR/IT quotas 5 GB and executable screens configured. | Harmless screening test, SMB/NTFS least-privilege validation, share-path/DFSR reconciliation and hash manifests. |
+| System State | DC01 backup feature installed; F: prepared; wbadmin System State run started but no final result/version/restore output captured yet. | Completion, wbadmin version, off-host preservation and restore validation. |
+
+**Evidence handling:** The outputs described above were shown in the working conversation/console sessions. They must be saved to the controlled `E:\\NileCare\\evidence\\` directory and entered into Appendix C before an independent reviewer treats them as measured evidence. No RTO/RPO, vulnerability-scan or full scenario results are inferred from this progress note.
