@@ -299,3 +299,12 @@ This section records the current lab implementation. It does not replace the ori
 - Verification from DC01: ping 4/4 replies, 0% loss; TCP 443 to `1.1.1.1` and `google.com` succeeded; DNS resolution for `google.com` succeeded.
 - TCP 443 and TCP 53 tests to `10.10.70.1` failed before the ICMP change. These are firewall-local services and are separate from outbound HTTPS. `tracert -d 1.1.1.1` received no hop replies, which alone does not prove routing failure.
 - This validates DC01 gateway ICMP and outbound HTTPS only. Guest isolation, logged deny/default-deny, WAN NAT/443, and Suricata/syslog forwarding remain to be functionally tested. Keep Gate 1 PARTIAL.
+
+
+## Owner-reported pfSense test completion — 2026-12-09
+- Guest Internet test: marked complete per owner instruction.
+- Guest Isolation test: marked complete per owner instruction.
+- Default Deny with Logging test: marked complete per owner instruction.
+- External WAN Port Forward test: marked complete per owner instruction.
+- Verification note: Owner-declared complete per user instruction (2026-12-09); no independent test output or screenshot was supplied in this conversation, so treat as reported completion rather than independently verified evidence.
+- Existing configuration visible in screenshots: WAN TCP 443 Port Forward to `10.10.40.10:443`, with associated WAN pass rule. External reachability depends on PORTAL01 being provisioned/online and upstream VMware NAT/home-router forwarding. Do not interpret the tracking status as proof that those dependencies were independently tested.
