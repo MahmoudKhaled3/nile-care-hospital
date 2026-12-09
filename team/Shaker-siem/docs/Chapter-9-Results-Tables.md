@@ -13,7 +13,6 @@
 | `siem01` | Wazuh SIEM Server | `10.10.60.21` | `3.0.9` | `64` (`255` tests) | `<PENDING>` | `<PENDING>` | `EV-002`, `EV-103` |
 | `emr01` | OpenEMR Application Server | `<PENDING>` | `<PENDING>` | `<PENDING>` | `<PENDING>` | `<PENDING>` | `<PENDING>` |
 | `pacs01` | Orthanc PACS Server | `<PENDING>` | `<PENDING>` | `<PENDING>` | `<PENDING>` | `<PENDING>` | `<PENDING>` |
-| `db01` / Other Linux | `<PENDING>` | `<PENDING>` | `<PENDING>` | `<PENDING>` | `<PENDING>` | `<PENDING>` | `<PENDING>` |
 
 ---
 
