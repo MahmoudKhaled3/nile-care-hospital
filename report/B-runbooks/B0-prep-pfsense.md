@@ -211,6 +211,7 @@ Create rules **top-down** on each interface; each interface ends with an explici
 | 2 | Pass | TCP | MGMT_HOSTS | Windows net/clients | 3389, 5985 | no | RDP/WinRM |
 | 3 | Pass | TCP | MGMT_HOSTS | any internal | 443 | no | web UIs |
 | 4 | Pass | TCP/UDP | MGMT net | any | 53,123 | no | DNS/NTP |
+| 4a | **Pass** | **UDP** | **MGMT net** | **SIEM01** | **SYSLOG_PORT (514)** | **yes** | **MGMT devices → SIEM01 syslog** |
 | 5 | Pass | TCP | MGMT net | !NON_INTERNET | 80,443 | no | public updates |
 | 6 | **Block** | any | MGMT net | any | any | **yes** |
 
@@ -228,7 +229,7 @@ Create rules **top-down** on each interface; each interface ends with an explici
 
 **WAN interface**: default deny (log packets matched from default block rules: enable in System → Advanced → Firewall & NAT); no inbound passes except the port-forward from 4.6.
 
-- `Status → System Logs → Settings → Remote Logging`: remote log server **10.10.60.21:514**, all firewall events (suricata in B7).
+- `Status → System Logs → Settings → Remote Logging`: remote log server **10.10.60.21:514/UDP**, all firewall events (Suricata in B7). Select the **MGMT** interface/address (`10.10.60.1`) as the source where the pfSense version exposes a source-address/interface setting. pfSense-originated syslog is locally generated traffic; it does **not** traverse the inbound MGMT interface rules. The explicit MGMT rule 4a is for devices whose source addresses are in `10.10.60.0/24`. Confirm delivery with a packet capture or SIEM01 receive log; do not infer delivery from the rule alone.
 
 Evidence: `fig-7.1-firewall-rules-per-interface.png` (screenshot each interface rules screen).
 
