@@ -110,3 +110,16 @@ Before claiming department-file replication is complete:
 
 
 **DHCP Relay / Clinical client test (2026-12-09):** VMware `win-client` was moved from VMnet17 (SERVERS) to VMnet10 (Clinical). After changing the guest NIC from static addressing to automatic IPv4/DNS, `ipconfig /renew` succeeded. The client received `10.10.10.150/24`, gateway `10.10.10.1`, DNS servers `10.10.70.11` and `10.10.70.12`, DNS suffix `nilecare.local`, and DHCP Server `10.10.70.12` (DC02). This confirms the Clinical DHCP relay path and DC02 DHCP service issued a lease. **User-confirmed completion:** the user asked to treat the DHCP Relay work as complete for their assigned scope and proceed without further Admin/Guest client checks. The configuration includes CLINICAL, ADMIN, and GUEST downstream interfaces and both DC01/DC02 upstream servers. The Clinical lease is directly evidenced; Admin/Guest leases and DHCP failover takeover/continuity were not independently captured in this session.
+
+
+## 2026-12-09 Share / NTFS ACL inspection follow-up
+
+Read-only `Get-SmbShare` / `Get-SmbShareAccess` and `Get-Acl` output was collected from DC01 and DC02.
+
+- DC01 HR and IT NTFS ACLs each show `Everyone: FullControl` (non-inherited). The share ACLs are narrower and use unresolved domain SIDs; map those SIDs to intended AD groups before changing ACLs.
+- DC01 Profiles and `users data` NTFS ACLs show BUILTIN\Users read/execute plus create/append rights (inherited in part), while their SMB share permissions grant Everyone Full. Review intended profile/home-folder access model before tightening.
+- DC02 department folders Billing, Emergency, Nursing, Pharmacy and Radiology show SYSTEM and BUILTIN\Administrators FullControl, CREATOR OWNER, and BUILTIN\Users read/execute plus create/append rights. The relevant department groups are not visible in the captured NTFS ACL output, although SMB share permissions grant those groups Change. Validate effective access; add group NTFS Modify only after confirming intended folder model and backing up ACLs.
+- DC02 `Get-Acl` returned path-not-found for `E:\Departments\HR`, `E:\Departments\IT`, `E:\Profiles`, and `E:\users data`, despite corresponding share entries being listed earlier. Verify the actual share paths, volume state, and `Test-Path` results before further ACL work.
+- SYSVOL NTFS ACL output on both DCs includes inherited/default system and authenticated-user entries represented partly as numeric `FileSystemRights` flags. Do not edit SYSVOL permissions manually; preserve the native AD/DFSR-managed ACLs.
+
+**Assessment:** Share/NTFS permission parity remains unverified. No ACL changes were made. Next steps are path/volume verification on DC02 and resolving the domain SIDs on DC01, followed by a documented least-privilege ACL plan and backup before changes.
