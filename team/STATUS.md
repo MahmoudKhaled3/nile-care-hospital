@@ -61,3 +61,6 @@ Mahmoud's Windows/AD work has advanced and is now documented in [WINDOWS-AD-PROG
 
 
 **IT content comparison status (2026-12-09):** Manifest comparison is inconclusive. DC01 legacy IT path contains one file but hashing fails with Access Denied; the script emitted a digest despite the error, so its digest is invalid for comparison. The two DFSR-root IT folders and DC01 HR path enumerate zero files. Inspect ACL/owner on the denied file and parent folders, then rerun a fail-closed manifest. No file or ACL changes made.
+
+
+**IT test-folder ACL recovery (2026-12-09):** On DC01, ownership and BUILTIN\Administrators FullControl were restored only on `E:\Departments\IT\New folder` and its child file. Hashing now succeeds; the file is empty (SHA256 `E3B0...`). This validates access to the test file only; no department-wide ACL changes made.
