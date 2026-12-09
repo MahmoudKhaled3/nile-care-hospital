@@ -14,7 +14,7 @@
 | VMware networks | VMnets for WAN and VLANs 10/20/30/40/50/60/70 reported configured. VMnet10 and VMnet16 screenshots existed from the earlier reference host; remaining network screenshots/read-only checks on the final laptop still pending. | PARTIAL / STAGED |
 | fw01 / pfSense | pfSense CE installed; version reported as 2.9.2-RELEASE. Eight interfaces assigned with approved gateway addresses. MGMT WebGUI reachability reported. | Configured / evidence capture pending |
 | pfSense services | DNS Resolver enabled; forwarders 1.1.1.1/9.9.9.9; domain override for nilecare.local to DC01; host overrides reported for emr01, pacs01 and portal01. DHCP Relay configured for CLINICAL, ADMIN and GUEST with DC01/DC02 destinations. | Configured; only Clinical lease independently observed |
-| pfSense policy | Initial aliases and interface firewall rules created. Rule ordering, logging, Guest isolation, default-deny, WAN NAT/443 and IDS/syslog integration still require review and functional evidence. | PARTIAL |
+| pfSense policy | Initial aliases and interface firewall rules created. DC01-to-pfSense ICMP Echo test now succeeds (4/4, 0% loss) after a scoped rule; DC01 TCP 443 to `1.1.1.1` and `google.com` succeeds. TCP 443/53 to pfSense itself failed before the ICMP rule. | Partial: Guest isolation, default-deny/logging, WAN NAT/443 and IDS/syslog still need tests |
 | DC01 | Windows Server 2025, name DC01, static 10.10.70.11/24, gateway 10.10.70.1. AD DS, DNS and DHCP installed. Domain nilecare.local / NILECARE. DC01 is PDC and holds FSMO roles. DNS forwarders 1.1.1.1/9.9.9.9. | Configured / command output observed |
 | DC02 | Additional DC at 10.10.70.12/24, DNS and Global Catalog. Both DCs participate in AD replication and DHCP authorization/failover. | Configured / command output observed |
 | AD objects and GPOs | NileCare OU structure, department OUs, users, groups and computer objects created. Final inventory recorded 16 users, 63 groups, 3 computers. Eleven GPOs exist. Security-Baseline was linked to Domain Controllers OU and appeared in DC01 gpresult. | Configured; client policy tests pending |
@@ -75,3 +75,10 @@
 - `wbadmin` success/version output, archive-copy inventory and restore validation log.
 
 **Acceptance statement:** Gate 1 and Gate 2 remain PARTIAL. Configured services and observed command results are documented, but final-laptop evidence capture, client functional tests, share/ACL reconciliation, and backup/restore validation are not complete. No gate is marked PASS by this handoff.
+
+
+## pfSense / DC01 connectivity test — 2026-12-09
+- DC01 `10.10.70.11/24` has default gateway `10.10.70.1`; ARP resolved gateway MAC `00-0c-29-4f-db-26`.
+- After adding a narrowly scoped SERVERS-interface ICMP Echo allow for DC01 (`10.10.70.11`) to the firewall gateway (`10.10.70.1`), ping succeeded 4/4 with 0% loss and sub-millisecond reported RTT.
+- `Test-NetConnection 1.1.1.1 -Port 443` and `Test-NetConnection google.com -Port 443` both returned `TcpTestSucceeded: True`; Google resolved to `172.217.23.174`. This confirms outbound HTTPS connectivity and DNS resolution from DC01.
+- Earlier tests to pfSense itself on TCP 443 and 53 failed; traceroute to `1.1.1.1` did not receive hop replies. Do not interpret those results as internet failure because TCP 443 succeeded. WebGUI/DNS service reachability on the firewall remains unverified from DC01.
