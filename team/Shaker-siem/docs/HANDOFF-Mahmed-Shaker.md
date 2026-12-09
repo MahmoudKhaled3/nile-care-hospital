@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Name & Brief | Mahmed Shaker — `team/05-Mahmed-Shaker.md` (siem01, Wazuh, Evidence & Report Assembly) |
-| Handoff Date & Revision / Branch | 2026-12-02 — Base siem01 + Wazuh Staging (`work/shaker-siem01-base`) |
+| Handoff Date & Revision / Branch | 2026-12-09 — Base siem01 + Wazuh Staging, submitted as PR #11 (`mohamedshaker606-patch-2`, merge commit `9763c18`) |
 | Environment Used | Windows Laptop + VMware Workstation + Ubuntu Server 24.04.3 LTS (`siem01`: 2 vCPU, 4 GB RAM, 24 GB disk, NAT staging) |
 | Estimated Time Remaining | `<PENDING>` (depends on Gate 3 & Gate 4 completion before Gate 5 integration on Mahmoud's laptop) |
 
@@ -13,7 +13,7 @@
 | 2. Standalone Wazuh Staging on `siem01` | `STAGED` | Install Wazuh all-in-one, tune JVM heap to 1 GB, configure agent groups, FIM, custom decoder/rules, and validate rule `100100` | Installed `Wazuh v4.9.2` (revision `40921`), tuned JVM heap to `-Xms1g -Xmx1g`, verified all 3 services (`active`), accessed Dashboard, created `linux-servers` and `windows-clients` groups, configured FIM (`agent.conf`), added `local_decoder.xml` & `local_rules.xml`, and verified rule `100100` via `wazuh-logtest` (`level 12`, `Alert to be generated`). Saved snapshot `siem01-wazuh-staged`. | `siem01-wazuh-version-staged.png`, `siem01-wazuh-dashboard-staged.png`, `siem01-vip-rule-logtest-staged.png` | Configure syslog listener on `10.10.60.21:514` and enroll live agents during **Gate 5** on Mahmoud's laptop. |
 | 3. Gate 5 Integrated Wazuh & Agent Enrollment | `NOT RUN` | Enroll Linux, Windows, pfSense/Suricata, and cloud-dr agents; capture live VIP alert (`rule 100100`) from OpenEMR | `<PENDING>` | `<PENDING>` (`fig-7.2-wazuh-dashboard.png`, `wazuh-vip-alert.png`) | Awaiting Gate 3 & Gate 4 acceptance; coordinate with Mahmoud, Youssef, and Iprahim. |
 | 4. Wazuh Configuration Backup (Gate 6 / B8 §3) | `NOT RUN` | Back up `/var/ossec/etc` to private GitHub repo and weekly `restic` snapshot | `<PENDING>` | `<PENDING>` | Execute during **Gate 6** after Gate 5 configuration is finalized. |
-| 5. Diagrams, Evidence Register, Ch. 9 Tables & Report QA | `PARTIAL` | draw.io diagrams, Appendix C register, Chapter 9 result tables, `report-qa.md`, and assembled report | Saved initial 5 staging evidence screenshots locally; evidence register and diagrams in progress. | `<PENDING>` | Ongoing in next phase. |
+| 5. Diagrams, Evidence Register, Ch. 9 Tables & Report QA | `PARTIAL` | draw.io diagrams, Appendix C register, Chapter 9 result tables, `report-qa.md`, and assembled report | Initial versions committed: architecture diagram, Appendix C register (5 staging items logged, live items `PENDING`), Chapter 9 tables (staging row filled, live rows `PENDING`), `report-qa.md` (pre-Gate 5). The assembled report has not started. | `team/Shaker-siem/docs/fig-7.1-siem-architecture.drawio`, `Appendix-C-Evidence-Register.md`, `Chapter-9-Results-Tables.md`, `report-qa.md` | Assembled report and final QA run belong to Gate 6, after Gate 5 evidence exists. |
 
 ---
 
