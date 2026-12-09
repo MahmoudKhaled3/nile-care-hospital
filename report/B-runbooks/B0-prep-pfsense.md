@@ -260,3 +260,35 @@ Evidence: `fig-7.1-firewall-rules-per-interface.png` (screenshot each interface 
 | fw-default-deny-log.png | logged blocks | §3.4 |
 
 **Power off fw01 only when no lab runs** — it is always-on. Next: `B4-windows.md`.
+
+
+---
+
+## 9. Implementation progress addendum — 2026-12-09 (fw01 / pfSense)
+
+This section records the current lab implementation. It does not replace the original target configuration or the acceptance checks in §8.
+
+### Configured / reported
+- pfSense CE installation is reported complete; installed version reported by Mahmoud as `2.9.2-RELEASE`.
+- Eight interfaces have been assigned using the approved VMnet order:
+  - WAN / VMnet8 — DHCP from VMware NAT.
+  - CLINICAL / VMnet10 — `10.10.10.1/24`.
+  - ADMIN / VMnet12 — `10.10.20.1/24`.
+  - MEDICAL / VMnet13 — `10.10.30.1/24`.
+  - DMZ / VMnet14 — `10.10.40.1/24`.
+  - GUEST / VMnet15 — `10.10.50.1/24`.
+  - MGMT / VMnet16 — `10.10.60.1/24`.
+  - SERVERS / VMnet17 — `10.10.70.1/24`.
+- WebGUI reachability from MGMT was reported working.
+- DNS Resolver was enabled. Upstream DNS forwarders are reported as `1.1.1.1` and `9.9.9.9`; domain override `nilecare.local` points to DC01. Host overrides were reported for emr01 (`10.10.70.21`), pacs01 (`10.10.30.21`) and portal01 (`10.10.40.10`).
+- DHCP Relay was configured for CLINICAL, ADMIN and GUEST with DC01 (`10.10.70.11`) and DC02 (`10.10.70.12`) as destinations. Clinical client lease evidence exists in the console conversation; Admin/Guest lease and failover takeover outputs are not yet registered.
+- Initial firewall aliases and interface rules were created.
+
+### Still required before Gate 1 acceptance
+- Recheck all VMnet definitions read-only on the final laptop. Earlier screenshots cover VMnet10 and VMnet16 only; VMnet12/13/14/15/17 still need evidence.
+- Save fw01 VM settings, interface overview, installed version and a redacted configuration export.
+- Review every alias/rule against Deliverable A, including rule order, anti-lockout, source/destination, logging and default-deny.
+- Functionally test MGMT access, Guest DNS/HTTPS, Guest-to-Servers denial with a matching firewall log, WAN NAT/443 if required, and syslog/Suricata integration when Gate 5 is ready.
+- Keep Gate 1 `PARTIAL` until the evidence is saved and reviewed. Do not treat a configured relay or firewall rule as a passed functional test.
+
+**Evidence state:** Configuration is reported/reproduced in the lab, but required screenshots and raw test outputs have not yet been added to the controlled evidence index.
