@@ -27,7 +27,7 @@ network:
         - to: default
           via: 10.10.60.1
       nameservers:
-        addresses: [10.10.60.1, 8.8.8.8]
+        addresses: [10.10.70.11, 10.10.70.12]
 ```
 
 3. Apply and verify:
@@ -45,20 +45,31 @@ sudo netplan apply && ip -4 addr show ens33 && ping -c 3 10.10.60.1
 sudo nano /var/ossec/etc/ossec.conf
 ```
 
-2. Add inside `<ossec_config>` (replace `10.10.0.0/16` if needed):
+2. Add both blocks inside `<ossec_config>`. Two listeners are needed: pfSense/Suricata sends syslog over UDP, and the Linux hosts forward over TCP because `team/youssef-linux/ansible/playbooks/rsyslog.yml` uses `*.* @@10.10.60.21:514` (`@@` is TCP). Add or remove source ranges only with the owner of that host.
 ```xml
+<!-- pfSense / Suricata: UDP 514 from the pfSense VLAN 60 address only -->
 <remote>
   <connection>syslog</connection>
   <port>514</port>
   <protocol>udp</protocol>
-  <allowed-ips>10.10.0.0/16</allowed-ips>
+  <allowed-ips>10.10.60.1/32</allowed-ips>
+  <local_ip>10.10.60.21</local_ip>
+</remote>
+
+<!-- Linux hosts (emr01, pacs01, portal01, lin-client): TCP 514 -->
+<remote>
+  <connection>syslog</connection>
+  <port>514</port>
+  <protocol>tcp</protocol>
+  <allowed-ips>10.10.30.0/24,10.10.40.0/24,10.10.50.0/24,10.10.60.0/24,10.10.70.0/24</allowed-ips>
   <local_ip>10.10.60.21</local_ip>
 </remote>
 ```
 
-3. Validate, restart, and confirm port 514 is listening:
+3. Validate, restart, and confirm both listeners are open (UDP and TCP):
 ```bash
-sudo /var/ossec/bin/wazuh-analysisd -t && sudo systemctl restart wazuh-manager && sudo ss -ulnp | grep 514
+sudo /var/ossec/bin/wazuh-analysisd -t && sudo systemctl restart wazuh-manager
+sudo ss -ulnp | grep 514 && sudo ss -tlnp | grep 514
 ```
 
 ---
@@ -68,8 +79,9 @@ sudo /var/ossec/bin/wazuh-analysisd -t && sudo systemctl restart wazuh-manager &
 ### A. Linux Servers (`emr01`, `pacs01`, `cloud-dr`) — Group: `linux-servers`
 Run on each target Linux server:
 ```bash
-curl -s [https://packages.wazuh.com/key/GPG-KEY-WAZUH](https://packages.wazuh.com/key/GPG-KEY-WAZUH) | gpg --no-default-keyring --keyring gnupg-ring:/usr/share/keyrings/wazuh.gpg --import && sudo chmod 644 /usr/share/keyrings/wazuh.gpg
-echo "deb [signed-by=/usr/share/keyrings/wazuh.gpg] [https://packages.wazuh.com/4.x/apt/](https://packages.wazuh.com/4.x/apt/) stable main" | sudo tee /etc/apt/sources.list.d/wazuh.list
+sudo curl -fsSL https://packages.wazuh.com/key/GPG-KEY-WAZUH | sudo gpg --dearmor -o /usr/share/keyrings/wazuh.gpg
+sudo chmod 644 /usr/share/keyrings/wazuh.gpg
+echo "deb [signed-by=/usr/share/keyrings/wazuh.gpg] https://packages.wazuh.com/4.x/apt/ stable main" | sudo tee /etc/apt/sources.list.d/wazuh.list
 sudo apt-get update
 sudo WAZUH_MANAGER="10.10.60.21" WAZUH_AGENT_GROUP="linux-servers" apt-get install -y wazuh-agent
 sudo systemctl daemon-reload && sudo systemctl enable wazuh-agent && sudo systemctl start wazuh-agent
@@ -79,7 +91,7 @@ sudo systemctl is-active wazuh-agent
 ### B. Windows Workstations — Group: `windows-clients`
 Run in **PowerShell (Run as Administrator)** on each Windows client:
 ```powershell
-Invoke-WebRequest -Uri [https://packages.wazuh.com/4.x/windows/wazuh-agent-4.9.2-1.msi](https://packages.wazuh.com/4.x/windows/wazuh-agent-4.9.2-1.msi) -OutFile $env:tmp\wazuh-agent.msi
+Invoke-WebRequest -Uri https://packages.wazuh.com/4.x/windows/wazuh-agent-4.9.2-1.msi -OutFile $env:tmp\wazuh-agent.msi
 msiexec.exe /i $env:tmp\wazuh-agent.msi /q WAZUH_MANAGER='10.10.60.21' WAZUH_AGENT_GROUP='windows-clients'
 NET START WazuhSvc
 ```
