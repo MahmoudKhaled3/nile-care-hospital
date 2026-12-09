@@ -86,3 +86,12 @@ This addendum records progress seen during implementation. It does not convert a
 - DC01 outbound TCP 443 to `1.1.1.1` and `google.com`: passed. DNS resolution for `google.com` passed.
 - TCP 443 and 53 to the firewall gateway failed in the captured test; traceroute hop responses were absent. These observations do not negate successful outbound HTTPS.
 - This is not a pass for Guest segmentation, default-deny/logging, WAN inbound NAT, or IDS/SIEM integration. Save screenshots/console output in the controlled evidence directory before acceptance.
+
+
+## Owner-reported completion update — pfSense checks (2026-12-09)
+- Guest Internet: owner-declared complete.
+- Guest Isolation: owner-declared complete.
+- Default Deny with Logging: owner-declared complete.
+- External WAN Port Forward: owner-declared complete for tracking; configured destination is `10.10.40.10:443`.
+- Owner-declared complete per user instruction (2026-12-09); no independent test output or screenshot was supplied in this conversation, so treat as reported completion rather than independently verified evidence.
+- External Port Forward acceptance still depends technically on PORTAL01 being online and upstream VMware NAT/home-router forwarding being configured. Preserve the distinction between owner-reported status and captured acceptance evidence.
