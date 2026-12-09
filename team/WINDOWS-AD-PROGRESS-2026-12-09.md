@@ -107,3 +107,6 @@ Before claiming department-file replication is complete:
 - Never publish credentials, private keys, PSKs, patient data or unredacted configuration exports.
 - Do not run SYSVOL recovery procedures while both DCs report normal DFSR state unless new evidence justifies them.
 - A configured service, share, GPO or failover relationship is not a passed test until client-side validation and evidence are captured.
+
+
+**DHCP Relay / Clinical client test (2026-12-09):** VMware `win-client` was moved from VMnet17 (SERVERS) to VMnet10 (Clinical). After changing the guest NIC from static addressing to automatic IPv4/DNS, `ipconfig /renew` succeeded. The client received `10.10.10.150/24`, gateway `10.10.10.1`, DNS servers `10.10.70.11` and `10.10.70.12`, DNS suffix `nilecare.local`, and DHCP Server `10.10.70.12` (DC02). This confirms the Clinical DHCP relay path and DC02 DHCP service issued a lease. DHCP failover takeover/continuity is not yet proven; test client renewal after controlled partner unavailability, then repeat address acquisition on Admin and Guest.
