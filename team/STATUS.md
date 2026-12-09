@@ -58,3 +58,6 @@ Mahmoud's Windows/AD work has advanced and is now documented in [WINDOWS-AD-PROG
 
 
 **DFSR/share path detail (2026-12-09):** DC01 has `E:\NileCare\Departments\IT` and `E:\Departments\HR` / `E:\Departments\IT`; it lacks `E:\NileCare\Departments\HR`. DC02 has `F:\NileCare\Departments\IT` but no `F:\NileCare\Departments\HR`. The DC01 IT share points outside the DFSR root; HR on DC01 is also outside the DFSR root and not present under the DC02 replicated root. No data or share changes made pending content comparison and path design confirmation.
+
+
+**IT content comparison status (2026-12-09):** Manifest comparison is inconclusive. DC01 legacy IT path contains one file but hashing fails with Access Denied; the script emitted a digest despite the error, so its digest is invalid for comparison. The two DFSR-root IT folders and DC01 HR path enumerate zero files. Inspect ACL/owner on the denied file and parent folders, then rerun a fail-closed manifest. No file or ACL changes made.
