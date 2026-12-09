@@ -1,0 +1,7 @@
+ntp_source: 10.10.70.11
+has_nginx: true
+ufw_service_ports: [443]
+# Replication: cloud-dr (172.16.10.10) initiates TCP 3306 to emr01 over IPsec (A row 17).
+# Scoped to that source only; all other clients stay blocked.
+ufw_extra_rules:
+  - { src: 172.16.10.10, port: 3306, proto: tcp }

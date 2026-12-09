@@ -1,0 +1,107 @@
+---
+# B5 7.2. Ubuntu 24.04: UFW + AppArmor + Fail2ban (no SELinux).
+# Per-host ports come from host_vars (ufw_service_ports, ufw_extra_rules).
+- name: Baseline hardening
+  hosts: linux
+  become: true
+  tasks:
+    - name: sysctl hardening
+      ansible.posix.sysctl:
+        name: "{{ item.key }}"
+        value: "{{ item.value }}"
+        sysctl_set: true
+        reload: true
+      loop:
+        - { key: net.ipv4.conf.all.rp_filter, value: "1" }
+        - { key: net.ipv4.conf.all.accept_redirects, value: "0" }
+        - { key: net.ipv4.conf.all.send_redirects, value: "0" }
+        - { key: kernel.dmesg_restrict, value: "1" }
+        - { key: net.ipv4.tcp_syncookies, value: "1" }
+
+    - name: sshd hardening
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/10-hardening.conf
+        mode: "0644"
+        content: |
+          PermitRootLogin no
+          MaxAuthTries 4
+          X11Forwarding no
+          ClientAliveInterval 300
+          AllowGroups sudo GRP-IT-Admins
+      notify: restart sshd
+
+    # Allow SSH BEFORE enabling the firewall or setting default deny.
+    - name: UFW allow SSH from MGMT only
+      community.general.ufw:
+        rule: allow
+        src: 10.10.60.0/24
+        port: "22"
+        proto: tcp
+
+    - name: UFW allow service ports (host_vars)
+      community.general.ufw:
+        rule: allow
+        port: "{{ item | string }}"
+        proto: tcp
+      loop: "{{ ufw_service_ports | default([]) }}"
+
+    - name: UFW allow scoped extra rules (host_vars)
+      community.general.ufw:
+        rule: allow
+        src: "{{ item.src }}"
+        port: "{{ item.port | string }}"
+        proto: "{{ item.proto | default('tcp') }}"
+      loop: "{{ ufw_extra_rules | default([]) }}"
+
+    - name: UFW default deny incoming
+      community.general.ufw:
+        direction: incoming
+        policy: deny
+
+    - name: UFW enable
+      community.general.ufw:
+        state: enabled
+
+    - name: fail2ban jail (ssh, plus nginx where present)
+      ansible.builtin.copy:
+        dest: /etc/fail2ban/jail.local
+        mode: "0644"
+        content: |
+          [sshd]
+          enabled  = true
+          maxretry = 5
+          findtime = 600
+          bantime  = 3600
+          backend  = systemd
+
+          [nginx-limit-req]
+          enabled  = {{ 'true' if (has_nginx | default(false)) else 'false' }}
+      notify: restart fail2ban
+
+    - name: AppArmor enforce default profiles
+      ansible.builtin.shell: aa-enforce /etc/apparmor.d/* || true
+      changed_when: false
+
+    - name: auditd baseline rules
+      ansible.builtin.copy:
+        dest: /etc/audit/rules.d/50-nilecare.rules
+        mode: "0640"
+        content: |
+          -w /etc/passwd -p wa -k identity
+          -w /etc/group -p wa -k identity
+          -w /etc/sudoers -p wa -k sudoers
+          -w /etc/ssh/sshd_config -p wa -k sshd
+      notify: restart auditd
+
+  handlers:
+    - name: restart sshd
+      ansible.builtin.service:
+        name: ssh
+        state: restarted
+    - name: restart fail2ban
+      ansible.builtin.service:
+        name: fail2ban
+        state: restarted
+    - name: restart auditd
+      ansible.builtin.command: service auditd restart
+      changed_when: true

@@ -1,0 +1,4 @@
+ntp_source: 10.10.40.1
+has_nginx: true
+ufw_service_ports: [443]
+ufw_extra_rules: []

@@ -1,0 +1,19 @@
+---
+# B5 8. Forward syslog to siem01 over TCP 514 (sender side only).
+# Receipt is verified at Gate 5 once the Wazuh syslog listener exists (Shaker).
+- name: Forward syslog to siem01
+  hosts: linux:!siem01
+  become: true
+  tasks:
+    - name: rsyslog forward rule
+      ansible.builtin.copy:
+        dest: /etc/rsyslog.d/90-forward-siem.conf
+        mode: "0644"
+        content: "*.* @@10.10.60.21:514\n"
+      notify: restart rsyslog
+
+  handlers:
+    - name: restart rsyslog
+      ansible.builtin.service:
+        name: rsyslog
+        state: restarted
