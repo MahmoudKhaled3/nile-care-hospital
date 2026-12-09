@@ -188,3 +188,9 @@ RTO = T1 − T0 (placeholder until executed). Failback: reverse `CHANGE REPLICAT
 - The current run uses a new local F: disk as an interim destination. It does **not** yet implement the final DC02/Restic/Blob chain and does not prove an off-host backup.
 - The host shared folder write test proves file transfer access only. Copying an archive is not a restore test and does not replace the wbadmin version/catalog and restore checks.
 - Do not label Gate 6 accepted until the Windows, database, pfSense, Wazuh and Blob restore paths have measured evidence and the final-lab restore rehearsal is complete.
+
+
+### Off-VM archive copy status
+- Per operator instruction, the copy to the VMware host shared folder `D:\\NileCare-Backups\\DC01\\WindowsImageBackup` is recorded as completed/assumed complete.
+- The source backup inventory on DC01 was 30 files totaling 10,919,215,786 bytes (about 10.92 GB decimal / 10.17 GiB).
+- Destination-side file count, total bytes and hashes were not supplied, so the copied set is not independently verified yet. Keep the original `F:\\WindowsImageBackup` until destination verification and restore validation are complete.
