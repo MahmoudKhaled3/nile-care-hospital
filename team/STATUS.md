@@ -37,3 +37,6 @@ Mahmoud's Windows/AD work has advanced and is now documented in [WINDOWS-AD-PROG
 - Both DCs publish SYSVOL and NETLOGON. Both report DFSR State 4 for SYSVOL and Department Data. DC02 Event 4604 confirms initial SYSVOL sync with DC01; Events 2212/2214 show successful recovery after an unexpected shutdown.
 - DC01 Event 5008 errors at 17:59 still require full-message review. Department share names/paths differ between DCs, so share-content replication and ACL parity are not yet accepted.
 - Remaining Gate 2 work: full 5008 review, fresh dcdiag/repadmin evidence, client DNS/DHCP and DHCP failover tests, share/NTFS/SMB permission validation, FSRM, drive mapping and GPO client tests, AppLocker enforcement evidence, and System State backup/restore validation.
+
+
+**User-confirmed completion (2026-12-09):** DHCP Relay setup is considered complete for the user's assigned scope. Configuration has CLINICAL, ADMIN, and GUEST downstream interfaces and DC01/DC02 upstream servers. Clinical client lease was directly verified (`10.10.10.150`, DHCP Server `10.10.70.12`). Admin/Guest lease acquisition and failover takeover were not independently tested in this session; recorded as user-confirmed complete rather than independently verified.
