@@ -1,0 +1,52 @@
+<!-- Nile Care Hospital — Sanitized Wazuh Local Rules (v4.9.2) -->
+<!-- Source on siem01: /var/ossec/etc/rules/local_rules.xml -->
+
+<group name="nilecare,local,syslog,">
+
+  <!-- Base OpenEMR Audit Rule -->
+  <rule id="100002" level="3">
+    <decoded_as>openemr_audit</decoded_as>
+    <description>Nile Care: OpenEMR audit event recorded.</description>
+    <group>openemr,audit,</group>
+  </rule>
+
+  <!-- VIP Patient Record Access Alert (Level 12) -->
+  <rule id="100100" level="12">
+    <if_sid>100002</if_sid>
+    <match>PAT-VIP-001</match>
+    <description>Nile Care CRITICAL: VIP Patient record (PAT-VIP-001) accessed in OpenEMR.</description>
+    <group>openemr,vip_access,pdpl_compliance,</group>
+  </rule>
+
+  <!-- OpenEMR Unauthorized / Failed Access -->
+  <rule id="100110" level="8">
+    <if_sid>100002</if_sid>
+    <match>DENIED|FAILED|UNAUTHORIZED</match>
+    <description>Nile Care: Unauthorized or failed OpenEMR access attempt.</description>
+    <group>openemr,authentication_failed,</group>
+  </rule>
+
+  <!-- Fail2ban Ban Event -->
+  <rule id="100120" level="7">
+    <program_name>fail2ban</program_name>
+    <match>Ban </match>
+    <description>Nile Care: Fail2ban banned an IP address.</description>
+    <group>fail2ban,bruteforce,</group>
+  </rule>
+
+  <!-- Break-Glass Emergency Account Usage -->
+  <rule id="100130" level="12">
+    <match>breakglass|break-glass</match>
+    <description>Nile Care CRITICAL: Break-glass emergency account activity detected.</description>
+    <group>authentication_success,breakglass,audit,</group>
+  </rule>
+
+  <!-- Suricata IDS Alert (Fixed: program_name instead of decoded_as) -->
+  <rule id="100140" level="10">
+    <program_name>suricata</program_name>
+    <match>alert|DROP|Priority: 1</match>
+    <description>Nile Care IDS: Suricata high-priority alert forwarded from pfSense (fw01).</description>
+    <group>ids,suricata,pfsense,</group>
+  </rule>
+
+</group>
