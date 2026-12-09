@@ -40,3 +40,6 @@ Mahmoud's Windows/AD work has advanced and is now documented in [WINDOWS-AD-PROG
 
 
 **User-confirmed completion (2026-12-09):** DHCP Relay setup is considered complete for the user's assigned scope. Configuration has CLINICAL, ADMIN, and GUEST downstream interfaces and DC01/DC02 upstream servers. Clinical client lease was directly verified (`10.10.10.150`, DHCP Server `10.10.70.12`). Admin/Guest lease acquisition and failover takeover were not independently tested in this session; recorded as user-confirmed complete rather than independently verified.
+
+
+**Share/NTFS inspection (2026-12-09):** Read-only ACL review identified `Everyone: FullControl` on DC01 HR/IT NTFS roots; DC02 department folders currently show BUILTIN\Users read/execute and create/append rights with department groups present only in SMB share ACLs; DC02 share-path existence needs verification for several E: paths. No ACL changes were made. Resolve DC01 SIDs and verify DC02 volumes/paths before preparing least-privilege ACL changes. SYSVOL permissions remain untouched.
