@@ -181,7 +181,7 @@ RTO = T1 − T0 (placeholder until executed). Failback: reverse `CHANGE REPLICAT
   ```
 - **Completion is now confirmed:** the operator supplied the Windows Server Backup message `The backup of the system state successfully completed [12/9/2026 8:40 PM]`.
 - Windows Server Backup log: `C:\\Windows\\Logs\\WindowsServerBackup\\Backup-09-12-2026_19-59-52.log`.
-- Required next evidence: `wbadmin get versions -backupTarget:F:`, inspect backup version/catalog and backup size/inventory, verify an off-host copy, and perform a controlled restore validation. The System State job is **COMPLETED**, but the backup-and-recovery work package remains **PARTIAL** until verification and restore succeed.
+- `wbadmin get versions -backupTarget:F:` subsequently confirmed: Backup time `12/9/2026 9:59 PM`; target `1394/USB Disk labeled F:`; version identifier `12/09/2026-19:59`; recoverable categories Volumes, Files, Applications and System State; Snapshot ID `{bc65ce97-5ce2-46be-9fec-d63d8376759f}`. Next: verify backup size/inventory, preserve a verified off-host copy, and perform a controlled restore validation. The System State job is **COMPLETED AND CATALOGUED**, but the backup-and-recovery work package remains **PARTIAL** until off-host preservation and restore succeed.
 
 ### Design deviation / relationship to the approved B8 chain
 - The B8 design above specifies DC01 System State to `\DC02\Backups`, followed by DC02 Restic protection of `D:\Shares` and `D:\Backups` to Azure Blob.
