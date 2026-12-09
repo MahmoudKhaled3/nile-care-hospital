@@ -1,0 +1,12 @@
+<!-- Nile Care Hospital — Sanitized Wazuh Local Decoder (v4.9.2) -->
+<!-- Source on siem01: /var/ossec/etc/decoders/local_decoder.xml -->
+
+<decoder name="openemr_audit">
+  <program_name>^openemr_audit</program_name>
+</decoder>
+
+<decoder name="openemr_audit_fields">
+  <parent>openemr_audit</parent>
+  <regex>user=(\S+)\s+action=(\S+)\s+patient=(\S+)</regex>
+  <order>user, action, data</order>
+</decoder>
