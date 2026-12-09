@@ -43,3 +43,6 @@ Mahmoud's Windows/AD work has advanced and is now documented in [WINDOWS-AD-PROG
 
 
 **Share/NTFS inspection (2026-12-09):** Read-only ACL review identified `Everyone: FullControl` on DC01 HR/IT NTFS roots; DC02 department folders currently show BUILTIN\Users read/execute and create/append rights with department groups present only in SMB share ACLs; DC02 share-path existence needs verification for several E: paths. No ACL changes were made. Resolve DC01 SIDs and verify DC02 volumes/paths before preparing least-privilege ACL changes. SYSVOL permissions remain untouched.
+
+
+**File Services follow-up (2026-12-09):** DC02 `Test-Path` reports the HR, Profiles, and users data share paths on E: are missing; department paths for Billing/Emergency/IT/Nursing/Pharmacy/Radiology on F: exist. E: reports Healthy with zero free space; F: reports Healthy with ~10.1 GB free. No share or ACL changes have been made. Verify E: volume identity/capacity and resolve DC01 HR/IT share SIDs before correcting paths or permissions.
