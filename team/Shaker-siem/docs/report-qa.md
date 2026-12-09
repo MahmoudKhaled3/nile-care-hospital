@@ -1,8 +1,8 @@
 # Nile Care Hospital — Report Quality Assurance (`report-qa.md`)
 
 **QA Owner:** Mahmed Shaker (`team/05-Mahmed-Shaker.md`)  
-**Last Updated:** 2026-12-03  
-**Overall Status:** `IN PROGRESS` (Pre-Gate 5)
+**Last Updated:** 2026-12-09  
+**Overall Status:** `IN PROGRESS` (Pre-Gate 5). `[x]` means checked and closed on the date above; `[ ]` is still open.
 
 ---
 
@@ -10,8 +10,8 @@
 
 | Check ID | Verification Item | Status | Notes / Action Needed |
 |---|---|---|---|
-| `QA-SEC-01` | All screenshots in `evidence/` opened and checked for plaintext passwords, API keys, or tokens | `[ ]` | 5 `siem01` staging screenshots verified clean |
-| `QA-SEC-02` | All handoff files and config snippets use `<SET-IN-VAULT>` or redacted placeholders instead of real secrets | `[ ]` | Verified in `HANDOFF-Mahmed-Shaker.md` |
+| `QA-SEC-01` | All screenshots in `evidence/` opened and checked for plaintext passwords, API keys, or tokens | `[x]` | 5 `siem01` staging screenshots verified clean |
+| `QA-SEC-02` | All handoff files and config snippets use `<SET-IN-VAULT>` or redacted placeholders instead of real secrets | `[x]` | Verified in `HANDOFF-Mahmed-Shaker.md` |
 | `QA-SEC-03` | No personal host IPs, private keys, or sensitive local paths leaked in final report figures | `[ ]` | `<PENDING>` |
 
 ---

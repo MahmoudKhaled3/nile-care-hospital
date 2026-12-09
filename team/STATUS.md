@@ -7,20 +7,20 @@ This is the supervisor-facing summary. Package states are `PENDING`, `IN PROGRES
 | Owner | Package | Package state | Evidence maturity | Tracking issue | Latest PR | Current result / next action |
 |---|---|---|---|---|---|---|
 | Mahmoud | fw01, VMware networks, Windows, final integration | `PARTIAL` | `STAGED` | [Issue #1](https://github.com/MahmoudKhaled3/nile-care-hospital/issues/1) | `<PENDING>` | Gate 1: VMnet10 and VMnet16 have screenshots from the earlier host; VMnet12/13/14/15/17 remain unverified. Recheck all networks read-only on the final laptop before sign-off. |
-| Youssef Al-Sayed | emr01, pacs01, portal01, lin-client, Ansible | `IN PROGRESS` | `NOT RUN` | [Issue #2](https://github.com/MahmoudKhaled3/nile-care-hospital/issues/2) | `<PENDING>` | Handoff skeleton, build-notes template and Ansible drafts submitted (`team/HANDOFF-Youssef-Al-Sayed.md`, `team/linux-build-notes.md`, `team/youssef-linux/ansible/`). Only YAML parsing was checked; no VM built and no playbook run yet. Next: ISO hash, build emr01, then run Ansible syntax-check/ping once Shaker hands over siem01. |
+| Youssef Al-Sayed | emr01, pacs01, portal01, lin-client, Ansible | `IN PROGRESS` | `NOT RUN` | [Issue #2](https://github.com/MahmoudKhaled3/nile-care-hospital/issues/2) | [#9](https://github.com/MahmoudKhaled3/nile-care-hospital/pull/9) | Handoff skeleton, build-notes template and Ansible drafts submitted (`team/HANDOFF-Youssef-Al-Sayed.md`, `team/linux-build-notes.md`, `team/youssef-linux/ansible/`). Only YAML parsing was checked; no VM built and no playbook run yet. Next: ISO hash, build emr01, then run Ansible syntax-check/ping once Shaker hands over siem01. |
 | Iprahim Said | cloud-dr, Azure networking, VPN, Blob, Monitor | `PARTIAL` | `MEASURED` | [Issue #3](https://github.com/MahmoudKhaled3/nile-care-hospital/issues/3) | `<PENDING>` | Azure resources provisioned in `spaincentral` (`Standard_D2s_v4`, `vnet-dr` `172.16.0.0/16`, `nsg-dr`, `cloud-dr` Public IP `158.158.106.107` / Private `172.16.10.10`, `nilecarebkup561983` 365-day immutability + versioning, Monitor alerts `cloud-dr-cpu` & `blob-capacity`, `VM deallocated`) per `team/azure-resources.txt`. Region/SKU switched from `swedencentral`/`Standard_B2ats_v2` due to subscription `sys.regionrestriction` policy; awaiting Mahmoud sign-off on deviation and Gate 3 for Gate 4 VPN/replica live peering. |
 | Mahmed Salh | Synthea/DICOM provenance, Chapters 1-2, references, compliance | `PENDING` | `NOT RUN` | [Issue #4](https://github.com/MahmoudKhaled3/nile-care-hospital/issues/4) | `<PENDING>` | Submit source/licence/hash manifest and reviewed references. |
-| Mahmed Shaker | siem01, Wazuh, diagrams, evidence, report QA | `PENDING` | `NOT RUN` | [Issue #5](https://github.com/MahmoudKhaled3/nile-care-hospital/issues/5) | `<PENDING>` | Submit base siem01 handoff, evidence register, and report QA notes. |
+| Mahmed Shaker | siem01, Wazuh, diagrams, evidence, report QA | `IN PROGRESS` | `STAGED` | [Issue #5](https://github.com/MahmoudKhaled3/nile-care-hospital/issues/5) | [#11](https://github.com/MahmoudKhaled3/nile-care-hospital/pull/11) | Staging submitted in `team/Shaker-siem/`: siem01 base VM (Ubuntu 24.04.3, 2 vCPU / 4 GB / 24 GB, Lynis index 64 before hardening) and standalone Wazuh v4.9.2 with decoder `openemr_audit` and rules 100100/100110/100120/100130/100140; rule 100100 was verified in `wazuh-logtest` only, not from a live host. Handoff, Appendix C register, Chapter 9 tables, `report-qa.md` and the Gate 5/6 runbook are committed. Next: rebuild on VMnet16 at `10.10.60.21`, then Gate 5 agent enrollment and the live VIP alert. |
 
 ## Gate state
 
 | Gate | State | Evidence / next action |
 |---|---|---|
 | Gate 1 - VMware networks and fw01 | `PARTIAL` | VMnet10 and VMnet16 screenshots exist outside this repository; verify VMnet12/13/14/15/17 read-only before sign-off. |
-| Gate 2 - Windows and AD | `<PENDING>` | Requires accepted Mahmoud Windows handoff and actual dcdiag/DNS/DHCP evidence. |
+| Gate 2 - Windows and AD | `PARTIAL` | See the 2026-12-09 Windows / AD addendum below: AD replication, DHCP authorization and failover, SYSVOL/NETLOGON and DFSR state were observed. Client DNS/DHCP and failover tests, share/ACL parity, GPO client evidence and System State backup/restore remain `<PENDING>`. |
 | Gate 3 - Linux base and Ansible | `<PENDING>` | Requires Youssef handoff and Shaker's base siem01 handoff. |
 | Gate 4 - Azure and IPsec | `<PENDING>` | Requires Iprahim cloud evidence and Youssef replication prerequisites. |
-| Gate 5 - Wazuh and integrated monitoring | `<PENDING>` | Requires Shaker's Wazuh evidence with Mahmoud's Suricata/pfSense inputs. |
+| Gate 5 - Wazuh and integrated monitoring | `<PENDING>` | siem01 staging and the Gate 5/6 runbook are ready (`team/Shaker-siem/docs/Gate5-Gate6-Runbook.md`). Live enrollment and the VIP alert wait on Gate 3 and Gate 4. |
 | Gate 6 - Backup, restore, and release | `<PENDING>` | Requires measured restore evidence, report QA, and Mahmoud final sign-off. |
 
 ## Update rule
@@ -37,3 +37,4 @@ Mahmoud's Windows/AD work has advanced and is now documented in [WINDOWS-AD-PROG
 - Both DCs publish SYSVOL and NETLOGON. Both report DFSR State 4 for SYSVOL and Department Data. DC02 Event 4604 confirms initial SYSVOL sync with DC01; Events 2212/2214 show successful recovery after an unexpected shutdown.
 - DC01 Event 5008 errors at 17:59 still require full-message review. Department share names/paths differ between DCs, so share-content replication and ACL parity are not yet accepted.
 - Remaining Gate 2 work: full 5008 review, fresh dcdiag/repadmin evidence, client DNS/DHCP and DHCP failover tests, share/NTFS/SMB permission validation, FSRM, drive mapping and GPO client tests, AppLocker enforcement evidence, and System State backup/restore validation.
+
