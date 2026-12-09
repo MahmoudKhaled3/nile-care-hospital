@@ -49,3 +49,6 @@ Mahmoud's Windows/AD work has advanced and is now documented in [WINDOWS-AD-PROG
 
 
 **Additional File Services findings (2026-12-09):** DC02 E: reports an unusable zero-size volume entry with no filesystem; `E:\` does not exist. HR/Profiles/users data shares therefore point to unavailable paths. DC01 SIDs ending `-1121`, `-1116`, `-500` remain unresolved by `SecurityIdentifier.Translate`; compare their SID namespace with the current domain and query AD objects before modifying ACLs. No storage, share, or ACL changes made.
+
+
+**DC02 storage clarification (2026-12-09):** Screenshot confirms E: is the optical DVD drive and F: is the healthy `NileCare-Data` volume (~9.41 GB free). Previous zero-size E: output was not a failed data disk. HR, Profiles, and users data SMB shares still reference non-existent E: paths; inspect F: directory layout and choose intended paths before repointing shares.
