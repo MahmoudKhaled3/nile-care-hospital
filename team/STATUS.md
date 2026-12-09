@@ -52,3 +52,6 @@ Mahmoud's Windows/AD work has advanced and is now documented in [WINDOWS-AD-PROG
 
 
 **DC02 storage clarification (2026-12-09):** Screenshot confirms E: is the optical DVD drive and F: is the healthy `NileCare-Data` volume (~9.41 GB free). Previous zero-size E: output was not a failed data disk. HR, Profiles, and users data SMB shares still reference non-existent E: paths; inspect F: directory layout and choose intended paths before repointing shares.
+
+
+**DFSR Department Data membership verified (2026-12-09):** Both DCs report the configured replicated-folder membership Enabled: DC01 `E:\NileCare\Departments`, DC02 `F:\NileCare\Departments`. This does not establish SMB share-path alignment or content/ACL parity; actual directory inventories and share mappings remain to be reconciled.
