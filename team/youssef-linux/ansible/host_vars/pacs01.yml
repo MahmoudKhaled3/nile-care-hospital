@@ -1,0 +1,9 @@
+ntp_source: 10.10.30.1
+has_nginx: true
+ufw_service_ports: [443]
+# DICOM (4242/104) and SMB (445) are intra-VLAN 30 only per A. Confirm the exact
+# DICOM port in A section 3.3 before enabling, then uncomment:
+# ufw_extra_rules:
+#   - { src: 10.10.30.0/24, port: 4242, proto: tcp }
+#   - { src: 10.10.30.0/24, port: 445,  proto: tcp }
+ufw_extra_rules: []

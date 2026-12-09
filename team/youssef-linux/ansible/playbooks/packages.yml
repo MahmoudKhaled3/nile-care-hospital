@@ -1,0 +1,42 @@
+---
+# B5 7.3. Baseline packages per role.
+- name: Baseline packages per role
+  hosts: linux
+  become: true
+  tasks:
+    - name: Common packages
+      ansible.builtin.apt:
+        name: [vim, curl, unzip, chrony, ufw, fail2ban, auditd, rsyslog, lynis, unattended-upgrades]
+        state: present
+        update_cache: true
+
+    - name: EMR stack (emr01)
+      ansible.builtin.apt:
+        name: [nginx, mariadb-server, php8.3-fpm]
+        state: present
+      when: inventory_hostname == "emr01"
+
+    - name: PACS stack (pacs01)
+      ansible.builtin.apt:
+        name: [orthanc, orthanc-dicomweb, orthanc-webviewer, dcmtk]
+        state: present
+      when: inventory_hostname == "pacs01"
+
+    - name: Modality simulator tools (lin-client)
+      ansible.builtin.apt:
+        name: [dcmtk]
+        state: present
+      when: inventory_hostname == "lin-client"
+
+    - name: chrony source (ntp_source from host_vars)
+      ansible.builtin.copy:
+        dest: /etc/chrony/sources.d/local.sources
+        mode: "0644"
+        content: "pool {{ ntp_source }} iburst\n"
+      notify: restart chrony
+
+  handlers:
+    - name: restart chrony
+      ansible.builtin.service:
+        name: chrony
+        state: restarted

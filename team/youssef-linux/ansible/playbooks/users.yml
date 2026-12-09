@@ -1,0 +1,33 @@
+---
+# B5 7.1. Run ONLY after the public key is confirmed in place (key task runs before
+# password auth is turned off, but verify key login manually first to avoid lockout).
+- name: Manage local admin account
+  hosts: linux:!siem01
+  become: true
+  tasks:
+    - name: opsadmin user
+      ansible.builtin.user:
+        name: opsadmin
+        shell: /bin/bash
+        groups: sudo
+        append: true
+        state: present
+
+    - name: Authorized key
+      ansible.posix.authorized_key:
+        user: opsadmin
+        key: "{{ lookup('file', '~/.ssh/id_ed25519.pub') }}"
+
+    - name: Password auth off (keys only)
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config.d/20-keys-only.conf
+        create: true
+        mode: "0644"
+        line: "PasswordAuthentication no"
+      notify: restart sshd
+
+  handlers:
+    - name: restart sshd
+      ansible.builtin.service:
+        name: ssh
+        state: restarted

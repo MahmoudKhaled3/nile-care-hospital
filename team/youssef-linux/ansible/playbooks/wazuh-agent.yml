@@ -1,0 +1,71 @@
+---
+# B5 7.4. Gate 5 only. Manager 10.10.60.21: events TCP 1514, enrollment TCP 1515.
+# Agree the agent version with Shaker: the agent must not be newer than the manager.
+# Record the installed version in linux-build-notes.md.
+- name: Deploy Wazuh agent
+  hosts: linux:!siem01
+  become: true
+  vars:
+    wazuh_manager: 10.10.60.21
+    wazuh_apt_repo: "https://packages.wazuh.com/4.x/apt/"
+    wazuh_apt_key: "https://packages.wazuh.com/key/GPG-KEY-WAZUH"
+    wazuh_keyring: /usr/share/keyrings/wazuh.asc
+    # Set to the manager's version (e.g. "4.x.y-1") once Shaker confirms. Empty = latest.
+    wazuh_agent_version: ""
+  tasks:
+    - name: Wazuh GPG key
+      ansible.builtin.get_url:
+        url: "{{ wazuh_apt_key }}"
+        dest: "{{ wazuh_keyring }}"
+        mode: "0644"
+
+    - name: Wazuh repo
+      ansible.builtin.apt_repository:
+        repo: "deb [signed-by={{ wazuh_keyring }}] {{ wazuh_apt_repo }} stable main"
+        filename: wazuh
+        state: present
+
+    - name: Install agent
+      ansible.builtin.apt:
+        name: "{{ 'wazuh-agent=' ~ wazuh_agent_version if wazuh_agent_version else 'wazuh-agent' }}"
+        state: present
+        update_cache: true
+
+    - name: Point agent at manager
+      ansible.builtin.replace:
+        path: /var/ossec/etc/ossec.conf
+        regexp: '<address>.*</address>'
+        replace: "<address>{{ wazuh_manager }}</address>"
+      notify: restart wazuh
+
+    - name: Read OpenEMR audit log (emr01 only)
+      ansible.builtin.blockinfile:
+        path: /var/ossec/etc/ossec.conf
+        marker: "<!-- {mark} ANSIBLE openemr audit -->"
+        insertbefore: '</ossec_config>'
+        block: |
+          <localfile>
+            <log_format>syslog</log_format>
+            <location>/var/log/openemr/audit.log</location>
+          </localfile>
+      when: inventory_hostname == "emr01"
+      notify: restart wazuh
+
+    - name: Read fail2ban log
+      ansible.builtin.blockinfile:
+        path: /var/ossec/etc/ossec.conf
+        marker: "<!-- {mark} ANSIBLE fail2ban -->"
+        insertbefore: '</ossec_config>'
+        block: |
+          <localfile>
+            <log_format>syslog</log_format>
+            <location>/var/log/fail2ban.log</location>
+          </localfile>
+      notify: restart wazuh
+
+  handlers:
+    - name: restart wazuh
+      ansible.builtin.service:
+        name: wazuh-agent
+        state: restarted
+        enabled: true
