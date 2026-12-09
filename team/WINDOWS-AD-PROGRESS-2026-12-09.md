@@ -51,7 +51,9 @@
 
 **Recovery observed:** DFSR service is running; Event 2214 confirms recovery on C: and F:; Event 1206 confirms successful configuration contact; Event 4604 confirms DC02 completed initial SYSVOL sync with DC01; both DCs report State 4 for SYSVOL and Department Data; SYSVOL and NETLOGON are shared on both.
 
-**Follow-up evidence (DC01, 2026-12-09):** Full Event 5008 messages show RPC error 1722 (RPC server unavailable) to partner DC02 (10.10.70.12) for both `Domain System Volume` and `NileCare-Department-Data` at 17:59:08. At 18:25:44, Event 5004 reports successful inbound connections from DC02 for both groups. The 5004 records use the exact same connection IDs and replication group IDs as the earlier 5008 errors. This is strong evidence that the failed connections subsequently recovered. Combined with State 4 on both DCs and the published SYSVOL/NETLOGON shares, there is no current DFSR connection failure demonstrated by this event pair. Continue normal monitoring and recheck backlog; do not perform authoritative/non-authoritative SYSVOL restore or delete DFSR databases without new evidence.
+**Follow-up evidence (DC01, 2026-12-09):** Full Event 5008 messages show RPC error 1722 (RPC server unavailable) to partner DC02 (10.10.70.12) for both `Domain System Volume` and `NileCare-Department-Data` at 17:59:08. At 18:25:44, Event 5004 reports successful inbound connections from DC02 for both groups. The 5004 records use the exact same connection IDs and replication group IDs as the earlier 5008 errors. This is strong evidence that the failed connections subsequently recovered. Combined with State 4 on both DCs and the published SYSVOL/NETLOGON shares, there is no current DFSR connection failure demonstrated by this event pair.
+
+**Backlog follow-up (DC01, 2026-12-09):** `Get-DfsrBacklog` was run in both directions for `Domain System Volume` / `SYSVOL Share` (DC01 → DC02 and DC02 → DC01). Both commands returned to the prompt without listing any backlog files or errors. This is consistent with an empty SYSVOL backlog in both directions at the time of the check. The raw command output should be retained as evidence; if strict numeric confirmation is required, rerun with `-Verbose` or `dfsrdiag backlog` and capture the explicit backlog count. Continue normal monitoring; do not perform authoritative/non-authoritative SYSVOL restore or delete DFSR databases without new evidence.
 
 ### DHCP authorization startup warnings
 Earlier DC02 diagnostics included DHCP Events 423/416 indicating the service could not find an authorised directory server during startup. Current checks show both DCs authorised, DHCPServer running on DC02, and failover State `Normal`.
@@ -80,7 +82,8 @@ Before claiming department-file replication is complete:
 - [ ] Review fresh DHCP Server logs on both DCs.
 - [ ] Test a real client lease from Clinical/Admin/Guest through the intended pfSense DHCP relay.
 - [ ] Perform a controlled DHCP failover test and verify lease continuity on the partner.
-- [ ] Inspect full DFSR Event 5008 messages and recheck backlog in both directions.
+- [x] Inspect full DFSR Event 5008 messages: RPC 1722 at 17:59 followed by Event 5004 successful inbound connections at 18:25 using matching connection IDs.
+- [x] Run `Get-DfsrBacklog` for SYSVOL in both directions; both commands returned no backlog entries and no errors. Retain output; obtain explicit numeric confirmation if required.
 
 ### Priority 2: file services and policies
 - [ ] Reconcile DC01/DC02 share names, paths and DFSR membership. State 4 alone does not prove every share is replicated.
@@ -98,7 +101,7 @@ Before claiming department-file replication is complete:
 - [ ] Update supervisor status only after evidence review.
 
 ## 5. Gate 2 assessment
-**PARTIAL / IN PROGRESS.** AD replication, secure channel, DNS locator checks, DHCP authorization/failover configuration, SYSVOL/NETLOGON publication and DFSR State 4 have been observed. DC01's RPC 1722 Event 5008 errors at 17:59 were followed by successful Event 5004 inbound connections at 18:25 using the same connection IDs for both replication groups. This supports recovery of the DFSR connection. Gate 2 is not accepted yet because client-side DNS/DHCP tests, failover testing, department share/ACL validation, GPO client evidence and backup/restore evidence remain outstanding.
+**PARTIAL / IN PROGRESS.** AD replication, secure channel, DNS locator checks, DHCP authorization/failover configuration, SYSVOL/NETLOGON publication and DFSR State 4 have been observed. DC01's RPC 1722 Event 5008 errors at 17:59 were followed by successful Event 5004 inbound connections at 18:25 using the same connection IDs for both replication groups. `Get-DfsrBacklog` for SYSVOL returned no entries in either direction, consistent with an empty backlog at query time. Gate 2 is not accepted yet because client-side DNS/DHCP tests, failover testing, department share/ACL validation, GPO client evidence and backup/restore evidence remain outstanding.
 
 ## 6. Operational safety
 - Never publish credentials, private keys, PSKs, patient data or unredacted configuration exports.
