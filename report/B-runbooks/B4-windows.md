@@ -285,13 +285,13 @@ This addendum records the lab state observed in Mahmoud's console sessions. The 
 
 ### Shares, NTFS permissions and FSRM
 - FSRM quotas are configured at 5 GB for HR and IT; executable file screens are configured. Harmless client-side block/event verification remains pending.
-- DC01 HR and IT shares point to legacy paths under `E:\\Departments`. DC01 HR/IT NTFS roots showed `Everyone: FullControl`; legacy ACL SIDs use a different domain SID namespace than current `nilecare.local`. `Get-ADTrust -Filter *` returned no trusts. Export the ACLs and confirm replacement groups before changing them.
+- DC01 HR and IT shares point to legacy paths under `E:\Departments`. DC01 HR/IT NTFS roots showed `Everyone: FullControl`; legacy ACL SIDs use a different domain SID namespace than current `nilecare.local`. `Get-ADTrust -Filter *` returned no trusts. Export the ACLs and confirm replacement groups before changing them.
 - DC02 E: is the DVD drive; F: is the healthy `NileCare-Data` volume. DC02 HR, Profiles and users-data share definitions still point to old E: paths that do not exist on DC02.
-- DC02 `F:\\NileCare\\Departments` currently contains Billing, Emergency, IT, Nursing, Pharmacy and Radiology; HR is absent. On DC01, HR/IT share paths do not consistently sit beneath `E:\\NileCare\\Departments`. Department content parity and NTFS effective access are not proven.
-- The only narrow ACL recovery performed was on DC01 `E:\\Departments\\IT\\New folder` and its test file; the empty test file hash then succeeded. No department-wide ACL remediation or share repointing has been performed. Do not move data or recreate/repoint shares until authoritative locations, content manifests and ACL backups are agreed.
+- DC02 `F:\NileCare\Departments` currently contains Billing, Emergency, IT, Nursing, Pharmacy and Radiology; HR is absent. On DC01, HR/IT share paths do not consistently sit beneath `E:\NileCare\Departments`. Department content parity and NTFS effective access are not proven.
+- The only narrow ACL recovery performed was on DC01 `E:\Departments\IT\New folder` and its test file; the empty test file hash then succeeded. No department-wide ACL remediation or share repointing has been performed. Do not move data or recreate/repoint shares until authoritative locations, content manifests and ACL backups are agreed.
 
 ### Backup preparation
 - Windows Server Backup feature installed on DC01.
-- New 30 GB VMware virtual disk prepared as GPT/NTFS `F:\\NileCare-Backup` with about 27.42 GB free after formatting.
-- VMware Shared Folder `\\\\vmware-host\\Shared Folders\\NileCare-Backups` maps to host `D:\\NileCare-Backups`; a test file was successfully created from DC01.
+- New 30 GB VMware virtual disk prepared as GPT/NTFS `F:\NileCare-Backup` with about 27.42 GB free after formatting.
+- VMware Shared Folder `\\vmware-host\Shared Folders\NileCare-Backups` maps to host `D:\NileCare-Backups`; a test file was successfully created from DC01.
 - System State backup to F: started at 21:59 on 2026-12-09. The last visible console output was still identifying files (18,538 identified); successful completion, `wbadmin get versions` and restore are pending. B8's intended DC02/Restic/Blob chain is not yet complete.
