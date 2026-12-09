@@ -46,3 +46,6 @@ Mahmoud's Windows/AD work has advanced and is now documented in [WINDOWS-AD-PROG
 
 
 **File Services follow-up (2026-12-09):** DC02 `Test-Path` reports the HR, Profiles, and users data share paths on E: are missing; department paths for Billing/Emergency/IT/Nursing/Pharmacy/Radiology on F: exist. E: reports Healthy with zero free space; F: reports Healthy with ~10.1 GB free. No share or ACL changes have been made. Verify E: volume identity/capacity and resolve DC01 HR/IT share SIDs before correcting paths or permissions.
+
+
+**Additional File Services findings (2026-12-09):** DC02 E: reports an unusable zero-size volume entry with no filesystem; `E:\` does not exist. HR/Profiles/users data shares therefore point to unavailable paths. DC01 SIDs ending `-1121`, `-1116`, `-500` remain unresolved by `SecurityIdentifier.Translate`; compare their SID namespace with the current domain and query AD objects before modifying ACLs. No storage, share, or ACL changes made.
