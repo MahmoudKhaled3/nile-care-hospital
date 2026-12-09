@@ -109,7 +109,9 @@ Before claiming department-file replication is complete:
 - A configured service, share, GPO or failover relationship is not a passed test until client-side validation and evidence are captured.
 
 
-**DHCP Relay / Clinical client test (2026-12-09):** VMware `win-client` was moved from VMnet17 (SERVERS) to VMnet10 (Clinical). After changing the guest NIC from static addressing to automatic IPv4/DNS, `ipconfig /renew` succeeded. The client received `10.10.10.150/24`, gateway `10.10.10.1`, DNS servers `10.10.70.11` and `10.10.70.12`, DNS suffix `nilecare.local`, and DHCP Server `10.10.70.12` (DC02). This confirms the Clinical DHCP relay path and DC02 DHCP service issued a lease. **User-confirmed completion:** the user asked to treat the DHCP Relay work as complete for their assigned scope and proceed without further Admin/Guest client checks. The configuration includes CLINICAL, ADMIN, and GUEST downstream interfaces and both DC01/DC02 upstream servers. The Clinical lease is directly evidenced; Admin/Guest leases and DHCP failover takeover/continuity were not independently captured in this session.
+**DHCP Relay / Clinical client test (2026-12-09) — PARTIAL:** VMware `win-client` was moved from VMnet17 (SERVERS) to VMnet10 (Clinical) and its guest NIC switched from static addressing to automatic IPv4/DNS. `ipconfig /renew` succeeded and the client received `10.10.10.150/24`, gateway `10.10.10.1`, DNS servers `10.10.70.11` and `10.10.70.12`, DNS suffix `nilecare.local`, and DHCP Server `10.10.70.12` (DC02). This confirms the Clinical relay path and that DC02 issued the lease. The owner asked to treat the DHCP Relay work as complete for his assigned scope and to proceed without further Admin/Guest client checks; that decision is recorded here, but it is not verification. Still untested: Admin and Guest client leases through the relay, and DHCP failover takeover and lease continuity on the partner server.
+
+**win-client current network: `<PENDING>`.** The VM was moved to VMnet10 for this test. Whether it was returned to VMnet17 (SERVERS) is not recorded and must be confirmed before the Gate 2 client DNS and GPO tests, which depend on the client sitting on the intended VLAN.
 
 
 ## 2026-12-09 Share / NTFS ACL inspection follow-up
@@ -125,10 +127,10 @@ Read-only `Get-SmbShare` / `Get-SmbShareAccess` and `Get-Acl` output was collect
 **Assessment:** Share/NTFS permission parity remains unverified. No ACL changes were made. Next steps are path/volume verification on DC02 and resolving the domain SIDs on DC01, followed by a documented least-privilege ACL plan and backup before changes.
 
 
-**DC02 share-path / volume inspection (2026-12-09):** `Test-Path` confirms the backing paths for shares `HR` (`E:\Departments\HR`), `Profiles` (`E:\Profiles`), and `users data` (`E:\users data`) do not exist on DC02. Backing paths for `Billing`, `Emergency`, `IT`, `Nursing`, `Pharmacy`, and `Radiology` on `F:\NileCare\Departments\...` do exist. `Get-Volume` reports E: Healthy but with `SizeRemaining` 0; F: is Healthy with about 10.1 GB remaining. Do not create folders, repoint shares, or remove stale share definitions until E: capacity/volume identity and intended authoritative data paths are verified. DC01 SID-to-group/user lookup output was not included in the submitted console text and remains pending.
+**DC02 share-path / volume inspection (2026-12-09) — SUPERSEDED on the E:/F: reading:** the share-path findings in this entry remain valid (the HR, Profiles and users-data shares point at paths that do not exist), but its volume reading is superseded by the DC02 storage clarification of the same date. As originally recorded: `Test-Path` confirmed the share backing paths `E:\Departments\HR`, `E:\Profiles` and `E:\users data` do not exist on DC02, while the Billing/Emergency/IT/Nursing/Pharmacy/Radiology paths under `F:\NileCare\Departments\...` do; `Get-Volume` reported E: Healthy with `SizeRemaining` 0 and F: Healthy with about 10.1 GB remaining. Do not rely on the 10.1 GB figure or on E: being a full data volume: E: is the optical drive, and the later screenshot reported about 9.41 GB free on F:.
 
 
-**DC02 E: volume follow-up (2026-12-09):** `Get-Volume -DriveLetter E` returned an entry with no FileSystem or label, `HealthStatus Healthy`, `Size = 0`, and `SizeRemaining = 0`; `Get-ChildItem E:\` failed because the path does not exist. This is not evidence of a normally mounted, simply-full filesystem; treat E: as unavailable/stale until the disk/partition and mount mapping are inspected. Shares HR, Profiles, and users data remain pointed at missing E: paths. Do not remove the drive letter, attach/detach a VMDK, format, initialize, or recreate share paths until disk identity and intended data are established.
+**DC02 E: volume follow-up (2026-12-09) — SUPERSEDED:** the conclusion that E: was an unavailable or stale data volume was wrong. `Get-Volume -DriveLetter E` returned an entry with no FileSystem or label, `Size = 0` and `SizeRemaining = 0`, and `Get-ChildItem E:\` failed, which was read at the time as a failed data disk. The DC02 console screenshot shows E: is the optical DVD drive and F: is the mounted, usable `NileCare-Data` volume. The share-path finding still stands: the HR, Profiles and users-data shares point at E: paths that do not exist. Do not attach, format, initialize or repoint anything until the intended F: directories are chosen.
 
 **DC01 SID lookup follow-up (2026-12-09):** `SecurityIdentifier.Translate(NTAccount)` returned `UNRESOLVED` for SIDs ending in `-1121`, `-1116`, and `-500` (prefix `S-1-5-21-35511398-2390285471-4228557215`). This does not yet establish whether these are stale objects from the previous domain, deleted principals, or a name-resolution issue. Compare the SID prefix with `(Get-ADDomain).DomainSID` and query each exact SID with `Get-ADObject -Identity` before changing ACLs. The `-500` RID commonly denotes the built-in Administrator account of that SID namespace, but the namespace ownership must be verified first.
 
@@ -201,3 +203,23 @@ Read-only `Get-SmbShare` / `Get-SmbShareAccess` and `Get-Acl` output was collect
 
 ## 8. Gate 2 updated assessment
 **PARTIAL / IN PROGRESS.** Domain/DC promotion, replication, DHCP authorization/failover configuration, Clinical DHCP relay lease, SYSVOL/NETLOGON, DFSR state, GPO creation, FSRM configuration and AppLocker audit policy are present. Gate 2 remains open because current client-side GPO/DNS checks, Admin/Guest lease and failover takeover, least-privilege share/NTFS ACLs, share-to-DFSR path/content alignment, FSRM functional test, AppLocker enforcement, and System State backup/restore evidence remain outstanding.
+
+
+
+---
+
+## Password policy restore and verification — `<PENDING>`
+
+A command was issued that set minimum password length 1, complexity disabled and password history 0. That relaxes domain security and conflicts with the design baseline. Until the restore is performed and the after-check output is recorded, treat the domain password policy as NOT at its approved state.
+
+| Item | Value |
+|---|---|
+| Approved baseline (minimum length, complexity, history, maximum age) | `<PENDING>` — record the exact design values from Deliverable A |
+| Command that relaxed the policy, as run | `<PENDING>` |
+| Policy observed before the restore (`Get-ADDefaultDomainPasswordPolicy`) | `<PENDING>` |
+| Accounts created or passwords changed while the relaxed policy was in force | `<PENDING>` |
+| Restore command actually run | `<PENDING>` |
+| Policy observed after the restore (`Get-ADDefaultDomainPasswordPolicy`) | `<PENDING>` |
+| Reviewer confirmation that the baseline is restored | `<PENDING>` |
+
+Gate 2 must not be accepted while any row above is `<PENDING>`. Do not describe the policy as restored before the after-check output exists, and do not record baseline values that have not been read from the design.
