@@ -292,3 +292,10 @@ This section records the current lab implementation. It does not replace the ori
 - Keep Gate 1 `PARTIAL` until the evidence is saved and reviewed. Do not treat a configured relay or firewall rule as a passed functional test.
 
 **Evidence state:** Configuration is reported/reproduced in the lab, but required screenshots and raw test outputs have not yet been added to the controlled evidence index.
+
+
+## 2026-12-09 functional connectivity update
+- DC01 (`10.10.70.11`) successfully reached the SERVERS gateway (`10.10.70.1`) by ICMP Echo after a narrowly scoped allow rule was added on Firewall → Rules → SERVERS (source DC01 host, destination SERVERS gateway, ICMP Echo request).
+- Verification from DC01: ping 4/4 replies, 0% loss; TCP 443 to `1.1.1.1` and `google.com` succeeded; DNS resolution for `google.com` succeeded.
+- TCP 443 and TCP 53 tests to `10.10.70.1` failed before the ICMP change. These are firewall-local services and are separate from outbound HTTPS. `tracert -d 1.1.1.1` received no hop replies, which alone does not prove routing failure.
+- This validates DC01 gateway ICMP and outbound HTTPS only. Guest isolation, logged deny/default-deny, WAN NAT/443, and Suricata/syslog forwarding remain to be functionally tested. Keep Gate 1 PARTIAL.
