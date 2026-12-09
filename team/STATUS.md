@@ -98,7 +98,7 @@ Mahmoud's Windows/AD work has advanced and is now documented in [WINDOWS-AD-PROG
 - Windows Server Backup feature installed on DC01.
 - A new 30 GB VMware virtual disk was initialized GPT and formatted NTFS as `F:` label `NileCare-Backup`; reported free space after formatting was about 27.42 GB.
 - VMware Shared Folder `\\vmware-host\Shared Folders\NileCare-Backups` maps to host folder `D:\NileCare-Backups`; a test file was created successfully from DC01, confirming write access.
-- DC01 System State backup was started to `F:` on 2026-12-09 at 21:59. The last visible console output was still enumerating files (18,538 identified); successful completion and `wbadmin get versions -backupTarget:F:` are not yet recorded. No restore test or verified copy to the host archive is recorded.
+- **DC01 System State backup completed successfully** to `F:`. The completion message supplied on 2026-12-09 states: `The backup of the system state successfully completed [12/9/2026 8:40 PM]`. Windows Server Backup log: `C:\Windows\Logs\WindowsServerBackup\Backup-09-12-2026_19-59-52.log`. Next verification: `wbadmin get versions -backupTarget:F:` and inspect the backup set. Off-host archive copy and restore test are still pending.
 - This local F: run is an interim backup test, not proof that the B8 target architecture (`\\DC02\Backups` plus DC02/Restic/Blob retention) is complete.
 
 Gate 1 and Gate 2 remain PARTIAL. User-visible console activity is documented, but the raw evidence files and independent review required for acceptance are not yet complete.
