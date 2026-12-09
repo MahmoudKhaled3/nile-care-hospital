@@ -294,4 +294,4 @@ This addendum records the lab state observed in Mahmoud's console sessions. The 
 - Windows Server Backup feature installed on DC01.
 - New 30 GB VMware virtual disk prepared as GPT/NTFS `F:\NileCare-Backup` with about 27.42 GB free after formatting.
 - VMware Shared Folder `\\vmware-host\Shared Folders\NileCare-Backups` maps to host `D:\NileCare-Backups`; a test file was successfully created from DC01.
-- System State backup to F: started at 21:59 on 2026-12-09. The last visible console output was still identifying files (18,538 identified); successful completion, `wbadmin get versions` and restore are pending. B8's intended DC02/Restic/Blob chain is not yet complete.
+- System State backup to F: is **confirmed completed successfully** by the operator's Windows Server Backup message (`12/9/2026 8:40 PM`). Log: `C:\\Windows\\Logs\\WindowsServerBackup\\Backup-09-12-2026_19-59-52.log`. `wbadmin get versions`, backup-set inspection, off-host archive verification and restore are still pending. B8's intended DC02/Restic/Blob chain is not yet complete.
