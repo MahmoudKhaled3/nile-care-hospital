@@ -179,8 +179,9 @@ RTO = T1 − T0 (placeholder until executed). Failback: reverse `CHANGE REPLICAT
   ```powershell
   & "$env:windir\System32\wbadmin.exe" start systemstatebackup -backuptarget:F: -quiet
   ```
-- The last console output supplied to the review was still enumerating the system-state files and had reached 18,538 identified files. The transcript does not yet show the final success/failure message.
-- Required next evidence: `wbadmin get versions -backupTarget:F:`, success message, backup size/inventory and a controlled restore validation. Until those exist, System State backup is **IN PROGRESS**, not DONE.
+- **Completion is now confirmed:** the operator supplied the Windows Server Backup message `The backup of the system state successfully completed [12/9/2026 8:40 PM]`.
+- Windows Server Backup log: `C:\\Windows\\Logs\\WindowsServerBackup\\Backup-09-12-2026_19-59-52.log`.
+- Required next evidence: `wbadmin get versions -backupTarget:F:`, inspect backup version/catalog and backup size/inventory, verify an off-host copy, and perform a controlled restore validation. The System State job is **COMPLETED**, but the backup-and-recovery work package remains **PARTIAL** until verification and restore succeed.
 
 ### Design deviation / relationship to the approved B8 chain
 - The B8 design above specifies DC01 System State to `\DC02\Backups`, followed by DC02 Restic protection of `D:\Shares` and `D:\Backups` to Azure Blob.
