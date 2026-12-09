@@ -76,7 +76,7 @@ Mahmoud's Windows/AD work has advanced and is now documented in [WINDOWS-AD-PROG
 - Eight adapters/interfaces assigned: WAN on VMnet8; CLINICAL `10.10.10.1/24`; ADMIN `10.10.20.1/24`; MEDICAL `10.10.30.1/24`; DMZ `10.10.40.1/24`; GUEST `10.10.50.1/24`; MGMT `10.10.60.1/24`; SERVERS `10.10.70.1/24`. WebGUI access from MGMT was reported working.
 - DNS Resolver enabled; upstream forwarders `1.1.1.1` and `9.9.9.9`; domain override `nilecare.local` to DC01; host overrides reported for emr01, pacs01 and portal01.
 - DHCP Relay configured for CLINICAL, ADMIN and GUEST with DC01/DC02 as destinations. The Clinical lease is directly observed; Admin/Guest client leases and takeover behaviour are not yet independently evidenced.
-- Initial firewall aliases/interface rules were created. Exact rule ordering, default-deny behaviour, logging, Guest isolation, WAN NAT/443 and IDS forwarding still require review and functional evidence. Do not mark Gate 1 PASS yet.
+- Initial firewall aliases/interface rules were created. On 2026-12-09, DC01 (`10.10.70.11`) successfully pinged the SERVERS gateway/pfSense (`10.10.70.1`) with 0% loss after a narrowly scoped ICMP Echo rule was added for DC01 -> pfSense. TCP 443 to `1.1.1.1` and `google.com` also succeeded. Earlier TCP tests to pfSense ports 443 and 53 failed; `tracert` received no hop replies, so those services/path are not considered validated. Guest isolation, default-deny/logging, WAN NAT/443 and IDS forwarding still require functional evidence. Gate 1 remains PARTIAL.
 
 ### DC01 / DC02 (configured and observed)
 - Domain `nilecare.local` / NetBIOS `NILECARE`. DC01 `10.10.70.11` is PDC and holds FSMO roles; DC02 `10.10.70.12` is an additional DNS/Global Catalog domain controller.
