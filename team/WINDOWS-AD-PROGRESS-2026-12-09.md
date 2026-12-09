@@ -1,0 +1,106 @@
+# Windows / Active Directory Progress and Troubleshooting Log
+
+**Date:** 2026-12-09  
+**Domain:** `nilecare.local`  
+**DC01:** `10.10.70.11` (PDC / all FSMO roles)  
+**DC02:** `10.10.70.12` (additional DC, DNS, Global Catalog)  
+**Status:** PARTIAL / IN PROGRESS. Lab command output was reviewed, but Gate 2 still requires client-side tests and evidence capture.
+
+## 1. Work completed and observed
+
+| Area | Observed result |
+|---|---|
+| AD domain and DCs | `nilecare.local`; DC01 and DC02 are present |
+| AD replication | `repadmin /showrepl` succeeded for all five naming contexts on both DCs; `repadmin /replsummary` showed 0 failures in both directions |
+| DNS / Kerberos | LDAP and Kerberos SRV records resolve for both DCs; DC02 secure-channel test succeeded; Kerberos ticket for NILECARE.LOCAL observed |
+| OUs / groups / users | NileCare OU hierarchy, department OUs, security groups and synthetic test users were created; retain final exports as evidence |
+| DHCP scopes | Clinical 10.10.10.0/24, Admin 10.10.20.0/24, Guest 10.10.50.0/24 active; legacy 192.168.1.0/24 inactive |
+| DHCP authorization | `Get-DhcpServerInDC` lists DC01 (10.10.70.11) and DC02 (10.10.70.12) |
+| DHCP failover | `NileCare-DHCP-Failover`, LoadBalance 50/50, State `Normal`, all three scopes assigned |
+| SYSVOL / NETLOGON | Both shares are present on DC01 and DC02 |
+| DFSR | Both DCs report State 4 for `Domain System Volume / SYSVOL Share` and `NileCare-Department-Data / Departments` |
+| SYSVOL initial sync | DC02 Event 4604 confirms initial SYSVOL sync completed with DC01 |
+| DFSR recovery | DC02 Events 2212 then 2214 show recovery after unexpected shutdown on C: and F: |
+| DFSR connectivity | DC02 Event 1206 confirms successful contact for DFSR configuration; DC01 Events 5004 appeared at 18:25:44 |
+| Department shares | Share names/paths differ between DC01 and DC02; content and ACL equivalence are not yet proven |
+
+### DHCP details observed
+- Clinical: 10.10.10.100–200, router 10.10.10.1, DNS 10.10.70.11, domain `nilecare.local`.
+- Admin: 10.10.20.100–200, router 10.10.20.1, DNS 10.10.70.11.
+- Guest: 10.10.50.50–250, router 10.10.50.1, two-hour lease.
+- Failover is already configured. Do not create another relationship or duplicate independent scopes.
+
+## 2. Problems encountered and remediation
+
+### AD replication: KDC discovery and RPC failures
+**Symptoms:** Initial replication errors 1908 (KDC could not be found) and 1722 (RPC server unavailable).
+
+**Checks/fixes performed:** Checked time sync (offset approximately 70 ms), DNS LDAP/Kerberos SRV records, KDC/Netlogon/NTDS/DNS/RPC services, DC02 secure channel (`Test-ComputerSecureChannel`, `nltest /sc_query:nilecare.local`), and Kerberos ticket acquisition. Retried replication with `repadmin /replicate`.
+
+**Outcome:** Subsequent `repadmin /showrepl` succeeded for all five naming contexts on both DCs; `repadmin /replsummary` showed zero failures in both directions.
+
+### Remote Event Log access to DC02
+**Symptom:** Remote Event Log queries failed because DC02 used the Public firewall profile and Remote Event Log Management rules were disabled.
+
+**Fix:** Enabled the Remote Event Log Management firewall group on DC02, scoped to DC01 (10.10.70.11), with profiles set to Any.
+
+**Outcome:** `Get-WinEvent -ComputerName DC02` from DC01 subsequently succeeded.
+
+### DFSR interruption after unexpected VM shutdown
+**Symptoms:** Historical DFSR 5002/5014 errors included RPC 1753, 1726 and 1723. DC02 logged Event 2212 after an unexpected shutdown.
+
+**Recovery observed:** DFSR service is running; Event 2214 confirms recovery on C: and F:; Event 1206 confirms successful configuration contact; Event 4604 confirms DC02 completed initial SYSVOL sync with DC01; both DCs report State 4 for SYSVOL and Department Data; SYSVOL and NETLOGON are shared on both.
+
+**Open item:** DC01 showed two Event 5008 errors at 17:59 and two Event 5004 informational events at 18:25. Retrieve the full 5008 messages before closing the incident. Do not perform authoritative/non-authoritative SYSVOL restore or delete DFSR databases without new evidence.
+
+### DHCP authorization startup warnings
+Earlier DC02 diagnostics included DHCP Events 423/416 indicating the service could not find an authorised directory server during startup. Current checks show both DCs authorised, DHCPServer running on DC02, and failover State `Normal`.
+
+**Open item:** Review fresh DHCP Server events and perform client lease and failover tests. Historical startup events alone do not prove a current failure.
+
+### DNS registration detail
+DC02 A record resolves to 10.10.70.12. A link-local IPv6 AAAA record was also observed. No outage has been attributed to it. Review IPv6 design before changing registration; do not delete records speculatively.
+
+## 3. Important distinction: DFSR State 4 does not prove all department shares match
+Both DCs report State 4, but share names and paths differ. DC01 lists HR, IT, Profiles and users data among its shares; DC02 additionally lists Billing, Emergency, Nursing, Pharmacy and Radiology. This may reflect separate local share definitions and/or replication-folder configuration.
+
+Before claiming department-file replication is complete:
+1. Export DFSR replicated-folder membership, connections and local paths from both DCs.
+2. Map each intended department share to its authoritative folder path.
+3. Validate content with harmless test files and hashes in an approved test directory.
+4. Verify SMB share permissions and NTFS ACLs independently.
+5. Resolve names such as `Emergency` versus planned `ER` only after confirming the design.
+
+## 4. Remaining work for Gate 2
+
+### Priority 1: close validation gaps
+- [ ] Retrieve full DC01 Event 5008 messages and determine whether they are historical/recovered or current.
+- [ ] Run fresh `repadmin /replsummary`, `repadmin /showrepl`, `dcdiag /s:DC01 /q` and `dcdiag /s:DC02 /q`.
+- [ ] Validate DNS forward/reverse lookups and DC locator records from a domain client.
+- [ ] Review fresh DHCP Server logs on both DCs.
+- [ ] Test a real client lease from Clinical/Admin/Guest through the intended pfSense DHCP relay.
+- [ ] Perform a controlled DHCP failover test and verify lease continuity on the partner.
+- [ ] Inspect full DFSR Event 5008 messages and recheck backlog in both directions.
+
+### Priority 2: file services and policies
+- [ ] Reconcile DC01/DC02 share names, paths and DFSR membership. State 4 alone does not prove every share is replicated.
+- [ ] Complete and test SMB share permissions and NTFS ACLs.
+- [ ] Configure/verify FSRM quotas and file screening using harmless test files.
+- [ ] Configure `Drive-Mapping-Dept` GPO; it was previously observed without drive-mapping preference items.
+- [ ] Review Security-Baseline and test linked GPOs with `gpresult` on a domain client.
+- [ ] Keep AppLocker in audit/disabled mode until allow rules are complete; then test enforcement on Windows 11 Education.
+- [ ] Verify RDP/RPC restrictions, USB block, Windows Firewall and update deferral on intended targets.
+
+### Priority 3: backup and acceptance
+- [ ] Configure Windows System State backup and perform restore validation.
+- [ ] Capture sanitised command output/screenshots and add them to the evidence index.
+- [ ] Re-run the Gate 2 test matrix from a joined Windows client.
+- [ ] Update supervisor status only after evidence review.
+
+## 5. Gate 2 assessment
+**PARTIAL / IN PROGRESS.** AD replication, secure channel, DNS locator checks, DHCP authorization/failover configuration, SYSVOL/NETLOGON publication and DFSR State 4 have been observed. Gate 2 is not accepted yet because full Event 5008 review, client-side DNS/DHCP tests, failover testing, department share/ACL validation, GPO client evidence and backup/restore evidence remain outstanding.
+
+## 6. Operational safety
+- Never publish credentials, private keys, PSKs, patient data or unredacted configuration exports.
+- Do not run SYSVOL recovery procedures while both DCs report normal DFSR state unless new evidence justifies them.
+- A configured service, share, GPO or failover relationship is not a passed test until client-side validation and evidence are captured.
