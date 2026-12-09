@@ -6,7 +6,7 @@ This is the supervisor-facing summary. Package states are `PENDING`, `IN PROGRES
 
 | Owner | Package | Package state | Evidence maturity | Tracking issue | Latest PR | Current result / next action |
 |---|---|---|---|---|---|---|
-| Mahmoud | fw01, VMware networks, Windows, final integration | `PARTIAL` | `STAGED` | [Issue #1](https://github.com/MahmoudKhaled3/nile-care-hospital/issues/1) | `<PENDING>` | Gate 1: VMnet10 and VMnet16 have screenshots from the earlier host; VMnet12/13/14/15/17 remain unverified. Recheck all networks read-only on the final laptop before sign-off. |
+| Mahmoud | fw01, VMware networks, Windows, final integration | `PARTIAL` | `STAGED` | [Issue #1](https://github.com/MahmoudKhaled3/nile-care-hospital/issues/1) | [#15](https://github.com/MahmoudKhaled3/nile-care-hospital/pull/15) | pfSense CE 2.9.2-RELEASE is reported installed with eight interfaces/gateways, DNS Resolver overrides, DHCP Relay and initial aliases/rules. DC01/DC02, AD/DNS/DHCP, DHCP failover, GPOs, FSRM and DFSR are configured; Clinical client lease and AD replication have been observed. Gate 1/2 stay PARTIAL: VMnet evidence, firewall functional tests, share/ACL reconciliation, client GPO/lease failover tests and backup/restore evidence remain. See Mahmoud handoff and Windows progress log. |
 | Youssef Al-Sayed | emr01, pacs01, portal01, lin-client, Ansible | `IN PROGRESS` | `NOT RUN` | [Issue #2](https://github.com/MahmoudKhaled3/nile-care-hospital/issues/2) | `<PENDING>` | Handoff skeleton, build-notes template and Ansible drafts submitted (`team/HANDOFF-Youssef-Al-Sayed.md`, `team/linux-build-notes.md`, `team/youssef-linux/ansible/`). Only YAML parsing was checked; no VM built and no playbook run yet. Next: ISO hash, build emr01, then run Ansible syntax-check/ping once Shaker hands over siem01. |
 | Iprahim Said | cloud-dr, Azure networking, VPN, Blob, Monitor | `PARTIAL` | `MEASURED` | [Issue #3](https://github.com/MahmoudKhaled3/nile-care-hospital/issues/3) | `<PENDING>` | Azure resources provisioned in `spaincentral` (`Standard_D2s_v4`, `vnet-dr` `172.16.0.0/16`, `nsg-dr`, `cloud-dr` Public IP `158.158.106.107` / Private `172.16.10.10`, `nilecarebkup561983` 365-day immutability + versioning, Monitor alerts `cloud-dr-cpu` & `blob-capacity`, `VM deallocated`) per `team/azure-resources.txt`. Region/SKU switched from `swedencentral`/`Standard_B2ats_v2` due to subscription `sys.regionrestriction` policy; awaiting Mahmoud sign-off on deviation and Gate 3 for Gate 4 VPN/replica live peering. |
 | Mahmed Salh | Synthea/DICOM provenance, Chapters 1-2, references, compliance | `PENDING` | `NOT RUN` | [Issue #4](https://github.com/MahmoudKhaled3/nile-care-hospital/issues/4) | `<PENDING>` | Submit source/licence/hash manifest and reviewed references. |
@@ -33,10 +33,10 @@ Every work PR updates the relevant row with package state, evidence maturity, tr
 Mahmoud's Windows/AD work has advanced and is now documented in [WINDOWS-AD-PROGRESS-2026-12-09.md](WINDOWS-AD-PROGRESS-2026-12-09.md).
 
 - **Gate 2 remains `PARTIAL`, not accepted.** DC01/DC02 AD replication was observed successful for all five naming contexts, with zero failures in the latest `repadmin /replsummary` checks.
-- Both DCs are authorised in AD for DHCP. The existing `NileCare-DHCP-Failover` relationship is LoadBalance 50/50 and reports `Normal`; real client lease and failover tests remain pending.
+- Both DCs are authorised in AD for DHCP. `NileCare-DHCP-Failover` is LoadBalance 50/50 and reports `Normal`. Clinical relay lease was directly observed (`10.10.10.150`, DHCP Server `10.10.70.12`); Admin/Guest lease acquisition and failover takeover remain unverified.
 - Both DCs publish SYSVOL and NETLOGON. Both report DFSR State 4 for SYSVOL and Department Data. DC02 Event 4604 confirms initial SYSVOL sync with DC01; Events 2212/2214 show successful recovery after an unexpected shutdown.
-- DC01 Event 5008 errors at 17:59 still require full-message review. Department share names/paths differ between DCs, so share-content replication and ACL parity are not yet accepted.
-- Remaining Gate 2 work: full 5008 review, fresh dcdiag/repadmin evidence, client DNS/DHCP and DHCP failover tests, share/NTFS/SMB permission validation, FSRM, drive mapping and GPO client tests, AppLocker enforcement evidence, and System State backup/restore validation.
+- Full DC01 Event 5008 review found RPC 1722 at 17:59, followed by matching successful Event 5004 inbound connections at 18:25. Department share paths and ACLs still do not align; share-content replication and ACL parity are not accepted.
+- Remaining Gate 2 work: fresh dcdiag/repadmin evidence, client-side DNS and GPO tests, Admin/Guest lease and failover takeover tests, share/NTFS/SMB path and ACL remediation, FSRM functional test, Drive Mapping GPO configuration, AppLocker enforcement on Windows 11 Education, and System State backup/restore validation.
 
 
 **User-confirmed completion (2026-12-09):** DHCP Relay setup is considered complete for the user's assigned scope. Configuration has CLINICAL, ADMIN, and GUEST downstream interfaces and DC01/DC02 upstream servers. Clinical client lease was directly verified (`10.10.10.150`, DHCP Server `10.10.70.12`). Admin/Guest lease acquisition and failover takeover were not independently tested in this session; recorded as user-confirmed complete rather than independently verified.
@@ -67,3 +67,38 @@ Mahmoud's Windows/AD work has advanced and is now documented in [WINDOWS-AD-PROG
 
 
 **Legacy ACL SID finding (2026-12-09):** Current domain SID is `S-1-5-21-444392738-327717261-363463681`, while old HR/IT ACL entries use `S-1-5-21-35511398-2390285471-4228557215`. The old `...-500` object is not found in the current domain. Check for any trust to the old SID namespace before removing those ACEs; then replace only with current intended department groups.
+
+
+## 2026-12-09 Mahmoud implementation update: pfSense, DC01/DC02 and backup
+
+### fw01 / pfSense (reported configured)
+- pfSense CE version reported as `2.9.2-RELEASE`.
+- Eight adapters/interfaces assigned: WAN on VMnet8; CLINICAL `10.10.10.1/24`; ADMIN `10.10.20.1/24`; MEDICAL `10.10.30.1/24`; DMZ `10.10.40.1/24`; GUEST `10.10.50.1/24`; MGMT `10.10.60.1/24`; SERVERS `10.10.70.1/24`. WebGUI access from MGMT was reported working.
+- DNS Resolver enabled; upstream forwarders `1.1.1.1` and `9.9.9.9`; domain override `nilecare.local` to DC01; host overrides reported for emr01, pacs01 and portal01.
+- DHCP Relay configured for CLINICAL, ADMIN and GUEST with DC01/DC02 as destinations. The Clinical lease is directly observed; Admin/Guest client leases and takeover behaviour are not yet independently evidenced.
+- Initial firewall aliases/interface rules were created. Exact rule ordering, default-deny behaviour, logging, Guest isolation, WAN NAT/443 and IDS forwarding still require review and functional evidence. Do not mark Gate 1 PASS yet.
+
+### DC01 / DC02 (configured and observed)
+- Domain `nilecare.local` / NetBIOS `NILECARE`. DC01 `10.10.70.11` is PDC and holds FSMO roles; DC02 `10.10.70.12` is an additional DNS/Global Catalog domain controller.
+- AD replication was observed successful across all five naming contexts with zero failures in the latest `repadmin /replsummary`. SYSVOL and NETLOGON are published on both DCs. Both reported DFSR State 4 for SYSVOL and the Department Data replicated folder.
+- DHCP scopes Clinical, Admin and Guest are active; legacy `192.168.1.0/24` scope is inactive. Both DCs are authorised. DHCP failover `NileCare-DHCP-Failover` is LoadBalance 50/50, State `Normal`.
+- Clinical client obtained `10.10.10.150/24`, gateway `10.10.10.1`, DNS `10.10.70.11` and `10.10.70.12`, suffix `nilecare.local`, DHCP Server `10.10.70.12`.
+- OUs, department OUs, users, groups and computers were created; latest inventory recorded 16 users, 63 groups and 3 computer objects. Eleven GPOs exist. Security-Baseline was linked to Domain Controllers OU and was observed in DC01 gpresult; SMB signing and LM compatibility settings were observed.
+- AppLocker GPO collections (EXE/MSI/Script/Appx) are currently AuditOnly; AppIDSvc is Running/Automatic. Enforcement on Windows 11 Education is not yet evidenced.
+- HR/IT FSRM quotas (5 GB each) and executable file screens are configured; functional client-side screening proof remains pending.
+- The DFSR Department Data group and `Departments` folder are configured (DC01 `E:\\NileCare\\Departments`, DC02 `F:\\NileCare\\Departments`). This does not prove all SMB shares are aligned or data/ACLs are equivalent.
+
+### Known unresolved Windows items
+- DC01 HR/IT NTFS roots were observed with `Everyone: FullControl`; legacy ACL entries use a different domain SID namespace. No AD trust was reported. ACL exports and intended replacement groups must be confirmed before narrowly removing obsolete entries.
+- DC02 HR, Profiles and users-data SMB shares still reference old/nonexistent E: paths. On DC02, E: is the DVD drive and F: is `NileCare-Data`. F:\\NileCare\\Departments currently contains Billing, Emergency, IT, Nursing, Pharmacy and Radiology, but no HR folder. DC01 HR/IT paths also do not consistently sit under the configured DFSR root. Do not recreate/repoint shares or alter data until authoritative paths, file inventories and ACL backups are agreed.
+- A domain password-policy command was issued with `MinPasswordLength=1`, `ComplexityEnabled=False` and `PasswordHistoryCount=0`. This is a temporary lab relaxation, conflicts with the design baseline, and must be re-read and restored to the approved policy before security acceptance.
+- The previous DFSR RPC 1722 errors were followed by matching successful Event 5004 connections. Keep monitoring; no SYSVOL database reset/recovery is justified by the recorded evidence.
+
+### Backup state
+- Windows Server Backup feature installed on DC01.
+- A new 30 GB VMware virtual disk was initialized GPT and formatted NTFS as `F:` label `NileCare-Backup`; reported free space after formatting was about 27.42 GB.
+- VMware Shared Folder `\\\\vmware-host\\Shared Folders\\NileCare-Backups` maps to host folder `D:\\NileCare-Backups`; a test file was created successfully from DC01, confirming write access.
+- DC01 System State backup was started to `F:` on 2026-12-09 at 21:59. The last visible console output was still enumerating files (18,538 identified); successful completion and `wbadmin get versions -backupTarget:F:` are not yet recorded. No restore test or verified copy to the host archive is recorded.
+- This local F: run is an interim backup test, not proof that the B8 target architecture (`\\\\DC02\\Backups` plus DC02/Restic/Blob retention) is complete.
+
+Gate 1 and Gate 2 remain PARTIAL. User-visible console activity is documented, but the raw evidence files and independent review required for acceptance are not yet complete.
