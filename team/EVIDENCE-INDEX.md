@@ -15,14 +15,17 @@ Every work PR includes:
 
 | Area | Required evidence | Current observation | State |
 |---|---|---|---|
-| Gate 1 / VMnet10 | Network Editor screenshot | Verified on the earlier reference host; final-laptop reproduction remains `<PENDING>` | `STAGED` |
-| Gate 1 / VMnet16 | Network Editor screenshot | Verified on the earlier reference host; final-laptop reproduction remains `<PENDING>` | `STAGED` |
-| Gate 1 / VMnet12, 13, 14, 15, 17 | Screenshot or read-only VMware configuration check | `<PENDING>` | `NOT RUN` |
-| fw01 | VM settings, NIC order, installer/version result | `<PENDING>`; previous reference VM had 512 MB and installer failure | `NOT RUN` |
-| Windows / AD | dcdiag, DNS/DHCP, GPO outputs | `<PENDING>` | `NOT RUN` |
-| Linux / Ansible | service versions, syntax/run output, handoff report | `<PENDING>` | `NOT RUN` |
-| Azure / IPsec | region/SKU/quota, cost, tunnel, immutability, deallocation | `spaincentral` / `Standard_D2s_v4` provisioned (`158.158.106.107`, `nilecarebkup561983` 365d WORM, Monitor alerts, `VM deallocated`); see `team/azure-resources.txt`; live IPsec tunnel & replica `<PENDING>` Gate 4 | `PARTIAL` |
-| Wazuh / Suricata | agent/alert dashboard and sanitised event summary | `<PENDING>` | `NOT RUN` |
-| Backup / restore | restore timestamps, integrity result, snapshot/object identifiers | `<PENDING>` | `NOT RUN` |
+| Gate 1 / VMnet10 and VMnet16 | Network Editor screenshots | Screenshots were reported from the earlier reference host; final-laptop reproduction/review remains pending. | `STAGED` |
+| Gate 1 / VMnet12, 13, 14, 15, 17 | Screenshot or read-only VMware configuration check | Networks were included in the reported setup, but no final-laptop evidence is registered. | `NOT RUN` |
+| fw01 / pfSense | VM settings, interface overview, version, redacted config, rules and deny log | pfSense CE `2.9.2-RELEASE` reported; eight interfaces/gateways assigned; MGMT WebGUI reported reachable; resolver, host overrides, DHCP relay and initial aliases/rules configured. Functional rule/log tests and evidence files remain pending. | `STAGED` |
+| DHCP Relay | Relay settings and client lease outputs | Relay configured for CLINICAL/ADMIN/GUEST with DC01/DC02 destinations. Clinical client lease `10.10.10.150` from DC02 `10.10.70.12` was observed. Admin/Guest and failover takeover evidence remains pending. | `PARTIAL` |
+| Windows / AD | dcdiag, repadmin, DNS, DHCP, OU/GPO outputs | DC01/DC02, domain `nilecare.local`, AD replication (0 failures/5 naming contexts), DNS/DHCP authorization and GPO inventory were observed in console/chat. Raw evidence files still need to be saved and reviewed. | `STAGED` |
+| DC02 / SYSVOL / DFSR | SYSVOL/NETLOGON, DFSR membership/state/backlog | Both DCs report SYSVOL/NETLOGON; DFSR State 4 for SYSVOL and Department Data. Event 5008 RPC 1722 was followed by matching Event 5004 success. No output/errors in SYSVOL backlog checks; explicit counts and share/content parity are pending. | `PARTIAL` |
+| File services / ACL | SMB share inventory, NTFS ACL export, hashes, FSRM test | 5 GB HR/IT quotas and executable screens configured. Open findings: Everyone FullControl on DC01 HR/IT roots, old-domain SIDs, DC02 stale E: share paths, and HR/IT paths not aligned with DFSR roots. Test-folder ACL repair only; no broad remediation. | `PARTIAL` |
+| GPO / AppLocker | GPO report, client gpresult, AppLocker events | Eleven GPOs exist; Security-Baseline was linked to Domain Controllers OU and applied on DC01. AppLocker collections remain AuditOnly; Windows 11 Education enforcement and Drive Mapping preference items are not evidenced. | `PARTIAL` |
+| Windows backup / restore | wbadmin version, archive copy, restore log | Windows Server Backup installed; new DC01 F: backup volume prepared; VMware host shared folder tested writable. System State run started but success/version output and restore test are pending. | `IN PROGRESS` |
+| Linux / Ansible | service versions, syntax/run output, handoff report | Handoff drafts and playbook files exist; no Linux VM build/playbook run reported in current status. | `NOT RUN` |
+| Azure / IPsec | region/SKU/quota, cost, tunnel, immutability, deallocation | `spaincentral` / `Standard_D2s_v4` provisioned, Blob 365-day immutability/versioning and Monitor alerts documented; live IPsec tunnel and MariaDB replica remain pending. | `PARTIAL` |
+| Wazuh / Suricata | agent/alert dashboard and sanitised event summary | Wazuh staging and rule-logtest evidence exist; no integrated live agent/alert evidence from this lab is registered. | `STAGED` |
 
 An evidence row becomes `MEASURED` only when the owner supplies the actual observation and the independent reviewer can inspect the controlled evidence through the agreed handoff. A staged screenshot or unverified claim never becomes a gate pass by itself.
