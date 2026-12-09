@@ -182,22 +182,22 @@ Read-only `Get-SmbShare` / `Get-SmbShareAccess` and `Get-Acl` output was collect
 - Both DCs publish SYSVOL and NETLOGON; SYSVOL initial sync on DC02 was recorded by Event 4604.
 - DFSR State 4 was observed for SYSVOL and `NileCare-Department-Data / Departments` on both members. DC02 Events 2212/2214 document recovery after unexpected shutdown.
 - DC01 Event 5008 showed RPC 1722 to DC02 at 17:59 for both replication groups; matching successful Event 5004 inbound connections were logged at 18:25. SYSVOL backlog checks in both directions returned no entries/errors; explicit numeric counts should be captured if needed.
-- Department replication membership is DC01 `E:\\NileCare\\Departments` and DC02 `F:\\NileCare\\Departments`. Membership/State 4 is not proof that separate SMB shares use these paths or that their content/ACLs match.
+- Department replication membership is DC01 `E:\NileCare\Departments` and DC02 `F:\NileCare\Departments`. Membership/State 4 is not proof that separate SMB shares use these paths or that their content/ACLs match.
 
 ### File services, shares and ACL findings
-- HR and IT shares/paths exist on DC01, and DC02 has department directories under `F:\\NileCare\\Departments` for Billing, Emergency, IT, Nursing, Pharmacy and Radiology.
+- HR and IT shares/paths exist on DC01, and DC02 has department directories under `F:\NileCare\Departments` for Billing, Emergency, IT, Nursing, Pharmacy and Radiology.
 - DC02's HR, Profiles and users-data SMB share entries still point to old E: paths that do not exist on that server. E: is the optical/DVD drive; F: is the healthy `NileCare-Data` volume. HR, Profiles and users-data target directories are not present in the inspected F: inventory.
 - DC01 legacy HR/IT shares are outside its configured DFSR root; HR is absent from both configured replicated-root paths. IT exists inside both roots, but its legacy DC01 share points outside the root. File-content equivalence has not been proven.
 - DC01 HR/IT NTFS roots showed `Everyone: FullControl`; legacy ACL entries use old domain SID prefix `S-1-5-21-35511398-2390285471-4228557215`, different from the current domain SID. `Get-ADTrust -Filter *` returned no trusts. Do not remove entries until ACL export is saved and replacement groups are confirmed; a dedicated HR group was not present in the observed inventory.
-- The only ACL repair so far was restricted to DC01 `E:\\Departments\\IT\\New folder` and its child test file. The test file hash succeeded and was the SHA256 of an empty file; this is not department-wide remediation.
+- The only ACL repair so far was restricted to DC01 `E:\Departments\IT\New folder` and its child test file. The test file hash succeeded and was the SHA256 of an empty file; this is not department-wide remediation.
 - HR and IT FSRM quotas are 5 GB and executable file screens are configured. Functional screening tests remain pending.
 
 ### Current backup progress
 - Windows Server Backup feature installed on DC01.
-- New local 30 GB VMDK prepared as GPT/NTFS `F:\\NileCare-Backup`; about 27.42 GB remained after formatting.
-- VMware Shared Folder `\\\\vmware-host\\Shared Folders\\NileCare-Backups` maps to host `D:\\NileCare-Backups`; creating a test file from DC01 succeeded.
+- New local 30 GB VMDK prepared as GPT/NTFS `F:\NileCare-Backup`; about 27.42 GB remained after formatting.
+- VMware Shared Folder `\\vmware-host\Shared Folders\NileCare-Backups` maps to host `D:\NileCare-Backups`; creating a test file from DC01 succeeded.
 - `wbadmin start systemstatebackup -backuptarget:F: -quiet` started at 21:59 on 2026-12-09. The last visible terminal output was enumerating identified system-state files; completion and `wbadmin get versions -backupTarget:F:` are pending. No restore has been tested.
-- B8's intended DC01 target is `\\\\DC02\\Backups` and subsequent DC02 Restic/Blob protection. The new local F: destination is an interim test and is not yet the final B8 chain.
+- B8's intended DC01 target is `\\DC02\Backups` and subsequent DC02 Restic/Blob protection. The new local F: destination is an interim test and is not yet the final B8 chain.
 
 ## 8. Gate 2 updated assessment
 **PARTIAL / IN PROGRESS.** Domain/DC promotion, replication, DHCP authorization/failover configuration, Clinical DHCP relay lease, SYSVOL/NETLOGON, DFSR state, GPO creation, FSRM configuration and AppLocker audit policy are present. Gate 2 remains open because current client-side GPO/DNS checks, Admin/Guest lease and failover takeover, least-privilege share/NTFS ACLs, share-to-DFSR path/content alignment, FSRM functional test, AppLocker enforcement, and System State backup/restore evidence remain outstanding.
