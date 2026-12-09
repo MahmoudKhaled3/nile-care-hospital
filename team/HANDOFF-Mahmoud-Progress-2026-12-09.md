@@ -75,3 +75,24 @@
 - `wbadmin` success/version output, archive-copy inventory and restore validation log.
 
 **Acceptance statement:** Gate 1 and Gate 2 remain PARTIAL. Configured services and observed command results are documented, but final-laptop evidence capture, client functional tests, share/ACL reconciliation, and backup/restore validation are not complete. No gate is marked PASS by this handoff.
+
+
+## 5. 2026-12-10 pfSense / Suricata implementation update
+
+### Suricata IDS — configured and running
+- pfSense CE `2.9.2-RELEASE`; Suricata package `7.0.10`.
+- Disabled Hardware Checksum Offloading, Hardware TCP Segmentation Offloading (TSO), and Hardware Large Receive Offloading (LRO) after Suricata displayed its offloading warning.
+- Enabled ET Open Emerging Threats rules; update completed successfully. MD5 shown by the UI: `4f7a5f93353a52d878a2f727bec09657`. Automatic update interval: 12 hours.
+- Running interfaces: WAN (`vmx0`), CLINICAL (`vmx2`), DMZ (`vmx1`), SERVERS (`vmx7`), MEDICAL (`vmx6`), GUEST (`vmx3`). ADMIN and MGMT are not enabled as Suricata inspection interfaces.
+- Blocking Mode is `DISABLED` on all six interfaces. `Block Offenders` is unchecked. Run Mode `AutoFP`; Detect Engine Profile `Medium`; Promiscuous Mode enabled.
+- EVE JSON Log enabled with FILE output; EVE Log Alerts enabled; Send Alerts to System Log enabled. WAN Alerts view displayed Priority 3 alerts for HTTP excessive header repetition and TCP stream excessive retransmissions. These are IDS detections and do not by themselves establish compromise.
+- ET Open categories selected for attack-response, botcc.portgrouped, compromised, DNS, exploit, exploit-kit, malware, scan and web-server detection.
+
+### Syslog / Wazuh integration — configured, not verified
+- pfSense Remote Logging target: `10.10.60.21:514` (UDP), Source Address `LANMGMT Address`, Remote Syslog Contents `Everything`.
+- MGMT interface pass rule documented/configured for UDP from `LANMGMT subnets` to alias `SIEM01` on port `514`, logging enabled and ordered before the default-deny rule.
+- Ping from pfSense `10.10.60.1` to `10.10.60.21` returned 0/4. Mahmoud confirms SIEM01 is not present in his lab; SIEM01 is Shaker's responsibility. Therefore syslog delivery, Suricata-to-Wazuh forwarding, and Wazuh alert receipt are not verified and await Shaker's SIEM01 handoff.
+
+### Evidence and gate state
+- Screenshots were provided in the working conversation for package installation, interface status, ET Open update, EVE settings, categories/live load, and WAN alerts. They have not yet been copied into the controlled evidence folder or registered as raw evidence files; evidence maturity remains `STAGED`.
+- Gate 1 remains `PARTIAL`. Remaining work includes final VMnet evidence and other firewall acceptance tests; SIEM/Wazuh integration is a cross-owner dependency, not a task to build SIEM01.
