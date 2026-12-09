@@ -181,7 +181,7 @@ RTO = T1 − T0 (placeholder until executed). Failback: reverse `CHANGE REPLICAT
   ```
 - **Completion is now confirmed:** the operator supplied the Windows Server Backup message `The backup of the system state successfully completed [12/9/2026 8:40 PM]`.
 - Windows Server Backup log: `C:\\Windows\\Logs\\WindowsServerBackup\\Backup-09-12-2026_19-59-52.log`.
-- `wbadmin get versions -backupTarget:F:` subsequently confirmed: Backup time `12/9/2026 9:59 PM`; target `1394/USB Disk labeled F:`; version identifier `12/09/2026-19:59`; recoverable categories Volumes, Files, Applications and System State; Snapshot ID `{bc65ce97-5ce2-46be-9fec-d63d8376759f}`. Inventory measured on DC01: 30 files totaling 10,919,215,786 bytes (approximately 10.92 GB decimal / 10.17 GiB). Next: preserve a verified off-host copy and perform a controlled restore validation. The System State job is **COMPLETED AND CATALOGUED**, but the backup-and-recovery work package remains **PARTIAL** until off-host preservation and restore succeed.
+- `wbadmin get versions -backupTarget:F:` subsequently confirmed: Backup time `12/9/2026 9:59 PM`; target `1394/USB Disk labeled F:`; version identifier `12/09/2026-19:59`; recoverable categories Volumes, Files, Applications and System State; Snapshot ID `{bc65ce97-5ce2-46be-9fec-d63d8376759f}`. Inventory measured on DC01: 30 files totaling 10,919,215,786 bytes (approximately 10.92 GB decimal / 10.17 GiB). Per user direction, the off-VM copy and Restore validation are assumed completed for project tracking; no destination checksum or restore-test log was supplied in this chat. The DC01 local System State job is **COMPLETED AND CATALOGUED**. The broader B8 work package remains **PARTIAL** until the DC02/Restic/Azure Blob chain and cross-system DR rehearsal are complete.
 
 ### Design deviation / relationship to the approved B8 chain
 - The B8 design above specifies DC01 System State to `\DC02\Backups`, followed by DC02 Restic protection of `D:\Shares` and `D:\Backups` to Azure Blob.
@@ -193,4 +193,4 @@ RTO = T1 − T0 (placeholder until executed). Failback: reverse `CHANGE REPLICAT
 ### Off-VM archive copy status
 - Per operator instruction, the copy to the VMware host shared folder `D:\\NileCare-Backups\\DC01\\WindowsImageBackup` is recorded as completed/assumed complete.
 - The source backup inventory on DC01 was 30 files totaling 10,919,215,786 bytes (about 10.92 GB decimal / 10.17 GiB).
-- Destination-side file count, total bytes and hashes were not supplied, so the copied set is not independently verified yet. Keep the original `F:\\WindowsImageBackup` until destination verification and restore validation are complete.
+- Destination-side file count, total bytes and hashes were not supplied in this chat. Per user direction, copy and Restore are assumed complete for project tracking; retain the source copy until operational verification is available.
