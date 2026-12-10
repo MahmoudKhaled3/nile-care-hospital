@@ -1,6 +1,6 @@
 ---
 # B5 7.4. Gate 5 only. Manager 10.10.60.21: events TCP 1514, enrollment TCP 1515.
-# Agree the agent version with Shaker: the agent must not be newer than the manager.
+# Agent pinned to 4.9.2-1 to match the manager (Shaker's handoff). Re-confirm with Shaker.
 # Record the installed version in linux-build-notes.md.
 - name: Deploy Wazuh agent
   hosts: linux:!siem01
@@ -10,8 +10,9 @@
     wazuh_apt_repo: "https://packages.wazuh.com/4.x/apt/"
     wazuh_apt_key: "https://packages.wazuh.com/key/GPG-KEY-WAZUH"
     wazuh_keyring: /usr/share/keyrings/wazuh.asc
-    # Set to the manager's version (e.g. "4.x.y-1") once Shaker confirms. Empty = latest.
-    wazuh_agent_version: ""
+    # Manager is Wazuh 4.9.2 (Shaker's handoff). The agent must not be newer.
+    # Confirm the exact package revision with `apt-cache madison wazuh-agent` before Gate 5.
+    wazuh_agent_version: "4.9.2-1"
   tasks:
     - name: Wazuh GPG key
       ansible.builtin.get_url:

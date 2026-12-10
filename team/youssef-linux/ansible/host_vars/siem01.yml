@@ -1,5 +1,0 @@
-# siem01 is owned by Shaker (Wazuh). Ports here are placeholders; align with B7 and A.
-ntp_source: 10.10.60.1
-has_nginx: false
-ufw_service_ports: []
-ufw_extra_rules: []
