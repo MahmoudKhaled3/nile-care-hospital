@@ -1,4 +1,4 @@
-<mxfile host="app.diagrams.net" modified="2026-12-09T20:30:00.000Z" agent="NileCare" version="24.7.17">
+<mxfile host="app.diagrams.net" modified="2026-12-10T08:10:00.000Z" agent="NileCare" version="24.7.17">
   <diagram id="defence-in-depth" name="Defence-in-Depth Architecture">
     <mxGraphModel dx="1200" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
       <root>
@@ -11,7 +11,7 @@
         </mxCell>
 
         <!-- Layer 1: Governance & Policy -->
-        <mxCell id="l1" value="Layer 1: Governance, Compliance &amp; Policy&#xa;Egyptian PDPL (Law 151/2020)  |  Synthetic Data Only (Synthea &amp; TCIA)  |  Least Privilege  |  Secrets-Free Repository (&lt;SET-IN-VAULT&gt;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8eaf6;strokeColor=#283593;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="l1" value="Layer 1: Governance, Compliance &amp; Policy&#xa;Egyptian PDPL (Law 151/2020)  |  Synthetic Data Only (Synthea &amp; TCIA)  |  Least Privilege  |  Secrets-Free Repository (&amp;lt;SET-IN-VAULT&amp;gt;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8eaf6;strokeColor=#283593;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="80" y="70" width="1010" height="75" as="geometry" />
         </mxCell>
 
@@ -36,8 +36,8 @@
         </mxCell>
 
         <!-- Layer 6: Detection & SIEM -->
-        <mxCell id="l6" value="Layer 6: Detection, Monitoring &amp; Telemetry (SIEM)&#xa;siem01 (Wazuh v4.9.2)  |  Real-Time FIM  |  Custom Rules (100100 VIP, 100120 Fail2ban, 100130 Break-Glass, 100140 Suricata)  |  Centralized Syslog (UDP 514)  |  Azure Monitor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede7f6;strokeColor=#4527a0;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="255" y="545" width="660" height="75" as="geometry" />
+        <mxCell id="l6" value="Layer 6: Detection, Monitoring &amp; Telemetry (SIEM)&#xa;siem01 (Wazuh v4.9.2)  |  Real-Time FIM  |  Custom Rules (100100 VIP, 100120 Fail2ban, 100130 Break-Glass, 100140 Suricata)  |  Centralized Syslog (UDP 514 pfSense / TCP 514 Linux)  |  Azure Monitor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede7f6;strokeColor=#4527a0;strokeWidth=2;fontSize=10.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="245" y="545" width="680" height="75" as="geometry" />
         </mxCell>
 
         <!-- Layer 7: Resilience & DR -->
