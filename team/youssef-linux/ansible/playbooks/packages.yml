@@ -1,12 +1,12 @@
 ---
 # B5 7.3. Baseline packages per role.
 - name: Baseline packages per role
-  hosts: linux
+  hosts: linux:!siem01   # siem01 is Shaker's; include only with his explicit approval
   become: true
   tasks:
     - name: Common packages
       ansible.builtin.apt:
-        name: [vim, curl, unzip, chrony, ufw, fail2ban, auditd, rsyslog, lynis, unattended-upgrades]
+        name: [vim, curl, unzip, chrony, ufw, fail2ban, auditd, rsyslog, lynis, unattended-upgrades, apparmor, apparmor-utils]
         state: present
         update_cache: true
 

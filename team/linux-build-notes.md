@@ -70,6 +70,19 @@ Ubuntu minimal، NIC واحدة. عنوانه حسب الـhoming: VLAN 30 = `10
 | syntax-check لكل playbook | `ansible-playbook playbooks/<name>.yml --syntax-check` | `<PENDING>` | | NOT RUN |
 | تشغيل فعلي | `ansible-playbook ...` | `ansible-<name>.log` | | NOT RUN |
 
+## نتائج الـ staging (تقرير الـ owner، 2026-12-10)
+
+| الاختبار | النتيجة | المخرجات / الدليل |
+|---|---|---|
+| بناء emr01 وpacs01 وportal01 وlin-client على staging | تم (مُبلَّغ من الـ owner) | `<PENDING>` أوامر `ip -br a` و`systemctl is-active` و`curl` |
+| DICOM C-ECHO من lin-client إلى pacs01 | نجح (منفذ 4242) | `<PENDING>` مخرجات `echoscu` |
+| DICOM C-FIND | نجح | `<PENDING>` مخرجات `findscu` |
+| DICOM C-STORE | نجح | `<PENDING>` مخرجات `storescu` |
+| قراءة الـ study بعد التخزين | نجح | `<PENDING>` |
+| إصدارات الحزم | `<PENDING>` | تُملأ من `apt policy` |
+
+لا يُعتبر أي بند `REPRODUCED` قبل إعادة تنفيذه على لاب Mahmoud.
+
 ## الأخطاء وحلولها
 
 | التاريخ | الهوست | الخطأ (بعد إخفاء الأسرار) | السبب | الحل |

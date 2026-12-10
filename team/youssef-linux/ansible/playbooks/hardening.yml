@@ -2,7 +2,7 @@
 # B5 7.2. Ubuntu 24.04: UFW + AppArmor + Fail2ban (no SELinux).
 # Per-host ports come from host_vars (ufw_service_ports, ufw_extra_rules).
 - name: Baseline hardening
-  hosts: linux
+  hosts: linux:!siem01   # siem01 is Shaker's; include only with his explicit approval
   become: true
   tasks:
     - name: sysctl hardening
@@ -78,8 +78,17 @@
           enabled  = {{ 'true' if (has_nginx | default(false)) else 'false' }}
       notify: restart fail2ban
 
-    - name: AppArmor enforce default profiles
-      ansible.builtin.shell: aa-enforce /etc/apparmor.d/* || true
+    - name: AppArmor service enabled and running
+      ansible.builtin.service:
+        name: apparmor
+        state: started
+        enabled: true
+
+    # Fails the play if AppArmor is not actually enabled in the kernel. Ubuntu ships
+    # its profiles in enforce mode; record `aa-status` output as evidence instead of
+    # force-enforcing every profile (which hid errors before).
+    - name: AppArmor must be enabled
+      ansible.builtin.command: aa-status --enabled
       changed_when: false
 
     - name: auditd baseline rules
