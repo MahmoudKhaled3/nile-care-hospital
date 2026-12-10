@@ -23,9 +23,11 @@ Syntax check each: `ansible-playbook playbooks/<name>.yml --syntax-check`.
 - `packages.yml`: unchanged in logic.
 - `wazuh-agent.yml`: uses a `signed-by` keyring, replaces the address with `replace`, inserts `localfile` blocks before `</ossec_config>`, and supports pinning the agent version.
 - Added `rsyslog.yml` for B5 section 8.
+- Review fixes (2026-12-10): `hardening.yml` and `packages.yml` now exclude `siem01` (Shaker's host); AppArmor uses `aa-status --enabled` instead of a silent `|| true` and `apparmor-utils` is installed; `wazuh-agent.yml` is pinned to `4.9.2-1` to match the manager (confirm the exact revision with `apt-cache madison wazuh-agent`). The placeholder `host_vars/siem01.yml` was removed.
 
 ## Open items
 
 - pacs01 DICOM port (4242 or 104) and SMB rules: confirm in A section 3.3, then enable in `host_vars/pacs01.yml`.
-- `ntp_source` for siem01 and for lin-client at VLAN 60 is an assumption: confirm against A.
+- `ntp_source` for lin-client at VLAN 60 is an assumption: confirm against A.
+- `lin-client` address in `inventory.ini` stays `<PENDING-per-rehoming>`: set it for the active VLAN before running the full inventory.
 - Windows hosts are not in this inventory (Mahmoud owns them).
