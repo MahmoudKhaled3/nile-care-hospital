@@ -49,6 +49,8 @@ Youssef's laptop is reported as `8 GB RAM`; CPU, free disk, and hardware virtual
 
 ## 4. Gate Ownership and Dependencies
 
+Each gate has a work package in [`work-packages/`](work-packages/README.md) with its owner, entry criteria, steps, evidence and exit criteria. [`STATUS.md`](STATUS.md) follows those packages, and no gate starts before the previous one is accepted.
+
 | Gate | Primary | Support | Entry condition | Acceptance owner |
 |---|---|---|---|---|
 | Gate 1: VMnets and fw01 | Mahmoud | Mahmed Shaker for evidence | VMnet screenshots/status and fw01 installation path available | Mahmoud; Shaker records evidence |

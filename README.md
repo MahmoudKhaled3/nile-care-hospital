@@ -15,6 +15,9 @@ This repository contains the reviewed design, runbooks, report text, and team in
 - `team/` - ownership, handoff, integration, and final assembly plan.
 - [`team/STATUS.md`](team/STATUS.md) - current work-package status for supervision.
 - [`team/09-GITHUB-WORKFLOW.md`](team/09-GITHUB-WORKFLOW.md) - the exact branch, PR, review, and evidence workflow.
+- [`report/DECISIONS.md`](report/DECISIONS.md) - phase-zero decisions, settled and taken, with their reasons.
+- [`team/work-packages/`](team/work-packages/README.md) - one work package per gate: owner, entry criteria, steps, evidence, exit criteria.
+- [`team/PROGRESS-LOG.md`](team/PROGRESS-LOG.md) - dated implementation notes and open technical findings.
 - [`team/EVIDENCE-INDEX.md`](team/EVIDENCE-INDEX.md) - sanitised evidence map and controlled-evidence rules.
 
 ## Team delivery workflow
