@@ -3,6 +3,8 @@
 New Cairo Technological University | Server Administration Final Project | Domain: `nilecare.local`
 Version 1.0 — 2026-11-18. All patient data synthetic (Synthea) + public DICOM datasets.
 
+Settled and decided phase-zero choices live in [`report/DECISIONS.md`](DECISIONS.md). Where this package and that register disagree, the register wins.
+
 ---
 
 ## 0. Reference Host Baseline (measured 2026-11-18)
@@ -33,7 +35,7 @@ Version 1.0 — 2026-11-18. All patient data synthetic (Synthea) + public DICOM 
 |---|---|---|
 | 1 | No server VLAN | **VLAN 70 "Servers" 10.10.70.0/24** added (dc01, dc02, emr01). Explicit allow rules to DCs (AD ports, restricted RPC range 49152–49252), to emr01 (443 only). DHCP relay on pfSense for VLAN 10/20/50 → dc01 during Gate 2. Medical VLAN 30 → DCs: **not required — denied with documented rationale** (§7). |
 | 2 | Wazuh agents blocked toward MGMT | Explicit **Limited** allows: agents (VLAN 10/20/30/40/70) → siem01 **TCP 1514/1515** only; Linux servers → siem01 **TCP 514** (rsyslog). "Log only" redefined as **"Deny (logged)"** — explicit logged block rules; default deny preserved. Table 3.4 rebuilt + companion Table 3.5 with exact ports. |
-| 3 | emr01 role conflict | Split: **emr01** = OpenEMR + MariaDB (VLAN 70, Ubuntu 24.04); **pacs01** = Orthanc (VLAN 30, Ubuntu 24.04). DICOM 104/4242 stays inside VLAN 30; DICOMweb/HTTPS 443 is available to Clinical/Admin, plus the documented MGMT administration path. Inventory (3.3), asset inventory (2.2), backup matrix (8.1) updated. |
+| 3 | emr01 role conflict | Split: **emr01** = OpenEMR + MariaDB (VLAN 70, Ubuntu 24.04); **pacs01** = Orthanc (VLAN 30, Ubuntu 24.04). DICOM stays inside VLAN 30 on **TCP 4242** (`D-01`: the IANA-standard DICOM port is 104; this deployment uses 4242 because it is unprivileged and is what the executed lab and its evidence use); DICOMweb/HTTPS 443 is available to Clinical/Admin, plus the documented MGMT administration path. Inventory (3.3), asset inventory (2.2), backup matrix (8.1) updated. |
 | 4 | Synthea ≠ DICOM | PACS seeded from **public anonymised DICOM datasets** (Orthanc sample dataset / TCIA). Declaration rewritten (§14). Synthea used for EMR clinical records only. |
 | 5 | Linux stack inconsistency | **Ubuntu Server 24.04 LTS everywhere** (all servers + Linux test client). UFW + AppArmor + Fail2ban. Table 5.7 uses the same Ubuntu tools. |
 | 6 | EMR RPO (15 min) not covered | **MariaDB async replication** emr01 → cloud-dr over the site-to-site VPN (the replica pulls binlogs, target RPO 15 min) **+** nightly `mysqldump | gzip | gpg` → Azure Blob with immutability policy. RTO/RPO measurement method (exact timestamps/commands) specified for Scenarios 7–8 in Deliverable C. |

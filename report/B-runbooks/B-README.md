@@ -16,6 +16,8 @@ Team mapping (template Appendix D; full working briefs are in [`team/00-TEAM-PLA
 Shaker hands over the base siem01 build before Gate 3 so Youssef can run Ansible on it. Shaker stages Wazuh alone and leads its integrated rollout in Gate 5. Mahmoud accepts the final result on his laptop after verification with the relevant host owners.
 
 ## Standing rules (from Deliverable A)
+
+- Phase-zero decisions: [`report/DECISIONS.md`](../DECISIONS.md) records what is settled and what was decided on 2026-12-11. A runbook step that depends on a decision uses the recorded value; it is never resolved by guessing.
 - Power-state cap **10.5 GB concurrent** (fw01 = 1 GB, see A §5 and the scenario phases in C); one clean-baseline snapshot per VM; scenario snapshots deleted after evidence lands in `E:\NileCare\evidence\`.
 - Evidence files: `E:\NileCare\evidence\<fig-x.y-name>.png` (+ .txt/.csv logs) — matches the template Appendix C register.
 - Scripts and playbooks live in `E:\NileCare\repo\` (git init day 1; GitHub private before B5 §7).
