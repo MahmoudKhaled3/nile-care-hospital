@@ -33,7 +33,7 @@ nilecare-budget  10.0      Monthly      2.5865682813440007
 
 - Budget configured in Portal: `$10.00 USD / Monthly` (`50% / 80% / 100%` thresholds)
 - Observed month-to-date spend as of `2026-12-09`: **`$2.59`** (fixed disk + Standard static Public IP + Blob LRS charges while VM stays deallocated; `$100` student credit remains healthy)
-- Portal screenshot (`azure-monitor-alerts.png` in controlled local evidence folder): `<PENDING>`
+- Portal screenshots (`azure-monitor-alerts.png` for alerts/budget and `azure-student-credit.png` for `$100` student credit balance, stored in controlled local evidence folder outside GitHub): `<PENDING>`
 
 ---
 

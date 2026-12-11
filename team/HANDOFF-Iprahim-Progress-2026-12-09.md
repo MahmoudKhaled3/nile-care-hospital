@@ -1,38 +1,36 @@
 # HANDOFF-Iprahim-Said — Progress Update
 
-**Date:** 2026-12-09  
-**Branch:** `work/iprahim-progress-update-2026-12-09`  
+**Date:** 2026-12-09 (English alignment update: 2026-12-11)  
+**Branch:** `work/iprahim-handoff-english-status-update`  
 **Project:** Nile Care Hospital  
-**Previous merged PRs:** PR #6 (`work/iprahim-azure-preflight`, `59124a7`) and PR #7 (`work/iprahim-azure-resources`, `5b5ca4c`, approved by Mahmoud for `spaincentral` + `Standard_D2s_v4` testing with VM kept deallocated and `$10` budget active).
+**Merged PRs:** PR #6 (`work/iprahim-azure-preflight`, `59124a7`), PR #7 (`work/iprahim-azure-resources`, `5b5ca4c`), and PR #13 (`work/iprahim-progress-update-2026-12-09`). Mahmoud approved `spaincentral` + `Standard_D2s_v4` for testing on `2026-12-10` with `cloud-dr` kept `VM deallocated` outside test windows.
 
 ---
 
-## 1. اللي خلص وجاهز بالكامل على Azure (`DONE` / `MEASURED`)
+## 1. Completed Cloud Infrastructure (`DONE` / `MEASURED` via CLI)
 
-| البند | الحالة | التفاصيل الموثقة | الدليل في الريبو |
+| Item | State | Observed / configured details | Repository reference |
 |---|---|---|---|
-| اشتراك `Azure for Students` وPre-flight | `DONE` | رصيد `$100` شغال؛ توثيق قيود `uaenorth` و`swedencentral` (`sys.regionrestriction` + `NotAvailableForSubscription`) واعتماد `spaincentral` + `Standard_D2s_v4` في PR #7 | `team/azure-preflight.md` |
-| مجموعة الموارد والشبكة والحماية | `DONE` | `nilecare-dr` في `spaincentral`، `vnet-dr` (`172.16.0.0/16`)، `snet-dr` (`172.16.10.0/24`)، `nsg-dr` (SSH محصور على `10.10.60.0/24` + IPsec UDP `500/4500` + `DenyAll`) | `team/azure-resources.txt` |
-| سيرفر `cloud-dr` وتجهيزه المبدئي | `DONE` (base) | Ubuntu 24.04، Public IP ثابت `158.158.106.107`، Private IP `172.16.10.10`، `30 GB` OS disk، `2 GB` swap؛ متثبت جواه `strongSwan 5.9.13` و`MariaDB 10.11.14` (`active` + قاعدة `openemr` + `60-replica.cnf`) و`restic 0.16.4` مع placeholders (`<HOME_PUBLIC_IP>`, `<SET-IN-VAULT>`) | `team/azure-resources.txt`, `team/strongswan-cloud.conf` |
-| مخزن النسخ الاحتياطي المحمي (Blob) | `DONE` | `nilecarebkup561983` (`Standard_LRS`, HTTPS, `TLS1_2`, Versioning مفعّل) + container `backups` بسياسة **Immutability 365 يوم** (`Unlocked`) + `DefaultManagementPolicy` | `team/azure-blob-evidence.md` |
-| المراقبة والميزانية وإغلاق السيرفر | `DONE` | تنبيهات `cloud-dr-cpu` و`blob-capacity`، وميزانية `nilecare-budget` (`$10.00/شهر` — الصرف الحالي `$2.59` حتى `2026-12-09`)، والسيرفر **`VM deallocated`** للحفاظ على الرصيد | `team/azure-monitor-evidence.md` |
+| `Azure for Students` & pre-flight | `DONE` | `$100` credit active; `uaenorth` and `swedencentral` restrictions documented (`NotAvailableForSubscription` and `sys.regionrestriction`); `spaincentral` + `Standard_D2s_v4` approved for testing | `team/azure-preflight.md` |
+| Resource group, VNet, and NSG | `DONE` | `nilecare-dr` in `spaincentral`, `vnet-dr` (`172.16.0.0/16`), `snet-dr` (`172.16.10.0/24`), `nsg-dr` (`AllowSSH-viaVPN` `10.10.60.0/24` TCP `22`, `AllowIPsec` UDP `500/4500`, `DenyAll`) | `team/azure-resources.txt` |
+| `cloud-dr` base VM & staged services | `DONE` (base) | Ubuntu 24.04 LTS, Public IP `158.158.106.107`, Private IP `172.16.10.10`, 30 GB OS disk, 2 GB `/swapfile`; `strongSwan 5.9.13`, `MariaDB 10.11.14` (`active`, `openemr` DB, `60-replica.cnf`), and `restic 0.16.4` staged with `<HOME_PUBLIC_IP>` and `<SET-IN-VAULT>` | `team/azure-resources.txt`, `team/strongswan-cloud.conf` |
+| Immutable Blob backup storage | `DONE` | `nilecarebkup561983` (`Standard_LRS`, HTTPS, `TLS1_2`, versioning enabled) + `backups` container with 365-day `Unlocked` immutability policy + 30-day `backups/scratch` lifecycle | `team/azure-blob-evidence.md` |
+| Monitor alerts, budget & deallocation | `DONE` | `ag-email`, alerts `cloud-dr-cpu` (`>85%`) and `blob-capacity` (`>4 GB`), `nilecare-budget` (`$10.0/month`, `$2.59` MTD spend as of `2026-12-09`), and `cloud-dr` confirmed `VM deallocated` | `team/azure-monitor-evidence.md` |
 
 ---
 
-## 2. اللي فاضل في الجزء السحابي (ومستني مين من التيم)
+## 2. Remaining Work & Team Dependencies (`Gate 4 / 5 / 6`)
 
-كل البنود المتبقية في دور `Iprahim` مرتبطة بـ **Gate 4 / 5 / 6** ولا يمكن تنفيذها قبل جاهزية الأجهزة المحلية (`fw01`, `emr01`, `siem01`):
-
-| البند المتبقي | Gate | مستني مين؟ | المطلوب عشان نبدأ فيه فورًا |
+| Remaining item | Gate | Waiting on | What is needed to proceed |
 |---|---|---|---|
-| 1. ربط نفق **IPsec VPN** بين `fw01` و`cloud-dr` | Gate 4 | **محمود** | يخلّص Gate 1/2 ويهيّئ Phase 1/2 على `fw01` باستخدام `158.158.106.107`، ويبعت الـ Home WAN IP بتاعه + تنسيق الـ PSK عبر الـ Vault (مش في الشات)، وقتها نشغّل `cloud-dr` ونشغّل النفق |
-| 2. تشغيل **MariaDB Replica** (`emr01` -> `cloud-dr`) واختبار التزامن | Gate 4 | **يوسف** (+ **محمود**) | بعد Gate 3 وبناء `emr01` (مع بيانات **صالح**)، يوسف يجهّز مستخدم `repl` ويدينا `File` و`Position` من `SHOW BINARY LOG STATUS` (والسماح لـ `172.16.10.10` على TCP `3306`) لتشغيل `START REPLICA` وقياس `Seconds_Behind_Source` |
-| 3. تهيئة **`restic`** على `nilecarebkup561983` وتجربة الاستعادة وقفل الـ Immutability | Gate 6 | **يوسف** + **محمود** | تفعيل مهام النسخ `B8` على `emr01`/`dc02`/`pacs01` مع `RESTIC_PASSWORD` من الـ Vault، وإثبات الاستعادة قبل قفل سياسة الـ 365 يوم |
-| 4. توصيل **Wazuh Agent** على `cloud-dr` إلى `siem01` | Gate 5 | **شاكر** + **يوسف** | استلام `siem01` الأساسي وتأكيد إعدادات Wazuh manager بعد فتح النفق |
-| 5. لقطات شاشة Portal والتحقق في الفولدر المحلي (`blob-immutability-policy.png`, `azure-monitor-alerts.png`, `fig-6.2`, `replica-status.png`) | Gate 4 / 6 | **إبراهيم** + **شاكر** | أخذ لقطات شاشة الـ Portal الآن/لاحقًا خارج GitHub، وأخذ لقطات النفق والـ replica وقت اختبارات Gate 4، ومراجعة نصوص Ch. 6 & 8 مع شاكر |
+| 1. Live **IPsec VPN** peering (`fw01` <-> `cloud-dr`) | Gate 4 | **Mahmoud** | Non-secret `cloud-dr` config sent (`158.158.106.107`, IKEv2 AES-256/SHA-256/DH14); awaiting Mahmoud's home WAN Public IP (with UDP `500/4500` forwarding if required), shared PSK via vault, and agreed time window to boot `cloud-dr` |
+| 2. Live **MariaDB Replica** (`emr01` -> `cloud-dr`) | Gate 4 | **Youssef** (+ **Mahmoud**) | After Gate 3 and `emr01` build (with **Salh**'s synthetic data), Youssef creates `repl` user and provides `SHOW BINARY LOG STATUS` `File` / `Position` + UFW rule for `172.16.10.10:3306` |
+| 3. **`restic`** initialization, backup/restore & WORM lock | Gate 6 | **Youssef** + **Mahmoud** | Run `B8` backup jobs from `emr01`/`dc02`/`pacs01` using vault `RESTIC_PASSWORD`, validate restore, then lock 365-day immutability |
+| 4. **Wazuh Agent** enrollment (`cloud-dr` -> `siem01`) | Gate 5 | **Shaker** + **Youssef** | Receive `siem01` manager details after Gate 3 and enroll `cloud-dr` over the IPsec tunnel |
+| 5. Controlled local Portal screenshots & live test captures | Gate 4 / 6 | **Iprahim** + **Shaker** | `<PENDING>`: `azure-student-credit.png`, `azure-monitor-alerts.png`, `blob-immutability-policy.png`, plus `fig-6.2-vpn-tunnel-status.png` and `replica-status.png` during Gate 4 |
 
 ---
 
-## ملاحظة تشغيل وتكلفة مهمة للتيم
+## Cost & Power Control Note
 
-- السيرفر `cloud-dr` حاليًا **`VM deallocated`** (`$0/hr` compute) بناءً على موافقة محمود في PR #7، ولن يتم تشغيله إلا عند التنسيق الفعلي لاختبارات **Gate 4 / 5 / 6** وبروفة العرض النهائي.
+- `cloud-dr` remains **`VM deallocated`** (`$0.00/hr` compute) and will only be powered on during coordinated **Gate 4 / 5 / 6** test windows and the final demo rehearsal.
