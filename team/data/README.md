@@ -8,6 +8,7 @@ where they came from, and the script that regenerates them.
 | `data-manifest.md` | Source, version, licence, seed, counts and hashes for every dataset | yes |
 | `hashes-sha256.txt` | SHA-256 of every artifact, including the files that are not committed | yes |
 | `generate-data.sh` | The exact commands that reproduce both datasets | yes |
+| `import-gate3.sh` | Loads the datasets into `emr01` and `pacs01` and prints the counts Gate 3 needs | yes |
 | `synthea/csv/` | Synthea CSV export, 10 synthetic patients, seed `20261212` | yes (2.7 MB) |
 | `synthea/synthea-run.log` | The generator's own run log for that seed | yes |
 | `dicom/tcia-series-metadata.json` | TCIA series records for the two imaging series used | yes |

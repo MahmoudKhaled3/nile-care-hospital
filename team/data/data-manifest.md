@@ -103,6 +103,7 @@ verifies the SHA-256 above, which is what makes the omission harmless.
 | Files for the EMR | `synthea/csv/*.csv` in this repository |
 | Files for the PACS | `dicom/series-1.zip` and `dicom/series-2.zip`, re-fetched with `generate-data.sh` |
 | Observed import counts | Not recorded yet. Gate 3 (EMR and PACS import on the final lab) has not run, so the observed counts stay empty until it does; the expected counts above come from the files themselves and are not a measurement. |
+| Import script | [`import-gate3.sh`](import-gate3.sh). `emr` loads every CSV into a `synthea_raw` schema and prints the row count per table; `patients` prints the OpenEMR registration list with `PAT-VIP-001` first; `pacs` uploads the images to Orthanc over DICOMweb and prints the archive's own statistics. The Orthanc password is read from `ORTHANC_PASS`, so no secret is stored here. |
 
 ## 4. What this manifest does not claim
 
