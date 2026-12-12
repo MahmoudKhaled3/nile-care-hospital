@@ -271,9 +271,15 @@ Measured values stay **placeholders** until Scenarios 7–8 are executed (measur
 - Report says "180-day evaluation" for Server 2025 and recommends snapshots (stated in §1.4 Scope and §4.1).
 - Limitations §11.3 → add: *"The win-client runs **Windows 11 Education unactivated** because AppLocker enforcement requires an Enterprise/Education edition: the team's downloaded Windows 11 25H2 media is the consumer ISO (Home/Education/Pro/Pro Education/Pro for Workstations — no Enterprise), and Education was selected during setup (index 4). Unactivated licensing shows a desktop watermark and restricts personalisation but does not expire and does not limit AppLocker; **a mandatory early test (B0 §2, step 9) must demonstrate real enforcement before any AppLocker evidence is accepted** — the documented fallback if it fails is Windows 11 Enterprise Evaluation (§15.2). The team's existing Windows 10 Pro VM (22H2, end-of-support since October 2025) is retained unmodified as a backup host and would only support AppLocker in audit mode. Windows Server 2025 runs under its 180-day evaluation. The pfSense CE media is the Netgate Installer v1.2, whose SHA256 was verified against Netgate's official checksums file; the installed pfSense version is recorded after installation. Microsoft does not publish SHA256 values for the Windows Server 2025 Evaluation or Windows 11 consumer ISOs; their integrity is documented by the official download-page filenames and the hashes recorded in §15.1 (the WS2025 ISO additionally verified identical across two independent copies on this workstation)."*
 
-## 14. Declaration paragraph (replaces Synthea-only sentence)
+## 14. Declaration
 
-> I declare that this project is my own work, that all sources are cited, and that no real patient data was used at any stage. All clinical records were generated with Synthea, an open-source synthetic patient generator; all medical images were obtained from publicly available, fully anonymised DICOM sample datasets (the Orthanc sample dataset and The Cancer Imaging Archive). Any resemblance to real patients, staff, or facilities is coincidental.
+The declaration is written in full in [`declaration.md`](declaration.md) and appears in the front matter
+of the assembled report. It records a group project with four named contributors, what each of them
+built, and the state each part is actually in: the design, the integration and the report are the work
+of the first contributor, the Linux workstream is staged, the cloud recovery site is provisioned and not
+demonstrated, and the monitoring workstream is staged. It also states that nothing is copied from an
+outside source, that published sources are cited, that the clinical records are synthetic and the images
+are public and de-identified, and that no real patient data was used.
 
 ## 15. Install-media checklist (status 2026-11-18)
 
