@@ -147,7 +147,7 @@ def build_guide_ar():
                     '--css', os.path.join(HERE, 'arabic.css'),
                     '-V', 'lang=ar', '-V', 'dir=rtl',
                     '--metadata', 'title=دليل التجميع',
-                    '--metadata', 'subtitle=من VMware Workstation فاضي للـestate كاملة',
+                    '--metadata', 'subtitle=من VMware Workstation فاضي للـ estate كاملة',
                     '--metadata', 'author=Mahmoud Khaled',
                     '--metadata', 'date=2026-12-12'], check=True)
     from weasyprint import HTML

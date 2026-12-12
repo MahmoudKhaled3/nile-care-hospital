@@ -130,7 +130,8 @@ Build `dc01` (2 vCPU, 2.5 GB, 24 GB on E:, 10.10.70.11) and promote it as the fi
 promote it as the second. `report/B-runbooks/B4-windows.md` has the promotion steps and the policy work.
 
 DHCP reservations live on `dc01`, and the relay on `fw01` forwards the Clinical, Admin and Guest
-segments to it. `win-client` gets the reservation `10.10.10.110`.
+segments to it. The reservation `10.10.10.110` for `win-client` is created once its NIC MAC is
+recorded; until then the client takes a dynamic lease, which is `10.10.10.150` as observed.
 
 **Checkpoint 4.** On `dc01`:
 
