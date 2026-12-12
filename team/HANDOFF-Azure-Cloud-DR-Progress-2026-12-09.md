@@ -29,7 +29,7 @@
 | 2. تشغيل **MariaDB Replica** (`emr01` -> `cloud-dr`) واختبار التزامن | Gate 4 | **فريق Linux** (+ **محمود**) | بعد Gate 3 وبناء `emr01` (مع بيانات **صالح**)، فريق Linux يجهّز مستخدم `repl` ويدينا `File` و`Position` من `SHOW BINARY LOG STATUS` (والسماح لـ `172.16.10.10` على TCP `3306`) لتشغيل `START REPLICA` وقياس `Seconds_Behind_Source` |
 | 3. تهيئة **`restic`** على `nilecarebkup561983` وتجربة الاستعادة وقفل الـ Immutability | Gate 6 | **فريق Linux** + **محمود** | تفعيل مهام النسخ `B8` على `emr01`/`dc02`/`pacs01` مع `RESTIC_PASSWORD` من الـ Vault، وإثبات الاستعادة قبل قفل سياسة الـ 365 يوم |
 | 4. توصيل **Wazuh Agent** على `cloud-dr` إلى `siem01` | Gate 5 | **فريق SIEM** + **فريق Linux** | استلام `siem01` الأساسي وتأكيد إعدادات Wazuh manager بعد فتح النفق |
-| 5. لقطات شاشة Portal والتحقق في الفولدر المحلي (`blob-immutability-policy.png`, `azure-monitor-alerts.png`, `fig-6.2`, `replica-status.png`) | Gate 4 / 6 | **فريق Cloud DR** + **فريق SIEM** | أخذ لقطات شاشة الـ Portal الآن/لاحقًا خارج GitHub، وأخذ لقطات النفق والـ replica وقت اختبارات Gate 4، ومراجعة نصوص Ch. 6 & 8 مع فريق SIEM |
+| 5. لقطات شاشة Portal والتحقق في الفولدر المحلي (`blob-immutability-policy.png`, `azure-monitor-alerts.png`, `fig-6.2`, `replica-status.png`) | Gate 4 / 6 | **إبراهيم** + **فريق SIEM** | أخذ لقطات شاشة الـ Portal الآن/لاحقًا خارج GitHub، وأخذ لقطات النفق والـ replica وقت اختبارات Gate 4، ومراجعة نصوص Ch. 6 & 8 مع فريق SIEM |
 
 ---
 
