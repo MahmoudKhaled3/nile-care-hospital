@@ -48,4 +48,4 @@ The project files place the Ansible control node on `siem01`. WSL may be used on
 
 ## Where your work goes
 
-Send Mahmoud the editable inventory and playbooks, the source and version of each dependency, and the order needed to rebuild. Use [the handoff template](08-HANDOFF-TEMPLATE.md) for one row per service and per test. Give Shaker the service evidence for Chapter 5, the Linux hardening evidence for Chapter 7, and backup/replica notes for Chapter 8. Get the approved synthetic data manifest from Salh before the import and hand the emr01 source details to Iprahim before the replica setup.
+Send Mahmoud the editable inventory and playbooks, the source and version of each dependency, and the order needed to rebuild. Use [the handoff template](08-HANDOFF-TEMPLATE.md) for one row per service and per test. Give Shaker the service evidence for Chapter 5, the Linux hardening evidence for Chapter 7, and backup/replica notes for Chapter 8. Get the approved synthetic data manifest from [`team/data/data-manifest.md`](data/data-manifest.md) before the import and hand the emr01 source details to Iprahim before the replica setup.

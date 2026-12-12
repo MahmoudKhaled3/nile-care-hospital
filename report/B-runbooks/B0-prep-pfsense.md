@@ -95,7 +95,7 @@ RAM note: win-client runs at **4 GB** (Win11 minimum). Use the phase schedules i
 2. **Boot the installer:** VM Settings → CD/DVD → *Use ISO image* → `D:\NileCare\iso\netgate-installer-v1.2-RELEASE-amd64.iso` → power on.
 3. **Expect (unverified screens):** a boot menu → the installer starts → it needs network on the WAN NIC (VMnet8 NAT provides DHCP internet) → it fetches the current pfSense CE packages → select the target disk (the 16 GB disk — **double-check it is NOT your host disk**; in the VM only the virtual disk is visible) → accept → install → power off when done.
 4. **After install:** VM Settings → CD/DVD → **disconnect the installer ISO** → power on → the pfSense console appears.
-5. Console: **No** to VLANs (we use physical NICs) → assign: `em0`=WAN, then `em1..em7` = OPT1..OPT7 → set interface IPs:
+5. Console: **No** to VLANs (this build uses physical NICs) → assign: `em0`=WAN, then `em1..em7` = OPT1..OPT7 → set interface IPs:
 
 | Interface | NIC | Name in pfSense | IP |
 |---|---|---|---|

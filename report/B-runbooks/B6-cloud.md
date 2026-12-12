@@ -2,7 +2,7 @@
 Cloud: **Azure for Students** ($100 credit; if you have a standard Azure Free account, the always-free/12-month quotas apply — record which). Hosts: **cloud-dr** (Ubuntu 24.04, `Standard_D2s_v4`, 2 vCPU / 8 GB) + Blob storage with immutability. On-prem endpoint: fw01.
 Local tools: Azure CLI on the host PC (`winget install Microsoft.AzureCLI`).
 
-Honest notes: (1) Azure VPN Gateway is **not free** → we use strongSwan policy IPsec on cloud-dr (documented in the report). (2) The region and size are decided (`D-04`): **`spaincentral` with `Standard_D2s_v4`**, forced by the `sys.regionrestriction` policy on the student subscription. Every command below already uses them; do not go back to UAE North or a B-series size. (3) All data in Azure is synthetic.
+Honest notes: (1) Azure VPN Gateway is **not free** → this build uses strongSwan policy IPsec on cloud-dr (documented in the report). (2) The region and size are decided (`D-04`): **`spaincentral` with `Standard_D2s_v4`**, forced by the `sys.regionrestriction` policy on the student subscription. Every command below already uses them; do not go back to UAE North or a B-series size. (3) All data in Azure is synthetic.
 
 ---
 
@@ -221,7 +221,7 @@ Evidence: `azure-monitor-alerts.png`.
 ## 7. Data residency and PDPL (§6.6 — full discussion in Deliverable D)
 Record for the report: region chosen, storage redundancy (LRS), the statement that **all content is synthetic**, and the pointer to Egypt PDPL No. 151/2020 analysis in Chapter 10 policies (cross-border transfer discussion — Deliverable D §4).
 
-Residency wording settled on 2026-12-11 (`D-04`): the lab stores only synthetic data in `spaincentral`; **no real patient data leaves Egypt**, and nothing in this runbook should be read as approval to store real patient data abroad. The production recommendation (in-country or private DR first, cross-border only under a PDPC permit) and Mahmed Salh's secondary-source caveat stay in Deliverable D, and Chapter 6 quotes them.
+Residency wording settled on 2026-12-11 (`D-04`): the lab stores only synthetic data in `spaincentral`; **no real patient data leaves Egypt**, and nothing in this runbook should be read as approval to store real patient data abroad. The production recommendation (in-country or private DR first, cross-border only under a PDPC permit) and the secondary-source caveat on the law text stay in Deliverable D, and Chapter 6 quotes them.
 
 ## Evidence register (chapter 6)
 

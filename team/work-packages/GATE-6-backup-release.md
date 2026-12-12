@@ -2,7 +2,7 @@
 
 **State:** `PENDING`
 **Owner:** Mahmoud (release and sign-off) with Youssef (Linux and database), Iprahim (Blob),
-Mahmed Shaker (report QA and evidence), Mahmed Salh (sources and compliance)
+Mahmed Shaker (report QA and evidence), Mahmoud (sources and compliance)
 **Runbook:** [`report/B-runbooks/B8-backup-dr.md`](../../report/B-runbooks/B8-backup-dr.md)
 **Chapters:** 8 and 9
 **Tracking issue:** #1, with the other owners' issues closed as their parts are accepted

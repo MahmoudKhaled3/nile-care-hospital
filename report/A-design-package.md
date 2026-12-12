@@ -273,7 +273,7 @@ Measured values stay **placeholders** until Scenarios 7–8 are executed (measur
 
 ## 14. Declaration paragraph (replaces Synthea-only sentence)
 
-> We declare that this project is our own work, that all sources are cited, and that no real patient data was used at any stage. All clinical records were generated with Synthea, an open-source synthetic patient generator; all medical images were obtained from publicly available, fully anonymised DICOM sample datasets (the Orthanc sample dataset and The Cancer Imaging Archive). Any resemblance to real patients, staff, or facilities is coincidental.
+> I declare that this project is my own work, that all sources are cited, and that no real patient data was used at any stage. All clinical records were generated with Synthea, an open-source synthetic patient generator; all medical images were obtained from publicly available, fully anonymised DICOM sample datasets (the Orthanc sample dataset and The Cancer Imaging Archive). Any resemblance to real patients, staff, or facilities is coincidental.
 
 ## 15. Install-media checklist (status 2026-11-18)
 

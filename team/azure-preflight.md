@@ -138,5 +138,5 @@ az vm list-sizes --location swedencentral ...
 ## 7. Required Decisions & Next Dependency
 
 1. **Mahmoud (Design & Integration Sign-off):** Done. The region and size change to **`spaincentral`** with **`Standard_D2s_v4`** was approved with PR #7 and is recorded as `S-05` / `D-04` in `report/DECISIONS.md`. `report/B-runbooks/B6-cloud.md` now uses it throughout.
-2. **Mahmed Shaker (Report / Ch. 6 & 8):** Use `spaincentral` + `Standard_D2s_v4` for the Chapter 6 wording. The residency line is settled in `D-04`: only synthetic data leaves Egypt, no real patient data, with Mahmed Salh's compliance caveat.
+2. **Mahmed Shaker (Report / Ch. 6 & 8):** Use `spaincentral` + `Standard_D2s_v4` for the Chapter 6 wording. The residency line is settled in `D-04`: only synthetic data leaves Egypt, no real patient data, with the compliance caveat recorded in `report/source-compliance-review-log.md`.
 3. **Gate 3 Prerequisite:** Wait for Gate 3 acceptance before provisioning `nilecare-dr`, `vnet-dr`, and `cloud-dr` so credit is not consumed prematurely.

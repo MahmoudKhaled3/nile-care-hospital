@@ -7,6 +7,39 @@ or [`report/DECISIONS.md`](../report/DECISIONS.md).
 
 ---
 
+## 2026-12-12 Data produced, Chapters 1-2 written, team files consolidated
+
+- **Both datasets now exist.** Synthea v4.0.0 on JDK 17 with seed `20261212` produced 10 patients and
+  18 CSV tables (320 encounters, 4,103 observations, 263 conditions, 704 procedures, 89 medications,
+  151 immunisations). Two LungCT-Diagnosis series were fetched from the TCIA public API: 58 images,
+  30.6 MB uncompressed, subject identifiers `R_172` and `R_157`, birth date empty in every file. Every
+  artifact is hashed in [`team/data/hashes-sha256.txt`](data/hashes-sha256.txt) and the manifest in
+  [`team/data/data-manifest.md`](data/data-manifest.md) records version, licence, seed, command and
+  counts. `team/data/generate-data.sh` reproduces both datasets from scratch.
+- **Why the images are not committed.** 30.6 MB of DICOM inside git would travel in every clone and
+  every patch. The manifest pins the collection, the DOI, both series identifiers and the SHA-256 of
+  each archive and image, so the bytes can be re-fetched and verified instead.
+- **Chapters 1-2 rewritten** as `report/chapters-1-2.md`, with the data results folded in and every
+  value that depends on an unexecuted gate written as a target rather than a result. The legal section
+  states the technical facts of the Azure design and records that a legal opinion on cross-border data
+  flow is outside the report's scope.
+- **New source and policy reviews.** `report/source-compliance-review-log.md` records each data and
+  legal claim with the source it was checked against, and `report/policy-control-evidence-review.md`
+  maps every Chapter 10 policy statement to the control that implements it and to the evidence that
+  exists today. Both reviews correct Chapter 10 where it described a designed control as an operating
+  one: AppLocker is in audit mode, Wazuh rule 100130 is verified in the rule tester only, Windows LAPS
+  is not yet configured, and backup immutability is provisioned but never restore-tested.
+- **Team files consolidated.** The brief and handoff of a team member who left the project were
+  removed, along with the two folders that held that member's drafts; their content is superseded by
+  `team/data/` and `report/chapters-1-2.md`. The team plan, Appendix D, the workflow table, the
+  integration playbook, the status row and the Youssef handoff were updated so the repository reads as
+  one author's work, and the declaration in section 14 of the design package is now in the first
+  person singular.
+- **Nothing here is a gate pass.** Gate 3 to Gate 6 remain `PENDING`: the import of both datasets into
+  `emr01` and `pacs01` has not run, so the observed counts in the manifest stay empty.
+
+---
+
 ## 2026-12-10 Suricata / pfSense progress addendum
 
 

@@ -50,7 +50,7 @@
 | nginx + PHP + MariaDB (§2.1) | | | | NOT RUN |
 | OpenEMR + TLS (§2.2) | | `fig-5.1-openemr-login-https.png` | | NOT RUN |
 | Audit log (§2.3) | | | | NOT RUN |
-| Synthea import (§2.4) | | manifest من Salh `<PENDING>` | | NOT RUN |
+| Synthea import (§2.4) | | manifest `team/data/data-manifest.md` جاهز | | NOT RUN |
 | Replication source (§2.5) | `SHOW BINARY LOG STATUS` | File/Position `<PENDING>` | | NOT RUN |
 
 ### 2. pacs01 (10.10.30.21, VMnet13)
