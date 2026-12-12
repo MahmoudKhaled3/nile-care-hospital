@@ -9,7 +9,6 @@ This repository is the supervisor-facing source of progress. The local VM enviro
 | Mahmoud | `work/mahmoud-` | fw01, dc01, dc02, win-client, integration | Youssef or Iprahim peer review + Shaker evidence check; Mahmoud final sign-off | Gate 1 partial, then Gate 2 |
 | Youssef Al-Sayed | `work/youssef-` | emr01, pacs01, portal01, lin-client, Ansible | Mahmoud technical check | Linux staging handoff |
 | Iprahim Said | `work/iprahim-` | cloud-dr, VNet/NSG, strongSwan, Blob, Monitor | Mahmoud + Youssef dependency check | Azure pre-flight |
-| Mahmed Salh | `work/salh-` | Synthea/DICOM manifest, Chapters 1-2, references, compliance | Shaker report check | Source manifest |
 | Mahmed Shaker | `work/shaker-` | siem01, Wazuh, diagrams, evidence, report QA | Mahmoud technical sign-off | siem01 base handoff |
 
 ## Branch to merge

@@ -15,7 +15,7 @@
 | Stage portal01 (10.10.40.10) | STAGED | تثبيت أساسي حسب المساحة | تثبيت أساسي لـ portal01 على VM staging (نتيجة الـowner، مخرجات الأوامر `<PENDING>`) | `linux-build-notes.md` §portal01 | Youssef |
 | Stage lin-client | STAGED | Ubuntu minimal، NIC واحدة، آخر VM | تثبيت Ubuntu minimal وDCMTK على VM staging (نتيجة الـowner، مخرجات الأوامر `<PENDING>`) | `linux-build-notes.md` §lin-client | Youssef |
 | B5 §2 emr01: nginx + PHP-FPM + MariaDB + OpenEMR 7.0.2 + TLS | STAGED | OpenEMR يعمل على https://10.10.70.21 | OpenEMR وMariaDB وPHP-FPM وnginx وHTTPS وaudit log شغالة على staging (نتيجة الـowner؛ الإصدارات والـ screenshots `<PENDING>`) | `fig-5.1-openemr-login-https.png` | Youssef |
-| B5 §2.4 بيانات Synthea (10 مرضى بينهم PAT-VIP-001) | NOT RUN | استيراد بعد manifest معتمد من Salh | لم يتم بعد | manifest من Salh `<PENDING>` | Salh يسلم الـmanifest، Youssef يستورد |
+| B5 §2.4 بيانات Synthea (10 مرضى بينهم PAT-VIP-001) | NOT RUN | استيراد بعد manifest معتمد | لم يتم بعد | `team/data/data-manifest.md` جاهز و`team/data/synthea/csv/` | Youssef يستورد (Gate 3) |
 | B5 §3 pacs01: Orthanc + DICOMweb + nginx TLS | STAGED | AET allowlist وTLS يعملان | Orthanc وDICOMweb وTLS شغالين على staging، واختبارات DICOM C-ECHO وC-FIND وC-STORE وقراءة الـ study بعد التخزين نجحت من lin-client على المنفذ 4242 (نتيجة الـowner؛ المخرجات `<PENDING>`). القرار النهائي للمنفذ يتأكد مع Mahmoud | `orthanc-aet-config.png`، `orthanc-web-https.png` | Youssef. تأكيد منفذ DICOM (4242/104) مع A §3.3 قبل الاختبار |
 | B5 §4 portal01: nginx reverse proxy إلى emr01:443 | STAGED | `/interface` و`/adminer` محجوبان | reverse proxy لمسار `/portal/` وحجب `/interface` و`/adminer` على staging (نتيجة الـowner؛ مخرجات curl `<PENDING>`). B5 يحتاج تحديث ليطابق المسار الفعلي | مخرجات curl `<PENDING>` | Youssef |
 | B5 §5 SSSD / AD join على emr01 | NOT RUN | `realm join` بعد Gate 2 فقط | لم يبدأ. معتمد على dc01 | `fig-5.2-domain-user-login-linux.png`، `realm-sssd-output.png` | Mahmoud يبلغ بنجاح Gate 2 أولاً |
@@ -56,3 +56,20 @@
 | شاكر. هل الأدلة اتفتحت واتطابقت مع البنود؟ | `<PENDING>` |
 | محمود. هل المخرجات متوافقة مع التصميم واتجربت في بيئتها المطلوبة؟ | `<PENDING>` |
 | القرار وتاريخه | `<PENDING>` |
+
+
+---
+
+## Decisions applied 2026-12-11
+
+Recorded in [`report/DECISIONS.md`](../report/DECISIONS.md); the runbooks were updated in the same change.
+
+- `D-01` DICOM port: **TCP 4242** on pacs01. The IANA-standard port is 104; this deployment uses
+  4242 because it is unprivileged and because the executed lab and its evidence already use it.
+  `report/B-runbooks/B5-linux.md` §3 and its `storescu` example now both use 4242, and
+  `team/youssef-linux/ansible/host_vars/pacs01.yml` enables the VLAN 30 rules for 4242 and 445.
+- `D-02` Patient portal: served at **`/portal/`** only. `/interface` and `/adminer` return 403 at the
+  proxy and are never reachable through the WAN forward. `report/B-runbooks/B5-linux.md` §4 now
+  carries the matching nginx configuration.
+- `D-03` Radiology identity: the AD group **`GRP-Radiology`**, not a local account. The Samba share
+  waits until the group exists and pacs01 is joined (`report/B-runbooks/B5-linux.md` §6).

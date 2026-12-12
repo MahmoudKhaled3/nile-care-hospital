@@ -5,6 +5,12 @@ Runbook reference: `report/B-runbooks/B6-cloud.md` (§1)
 Member brief: `team/03-Iprahim-Said.md`
 Subscription status: Active — **no Azure resources created yet** (`$0.00` spent; stopped per Stop Condition).
 
+> **Status: superseded in part.** The approved region and size are `spaincentral` with
+> `Standard_D2s_v4` (`S-05` and `D-04` in [`report/DECISIONS.md`](../report/DECISIONS.md), approved
+> with PR #7). Sections 4 and 5 below record the original `swedencentral` + `Standard_B2ats_v2`
+> recommendation and the reasoning behind it, and are kept as the audit trail. Read them as
+> history, not as instruction.
+
 ---
 
 ## 1. Subscription and Resource Providers
@@ -131,6 +137,6 @@ az vm list-sizes --location swedencentral ...
 
 ## 7. Required Decisions & Next Dependency
 
-1. **Mahmoud (Design & Integration Sign-off):** Approve switching the B6 target region from `uaenorth` to **`swedencentral`** and VM SKU from `Standard_B1s` to **`Standard_B2ats_v2`** (and reflect the EU region in `report/B-runbooks/B6-cloud.md` §1/§5/§6.6 & Deliverable D — all stored data remains synthetic).
-2. **Mahmed Shaker (Report / Ch. 6 & 8):** Note `swedencentral` + `Standard_B2ats_v2` once approved for Chapter 6 / data-residency wording.
+1. **Mahmoud (Design & Integration Sign-off):** Done. The region and size change to **`spaincentral`** with **`Standard_D2s_v4`** was approved with PR #7 and is recorded as `S-05` / `D-04` in `report/DECISIONS.md`. `report/B-runbooks/B6-cloud.md` now uses it throughout.
+2. **Mahmed Shaker (Report / Ch. 6 & 8):** Use `spaincentral` + `Standard_D2s_v4` for the Chapter 6 wording. The residency line is settled in `D-04`: only synthetic data leaves Egypt, no real patient data, with the compliance caveat recorded in `report/source-compliance-review-log.md`.
 3. **Gate 3 Prerequisite:** Wait for Gate 3 acceptance before provisioning `nilecare-dr`, `vnet-dr`, and `cloud-dr` so credit is not consumed prematurely.

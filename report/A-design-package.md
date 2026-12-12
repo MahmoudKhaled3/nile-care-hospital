@@ -3,6 +3,8 @@
 New Cairo Technological University | Server Administration Final Project | Domain: `nilecare.local`
 Version 1.0 — 2026-11-18. All patient data synthetic (Synthea) + public DICOM datasets.
 
+Settled and decided phase-zero choices live in [`report/DECISIONS.md`](DECISIONS.md). Where this package and that register disagree, the register wins.
+
 ---
 
 ## 0. Reference Host Baseline (measured 2026-11-18)
@@ -33,7 +35,7 @@ Version 1.0 — 2026-11-18. All patient data synthetic (Synthea) + public DICOM 
 |---|---|---|
 | 1 | No server VLAN | **VLAN 70 "Servers" 10.10.70.0/24** added (dc01, dc02, emr01). Explicit allow rules to DCs (AD ports, restricted RPC range 49152–49252), to emr01 (443 only). DHCP relay on pfSense for VLAN 10/20/50 → dc01 during Gate 2. Medical VLAN 30 → DCs: **not required — denied with documented rationale** (§7). |
 | 2 | Wazuh agents blocked toward MGMT | Explicit **Limited** allows: agents (VLAN 10/20/30/40/70) → siem01 **TCP 1514/1515** only; Linux servers → siem01 **TCP 514** (rsyslog). "Log only" redefined as **"Deny (logged)"** — explicit logged block rules; default deny preserved. Table 3.4 rebuilt + companion Table 3.5 with exact ports. |
-| 3 | emr01 role conflict | Split: **emr01** = OpenEMR + MariaDB (VLAN 70, Ubuntu 24.04); **pacs01** = Orthanc (VLAN 30, Ubuntu 24.04). DICOM 104/4242 stays inside VLAN 30; DICOMweb/HTTPS 443 is available to Clinical/Admin, plus the documented MGMT administration path. Inventory (3.3), asset inventory (2.2), backup matrix (8.1) updated. |
+| 3 | emr01 role conflict | Split: **emr01** = OpenEMR + MariaDB (VLAN 70, Ubuntu 24.04); **pacs01** = Orthanc (VLAN 30, Ubuntu 24.04). DICOM stays inside VLAN 30 on **TCP 4242** (`D-01`: the IANA-standard DICOM port is 104; this deployment uses 4242 because it is unprivileged and is what the executed lab and its evidence use); DICOMweb/HTTPS 443 is available to Clinical/Admin, plus the documented MGMT administration path. Inventory (3.3), asset inventory (2.2), backup matrix (8.1) updated. |
 | 4 | Synthea ≠ DICOM | PACS seeded from **public anonymised DICOM datasets** (Orthanc sample dataset / TCIA). Declaration rewritten (§14). Synthea used for EMR clinical records only. |
 | 5 | Linux stack inconsistency | **Ubuntu Server 24.04 LTS everywhere** (all servers + Linux test client). UFW + AppArmor + Fail2ban. Table 5.7 uses the same Ubuntu tools. |
 | 6 | EMR RPO (15 min) not covered | **MariaDB async replication** emr01 → cloud-dr over the site-to-site VPN (the replica pulls binlogs, target RPO 15 min) **+** nightly `mysqldump | gzip | gpg` → Azure Blob with immutability policy. RTO/RPO measurement method (exact timestamps/commands) specified for Scenarios 7–8 in Deliverable C. |
@@ -269,9 +271,15 @@ Measured values stay **placeholders** until Scenarios 7–8 are executed (measur
 - Report says "180-day evaluation" for Server 2025 and recommends snapshots (stated in §1.4 Scope and §4.1).
 - Limitations §11.3 → add: *"The win-client runs **Windows 11 Education unactivated** because AppLocker enforcement requires an Enterprise/Education edition: the team's downloaded Windows 11 25H2 media is the consumer ISO (Home/Education/Pro/Pro Education/Pro for Workstations — no Enterprise), and Education was selected during setup (index 4). Unactivated licensing shows a desktop watermark and restricts personalisation but does not expire and does not limit AppLocker; **a mandatory early test (B0 §2, step 9) must demonstrate real enforcement before any AppLocker evidence is accepted** — the documented fallback if it fails is Windows 11 Enterprise Evaluation (§15.2). The team's existing Windows 10 Pro VM (22H2, end-of-support since October 2025) is retained unmodified as a backup host and would only support AppLocker in audit mode. Windows Server 2025 runs under its 180-day evaluation. The pfSense CE media is the Netgate Installer v1.2, whose SHA256 was verified against Netgate's official checksums file; the installed pfSense version is recorded after installation. Microsoft does not publish SHA256 values for the Windows Server 2025 Evaluation or Windows 11 consumer ISOs; their integrity is documented by the official download-page filenames and the hashes recorded in §15.1 (the WS2025 ISO additionally verified identical across two independent copies on this workstation)."*
 
-## 14. Declaration paragraph (replaces Synthea-only sentence)
+## 14. Declaration
 
-> We declare that this project is our own work, that all sources are cited, and that no real patient data was used at any stage. All clinical records were generated with Synthea, an open-source synthetic patient generator; all medical images were obtained from publicly available, fully anonymised DICOM sample datasets (the Orthanc sample dataset and The Cancer Imaging Archive). Any resemblance to real patients, staff, or facilities is coincidental.
+The declaration is written in full in [`declaration.md`](declaration.md) and appears in the front matter
+of the assembled report. It records a group project with four named contributors, what each of them
+built, and the state each part is actually in: the design, the integration and the report are the work
+of the first contributor, the Linux workstream is staged, the cloud recovery site is provisioned and not
+demonstrated, and the monitoring workstream is staged. It also states that nothing is copied from an
+outside source, that published sources are cited, that the clinical records are synthetic and the images
+are public and de-identified, and that no real patient data was used.
 
 ## 15. Install-media checklist (status 2026-11-18)
 

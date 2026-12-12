@@ -7,10 +7,9 @@
 | [Mahmoud](01-Mahmoud.md) | Final laptop capacity and Gate 1 status |
 | [Youssef Al-Sayed](02-Youssef-Al-Sayed.md) | Staging inventory, first Ubuntu build notes and playbook status |
 | [Iprahim Said](03-Iprahim-Said.md) | Read-only Azure pre-flight and cost estimate |
-| [Mahmed Salh](04-Mahmed-Salh.md) | Data source manifest and outline for Chapters 1–2 |
 | [Mahmed Shaker](05-Mahmed-Shaker.md) | siem01 base VM and staging status, plus the evidence register |
 
-Status: working plan for a five-person team
+Status: working plan for a four-person team
 Project owner and final integrator: Mahmoud
 Architecture source of truth: `E:\NileCare\report\A-design-package.md`
 
@@ -23,12 +22,11 @@ Use these display names exactly in the working files. Official university names,
 | 1 | Mahmoud | Lead integration, VMware/pfSense, Windows, final assembly | Heavy: final lab on Mahmoud's laptop |
 | 2 | Youssef Al-Sayed | Four Linux VMs (emr01, pacs01, portal01, lin-client), Ansible and Linux backup | Heavy: independent laptop staging, then guided deployment on Mahmoud's laptop |
 | 3 | Iprahim Said | Azure DR, strongSwan cloud side, Blob immutability, Azure Monitor | Cloud work; no access to Mahmoud's laptop required for most tasks |
-| 4 | Mahmed Salh | Synthetic data, DICOM sources, Chapters 1-2, references, compliance review | Documentation and data preparation |
-| 5 | Mahmed Shaker | siem01 (4 GB), Wazuh, evidence, diagrams, Chapter 9, report assembly and QA | Practical work: stage siem01 and Wazuh, then integrate on Mahmoud's laptop |
+| 4 | Mahmed Shaker | siem01 (4 GB), Wazuh, evidence, diagrams, Chapter 9, report assembly and QA | Practical work: stage siem01 and Wazuh, then integrate on Mahmoud's laptop |
 
 The spelling above follows the names supplied by the team. Do not append `ICT` to any name. Replace a working name only after the official university spelling is supplied.
 
-VM ownership totals are Mahmoud 4 local, Youssef 4 local, Shaker 1 local, and Iprahim 1 on Azure. Salh owns data and documentation. All nine local VMs are integrated on Mahmoud's laptop. See the [demo schedule](07-INTEGRATION-PLAYBOOK.md#5-demo-power-schedule).
+VM ownership totals are Mahmoud 4 local, Youssef 4 local, Shaker 1 local, and Iprahim 1 on Azure. Mahmoud also owns the datasets and the report chapters. All nine local VMs are integrated on Mahmoud's laptop. See the [demo schedule](07-INTEGRATION-PLAYBOOK.md#5-demo-power-schedule).
 
 ## 2. Rules Everyone Follows
 
@@ -48,6 +46,8 @@ The on-host design has nine VMs and `17.75 GB` provisioned RAM with a `10.5 GB` 
 Youssef's laptop is reported as `8 GB RAM`; CPU, free disk, and hardware virtualization status are `<PENDING>`. It must not run the full stack. Stage one Ubuntu VM or configuration at a time, use WSL only for syntax checks when useful, and label all results as staged until reproduced on Mahmoud's laptop.
 
 ## 4. Gate Ownership and Dependencies
+
+Each gate has a work package in [`work-packages/`](work-packages/README.md) with its owner, entry criteria, steps, evidence and exit criteria. [`STATUS.md`](STATUS.md) follows those packages, and no gate starts before the previous one is accepted.
 
 | Gate | Primary | Support | Entry condition | Acceptance owner |
 |---|---|---|---|---|
@@ -71,8 +71,8 @@ No member may declare a gate passed alone. The owner provides the command output
 | B7 | Shaker for Wazuh, Mahmoud for pfSense/Suricata, Youssef for Linux hardening | Configuration, agent list, rule outputs and limitations |
 | B8 | Mahmoud for Windows/pfSense, Youssef for Linux and Ansible configs, Iprahim for Blob, Shaker for Wazuh config | Backup timers, replication, restore commands and measured timelines |
 | C test plan | Mahmed Shaker | Empty result tables first; measured values only after execution |
-| D policies | Mahmed Salh with Mahmoud review | Policy-to-control-to-evidence mapping; official names/contacts pending |
-| E report text | Mahmed Shaker integrates; Salh owns Ch. 1-2 and references | Final text with no guidance boxes and no invented results |
+| D policies | Mahmoud, with the mapping recorded in `report/policy-control-evidence-review.md` | Policy-to-control-to-evidence mapping; official names/contacts pending |
+| E report text | Mahmed Shaker integrates; Mahmoud owns Ch. 1-2 and references | Final text with no guidance boxes and no invented results |
 
 ## 6. Handoff Contract
 
@@ -89,7 +89,7 @@ Mahmoud owns the final merge on his laptop. The assembly order is below. See [th
 3. Recreate VMnets on the final host; never assume a member laptop's VMnet IDs or MACs are portable.
 4. Reproduce the gates in order and write `evidence/gates.log` under the final project's root.
 5. Shaker registers every evidence file and maps it to the required figure/table.
-6. Salh verifies data sources, legal references, synthetic-data wording, and the no-real-patient-data declaration.
+6. Mahmoud verifies data sources, legal references, synthetic-data wording and the no-real-patient-data declaration; the checks are recorded in `report/source-compliance-review-log.md`.
 7. Shaker merges chapters into the official template, removes guidance boxes, updates table/figure numbering and the TOC, and runs the final consistency checklist.
 8. Mahmoud performs the technical release review: IPs, ports, VM sizes, versions, firewall direction, backups, and gate status.
 9. The team signs the release checklist. Any `<PENDING>`, missing evidence, or blocked test remains visible in the report's limitations.
@@ -105,12 +105,12 @@ Mahmoud owns the final merge on his laptop. The assembly order is below. See [th
 - [ ] No secrets appear in files or screenshots.
 - [ ] Evidence register points to files that actually exist.
 - [ ] Scenario phases stay at or below `10.5 GB`.
-- [ ] Final report includes the five roles, limitations, references, figures, tables, and appendices.
+- [ ] Final report includes the four roles, limitations, references, figures, tables, and appendices.
 
 ## 9. Current Open Administrative Items
 
 - Mahmoud's official full name and student ID: `<PENDING>`.
-- Youssef, Iprahim, Mahmed Salh, and Mahmed Shaker official spellings and IDs: `<PENDING>`.
+- Youssef, Iprahim and Mahmed Shaker official spellings and IDs: `<PENDING>`.
 - Supervisor name and contact: `<PENDING>`.
 - Defense date: `<PENDING>`; work is sequenced by dependencies rather than an invented calendar.
 - Youssef laptop CPU, free disk, and virtualization support: `<PENDING>`.

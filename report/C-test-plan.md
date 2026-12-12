@@ -6,6 +6,8 @@ This publication copy records the test objectives, VM phases, acceptance criteri
 
 ## 0. Standing rules
 
+Phase-zero decisions (DICOM port, patient-portal path, radiology identity, Azure region) are recorded in [`DECISIONS.md`](DECISIONS.md). A scenario that depends on one of them uses the recorded value.
+
 1. Run a scenario only after the required B-README gates have passed.
 2. Every screenshot is saved under `E:\NileCare\evidence\<name>.png`; command output is saved beside it. Use ISO-8601 timestamps and the append-only `dr-timeline.log` for disaster-recovery exercises.
 3. Record Actual and Pass/Fail exactly as observed. Never pre-fill RTO, RPO, scan counts, or scores.

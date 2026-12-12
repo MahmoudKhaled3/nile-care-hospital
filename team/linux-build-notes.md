@@ -50,11 +50,11 @@
 | nginx + PHP + MariaDB (§2.1) | | | | NOT RUN |
 | OpenEMR + TLS (§2.2) | | `fig-5.1-openemr-login-https.png` | | NOT RUN |
 | Audit log (§2.3) | | | | NOT RUN |
-| Synthea import (§2.4) | | manifest من Salh `<PENDING>` | | NOT RUN |
+| Synthea import (§2.4) | | manifest `team/data/data-manifest.md` جاهز | | NOT RUN |
 | Replication source (§2.5) | `SHOW BINARY LOG STATUS` | File/Position `<PENDING>` | | NOT RUN |
 
 ### 2. pacs01 (10.10.30.21, VMnet13)
-نفس القالب. تحقق من منفذ DICOM مع A §3.3 قبل الاختبار (التصميم يذكر 104/4242، و`orthanc.json` في B5 فيه 4242 بينما مثال `storescu` فيه 104).
+نفس القالب. منفذ DICOM محسوم: **TCP 4242** (`D-01`، 2026-12-11). المعيار 104، والتنفيذ على 4242، وB5 اتحدث فيه `orthanc.json` ومثال `storescu`.
 
 ### 3. portal01 (10.10.40.10, VMnet14)
 نفس القالب.
@@ -104,3 +104,20 @@ Ubuntu minimal، NIC واحدة. عنوانه حسب الـhoming: VLAN 30 = `10
 | MariaDB dump + gzip + GPG | `<PENDING>` | | `<PENDING>` | NOT RUN |
 | restic للـconfigs | `<PENDING>` | | `<PENDING>` | NOT RUN |
 | Ansible config backup | `<PENDING>` | | `<PENDING>` | NOT RUN |
+
+
+---
+
+## Decisions applied 2026-12-11
+
+Recorded in [`report/DECISIONS.md`](../report/DECISIONS.md); the runbooks were updated in the same change.
+
+- `D-01` DICOM port: **TCP 4242** on pacs01. The IANA-standard port is 104; this deployment uses
+  4242 because it is unprivileged and because the executed lab and its evidence already use it.
+  `report/B-runbooks/B5-linux.md` §3 and its `storescu` example now both use 4242, and
+  `team/youssef-linux/ansible/host_vars/pacs01.yml` enables the VLAN 30 rules for 4242 and 445.
+- `D-02` Patient portal: served at **`/portal/`** only. `/interface` and `/adminer` return 403 at the
+  proxy and are never reachable through the WAN forward. `report/B-runbooks/B5-linux.md` §4 now
+  carries the matching nginx configuration.
+- `D-03` Radiology identity: the AD group **`GRP-Radiology`**, not a local account. The Samba share
+  waits until the group exists and pacs01 is joined (`report/B-runbooks/B5-linux.md` §6).

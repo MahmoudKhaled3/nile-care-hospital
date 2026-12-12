@@ -136,6 +136,10 @@ UFW/replication note: cloud-dr (172.16.10.10) connects over IPsec to emr01 (10.1
 apt install -y orthanc orthanc-dicomweb orthanc-webviewer nginx dcmtk
 cp /etc/orthanc/orthanc.json /etc/orthanc/orthanc.json.orig
 ```
+> **Port decided (`D-01`): TCP 4242.** The IANA-standard DICOM port is 104; this deployment uses
+> 4242 because it is unprivileged and is what the executed lab and its evidence already use. The
+> config and the `storescu` example below both use 4242.
+
 Key `/etc/orthanc/orthanc.json` edits (JSON config):
 ```json
 {
@@ -172,7 +176,7 @@ nginx -t && systemctl reload nginx && systemctl restart orthanc
 Sample data (public DICOM — design fix #4): download a small TCIA/Orthanc public sample set on the host PC, copy into `E:\NileCare\repo\dicom-samples\`, import:
 ```bash
 # from lin-client re-homed to VLAN 30 (10.10.30.60, AET MOD-SIM):
-storescu -aet MOD-SIM -aec NILE-PACS 10.10.30.21 104 sample-scan-001.dcm   # any imported sample .dcm
+storescu -aet MOD-SIM -aec NILE-PACS 10.10.30.21 4242 sample-scan-001.dcm   # any imported sample .dcm
 # or bulk: upload via https://pacs01.nilecare.local (web UI) — evidence of TLS login
 curl -u radiology:'<SET-IN-VAULT>' -X POST https://10.10.30.21/dicom-web/studies --data-binary @sample-scan-001.dcm
 ```
@@ -180,20 +184,26 @@ Evidence: `orthanc-web-https.png` (extra), DICOM AET allowlist config screenshot
 **No Synthea here** — imaging provenance = public datasets (Declaration text, Deliverable A §14).
 
 ## 4. portal01 — nginx reverse proxy in DMZ (§5.4)
+
+> **Path decided (`D-02`): `/portal/`.** Only the OpenEMR patient-portal module is proxied.
+> `/interface`, `/adminer` and every other path return 403 at the proxy, and the WAN port-forward
+> lands on portal01 only, so staff paths are never reachable from the internet.
 ```nginx
 # /etc/nginx/sites-available/portal.conf
 server {
     listen 443 ssl;  server_name portal.nilecare.local;
     ssl_certificate /etc/nginx/ssl/portal.crt;  ssl_certificate_key /etc/nginx/ssl/portal.key;
     add_header X-Frame-Options DENY;  add_header X-Content-Type-Options nosniff;
-    # Patients only hit the portal module of OpenEMR:
-    location / {
-        proxy_pass https://10.10.70.21;              # pfSense: DMZ→EMR01 443 only (B0 §5)
+    # Patients only hit the portal module of OpenEMR, at /portal/ (D-02):
+    location /portal/ {
+        proxy_pass https://10.10.70.21/portal/;      # pfSense: DMZ→EMR01 443 only (B0 §5)
         proxy_set_header Host emr01.nilecare.local;
         proxy_ssl_verify off;                        # lab self-signed; production: real CA
     }
+    location = / { return 302 /portal/; }            # the bare host goes to the portal
     location /interface { deny all; }                # staff-only paths blocked at the proxy
     location /adminer { deny all; }
+    location / { deny all; }                         # nothing else is published
 }
 ```
 ```bash
@@ -239,18 +249,23 @@ id adm.it1            # → uid=… (domain) evidence
 Evidence: **fig-5.2-domain-user-login-linux.png** — SSH session from host (10.10.60.100) to emr01 as `adm.it1` + `sudo -v` output; plus `realm list` output.
 
 ## 6. Samba share for radiology reports (§5.6, on pacs01)
+
+> **Identity decided (`D-03`): the AD group `GRP-Radiology`.** No local Linux account is created.
+> The share is not enabled until `GRP-Radiology` exists in AD and pacs01 is joined to
+> `nilecare.local` (GATE-2 and GATE-3). Orthanc's own `RegisteredUsers` entry in §3 is an
+> application credential held in the vault, not an OS identity, and stays as it is.
 ```bash
-apt install -y samba
-smbpasswd -a radiology
+apt install -y samba winbind libnss-winbind libpam-winbind
+# Authorised through the AD group GRP-Radiology (D-03), not a local account.
 cat >> /etc/samba/smb.conf <<'EOF'
 [radiology-reports]
   path = /srv/samba/radiology
-  valid users = @radiology
+  valid users = @GRP-Radiology
   read only = no
   create mask = 0660
 EOF
-mkdir -p /srv/samba/radiology && chown radiology:radiology /srv/samba/radiology
-systemctl enable --now smbd
+mkdir -p /srv/samba/radiology && chgrp "GRP-Radiology" /srv/samba/radiology && chmod 2770 /srv/samba/radiology
+systemctl enable --now smbd winbind
 ```
 Access from Clinical (VLAN 10) is **blocked by pfSense** by design (reports live on dc02 shares; pacs01 SMB is intra-VLAN 30 only — document in §5.6 text).
 

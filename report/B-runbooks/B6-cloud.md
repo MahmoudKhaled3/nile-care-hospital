@@ -1,8 +1,8 @@
 # B6 — Cloud Deployment and Hybrid Connectivity Runbook (report Chapter 6)
-Cloud: **Azure for Students** ($100 credit; if you have a standard Azure Free account, the always-free/12-month quotas apply — record which). Hosts: **cloud-dr** (Ubuntu 24.04, B1s 1 vCPU/1 GB) + Blob storage with immutability. On-prem endpoint: fw01.
+Cloud: **Azure for Students** ($100 credit; if you have a standard Azure Free account, the always-free/12-month quotas apply — record which). Hosts: **cloud-dr** (Ubuntu 24.04, `Standard_D2s_v4`, 2 vCPU / 8 GB) + Blob storage with immutability. On-prem endpoint: fw01.
 Local tools: Azure CLI on the host PC (`winget install Microsoft.AzureCLI`).
 
-Honest notes: (1) Azure VPN Gateway is **not free** → we use strongSwan policy IPsec on cloud-dr (documented in the report). (2) Prefer region **UAE North** (data-residency story for §6.6); if the student subscription does not offer it, use your nearest region and record it. (3) All data in Azure is synthetic.
+Honest notes: (1) Azure VPN Gateway is **not free** → this build uses strongSwan policy IPsec on cloud-dr (documented in the report). (2) The region and size are decided (`D-04`): **`spaincentral` with `Standard_D2s_v4`**, forced by the `sys.regionrestriction` policy on the student subscription. Every command below already uses them; do not go back to UAE North or a B-series size. (3) All data in Azure is synthetic.
 
 ---
 
@@ -14,13 +14,16 @@ az account show -o table                     # record subscription id → eviden
 
 # --- Region/SKU pre-flight (Azure for Students quotas differ from pay-as-you-go) ---
 az provider show --namespace Microsoft.Compute -o tsv --query "registrationState"   # expect: Registered
-az vm list-skus --location uaenorth --size Standard_B1s -o table                    # expect a Standard_B1s row with no restriction column set
+az vm list-skus --location spaincentral --size Standard_D2s_v4 -o table                    # expect a Standard_D2s_v4 row with no restriction column set
 ```
-**If `Standard_B1s` or `uaenorth` is unavailable to the subscription:** choose a fallback from
-`az vm list-skus --location uaenorth --output table | grep Standard_B` (e.g. `Standard_B2ats_v2`, billed to the student credit), or switch region by replacing **every** `-l uaenorth` / `--location uaenorth` in this runbook (§1 group, §5 storage account) with the fallback location (e.g. `westeurope`). For report §6.6: if the effective region is outside the intended territory, state it and point to the PDPL cross-border transfer analysis in Deliverable D — the lab itself remains compliant because **all stored data is synthetic (no personal data is processed)**.
+**The region and size are settled** (`D-04`): `spaincentral` with `Standard_D2s_v4`. If a future
+subscription rejects them, record the replacement in `report/DECISIONS.md` first, then change **every**
+`-l spaincentral` in this runbook (§1 group, §5 storage account) in the same commit. For report §6.6:
+only synthetic lab data leaves Egypt and no real patient data is stored or transferred; the PDPL
+cross-border analysis and the ranked production recommendation stay in Deliverable D.
 
 ```bash
-az group create --name nilecare-dr --location uaenorth
+az group create --name nilecare-dr --location spaincentral
 
 az network vnet create -g nilecare-dr -n vnet-dr \
   --address-prefix 172.16.0.0/16 --subnet-name snet-dr --subnet-prefix 172.16.10.0/24
@@ -44,14 +47,14 @@ Evidence: `fig-6.1-cloud-network-diagram.png` — draw.io from these values (vne
 ```bash
 az vm create -g nilecare-dr -n cloud-dr \
   --image Canonical:ubuntu-24_04-lts:server:latest \
-  --size Standard_B1s --vnet-name vnet-dr --subnet snet-dr \
+  --size Standard_D2s_v4 --vnet-name vnet-dr --subnet snet-dr \
   --nsg nsg-dr --public-ip-sku Standard --private-ip-address 172.16.10.10 \
   --admin-username opsadmin --ssh-key-values ~/.ssh/id_ed25519.pub \
   --os-disk-size-gb 30
 # record public IP:
 az vm list-ip-addresses -g nilecare-dr -o table
 ```
-(If `Standard_B1s` quota errors appear, use B2s with the student credit and record the size.)
+(If `Standard_D2s_v4` is rejected, record the replacement in `report/DECISIONS.md` before provisioning.)
 Hardening via the B5 Ansible inventory (add `[dr] cloud-dr ansible_host=172.16.10.10`):
 ```bash
 ansible cloud-dr -m ping -i inventory.ini
@@ -113,7 +116,7 @@ Evidence: **fig-6.2-vpn-tunnel-status.png** (both ends).
 
 ## 4. MariaDB async replica on cloud-dr (§6.2 + design fix #6)
 ```ini
-# /etc/mysql/mariadb.conf.d/60-replica.cnf (cloud-dr) — sized for B1s (1 GB RAM + 2 GB swap)
+# /etc/mysql/mariadb.conf.d/60-replica.cnf (cloud-dr) — sized for the 8 GB cloud-dr VM (swap kept as a safety margin)
 [mariadb]
 server_id = 2
 relay_log = /var/log/mysql/relay-bin
@@ -129,7 +132,7 @@ performance_schema      = OFF
 skip-name-resolve
 ```
 ```bash
-# Swap first (B1s has 1 GB RAM):
+# Swap first (keep it even on the 8 GB VM):
 sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
 grep -q swapfile /etc/fstab || echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 sudo systemctl restart mariadb
@@ -167,7 +170,7 @@ SUFFIX="$RANDOM$RANDOM"
 STG="nilecarebkup$SUFFIX"
 echo "storage account = $STG"        # record in evidence; the name lives only in this shell session
 
-az storage account create -g nilecare-dr -n "$STG" -l uaenorth \
+az storage account create -g nilecare-dr -n "$STG" -l spaincentral \
   --sku Standard_LRS --min-tls-version TLS1_2 --https-only true \
   --enable-versioning true --immutable-storage-with-versioning true
 
@@ -218,6 +221,8 @@ Evidence: `azure-monitor-alerts.png`.
 ## 7. Data residency and PDPL (§6.6 — full discussion in Deliverable D)
 Record for the report: region chosen, storage redundancy (LRS), the statement that **all content is synthetic**, and the pointer to Egypt PDPL No. 151/2020 analysis in Chapter 10 policies (cross-border transfer discussion — Deliverable D §4).
 
+Residency wording settled on 2026-12-11 (`D-04`): the lab stores only synthetic data in `spaincentral`; **no real patient data leaves Egypt**, and nothing in this runbook should be read as approval to store real patient data abroad. The production recommendation (in-country or private DR first, cross-border only under a PDPC permit) and the secondary-source caveat on the law text stay in Deliverable D, and Chapter 6 quotes them.
+
 ## Evidence register (chapter 6)
 
 | File | Content | Template figure |
@@ -228,4 +233,4 @@ Record for the report: region chosen, storage redundancy (LRS), the statement th
 | blob-immutability-policy.png | WORM policy | §6.4 |
 | azure-monitor-alerts.png | metric alerts | §6.5 |
 
-**Cost honesty:** B1s runs ~$8–10/month from the student credit; power it off (az vm deallocate) when no DR/backup lab is scheduled (`az vm deallocate -g nilecare-dr -n cloud-dr`) and record budget spend weekly.
+**Cost honesty:** `Standard_D2s_v4` costs about `$0.107/hour`, which is roughly `$78/month` if left running and would consume the student credit quickly; power it off (az vm deallocate) when no DR/backup lab is scheduled (`az vm deallocate -g nilecare-dr -n cloud-dr`) and record budget spend weekly.

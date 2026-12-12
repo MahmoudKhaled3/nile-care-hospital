@@ -27,7 +27,7 @@ Syntax check each: `ansible-playbook playbooks/<name>.yml --syntax-check`.
 
 ## Open items
 
-- pacs01 DICOM port (4242 or 104) and SMB rules: confirm in A section 3.3, then enable in `host_vars/pacs01.yml`.
+- pacs01 DICOM port is decided: TCP 4242 (`D-01`), with the SMB rules enabled in `host_vars/pacs01.yml`.
 - `ntp_source` for lin-client at VLAN 60 is an assumption: confirm against A.
 - `lin-client` address in `inventory.ini` stays `<PENDING-per-rehoming>`: set it for the active VLAN before running the full inventory.
 - Windows hosts are not in this inventory (Mahmoud owns them).

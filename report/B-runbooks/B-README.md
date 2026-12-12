@@ -11,11 +11,13 @@
 | 4 | `B7-security.md` | Ch7 | siem01, fw01, all agents |
 | 5 | `B8-backup-dr.md` | Ch8 | emr01, dc02, pacs01, portal01, siem01, cloud-dr |
 
-Team mapping (template Appendix D; full working briefs are in [`team/00-TEAM-PLAN.md`](../../team/00-TEAM-PLAN.md)): Mahmoud (lead integration, VMware/pfSense, Windows, final host) → B0, B4, pfSense side of B6, Windows side of B8; Youssef Al-Sayed (emr01, pacs01, portal01, lin-client, Ansible) → B5, B7 §5 and Linux/Ansible portions of B8 §§1/3; Iprahim Said (Azure DR) → B6 cloud side, Blob immutability, Azure Monitor; Mahmed Salh (synthetic data, Chapters 1–2, references, compliance review) → E Chapter 1, Chapter 2 using A and the template, and D review; Mahmed Shaker (siem01, Wazuh, evidence and report assembly) → B5 base siem01 and agent coordination, B7 §4, Wazuh config in B8 §3, C and Appendices C/D. Mahmoud owns Suricata on fw01. Everyone contributes their chapter's evidence.
+Team mapping (template Appendix D; full working briefs are in [`team/00-TEAM-PLAN.md`](../../team/00-TEAM-PLAN.md)): Mahmoud (lead integration, VMware/pfSense, Windows, final host) → B0, B4, pfSense side of B6, Windows side of B8; Youssef Al-Sayed (emr01, pacs01, portal01, lin-client, Ansible) → B5, B7 §5 and Linux/Ansible portions of B8 §§1/3; Iprahim Said (Azure DR) → B6 cloud side, Blob immutability, Azure Monitor; Mahmoud also owns the synthetic-data manifest, Chapters 1-2, the references and the policy review → E Chapter 1, Chapter 2 using A and the template, and D review; Mahmed Shaker (siem01, Wazuh, evidence and report assembly) → B5 base siem01 and agent coordination, B7 §4, Wazuh config in B8 §3, C and Appendices C/D. Mahmoud owns Suricata on fw01. Everyone contributes their chapter's evidence.
 
 Shaker hands over the base siem01 build before Gate 3 so Youssef can run Ansible on it. Shaker stages Wazuh alone and leads its integrated rollout in Gate 5. Mahmoud accepts the final result on his laptop after verification with the relevant host owners.
 
 ## Standing rules (from Deliverable A)
+
+- Phase-zero decisions: [`report/DECISIONS.md`](../DECISIONS.md) records what is settled and what was decided on 2026-12-11. A runbook step that depends on a decision uses the recorded value; it is never resolved by guessing.
 - Power-state cap **10.5 GB concurrent** (fw01 = 1 GB, see A §5 and the scenario phases in C); one clean-baseline snapshot per VM; scenario snapshots deleted after evidence lands in `E:\NileCare\evidence\`.
 - Evidence files: `E:\NileCare\evidence\<fig-x.y-name>.png` (+ .txt/.csv logs) — matches the template Appendix C register.
 - Scripts and playbooks live in `E:\NileCare\repo\` (git init day 1; GitHub private before B5 §7).
