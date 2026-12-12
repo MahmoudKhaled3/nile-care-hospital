@@ -10,6 +10,7 @@ Registers this page depends on:
 - [`report/DECISIONS.md`](../report/DECISIONS.md) - every phase-zero decision, settled or taken, with its reason.
 - [`team/work-packages/`](work-packages/README.md) - one work package per gate, with owner, entry criteria, steps, evidence and exit criteria.
 - [`team/EVIDENCE-INDEX.md`](EVIDENCE-INDEX.md) - evidence required per area and its maturity.
+- [`team/ASSEMBLY-GUIDE.md`](ASSEMBLY-GUIDE.md) - the order to rebuild the whole estate on the laptop, with a checkpoint after every stage (PDF beside it).
 - [`team/PROGRESS-LOG.md`](PROGRESS-LOG.md) - dated implementation notes and open technical findings.
 
 | Owner | Package | Package state | Evidence maturity | Tracking issue | Latest merged PR | Current result / next action |
