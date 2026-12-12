@@ -14,7 +14,7 @@ Create one branch per work package:
 work/<member>-<short-package>
 ```
 
-Examples: `work/youssef-linux-ansible`, `work/shaker-wazuh`, `work/iprahim-azure`.
+Examples: `work/linux-ansible`, `work/shaker-wazuh`, `work/iprahim-azure`.
 
 Use small commits with clear messages, for example `docs: record emr01 handoff` or `test: add Gate 3 evidence register`. Do not commit directly to `main`.
 

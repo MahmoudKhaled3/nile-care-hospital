@@ -5,7 +5,7 @@
 | Brief | First output to deliver |
 |---|---|
 | [Mahmoud](01-Mahmoud.md) | Final laptop capacity and Gate 1 status |
-| [Youssef Al-Sayed](02-Youssef-Al-Sayed.md) | Staging inventory, first Ubuntu build notes and playbook status |
+| [Linux, Ansible and Linux backup](02-Linux-and-Ansible.md) | Staging inventory, first Ubuntu build notes and playbook status |
 | [Iprahim Said](03-Iprahim-Said.md) | Read-only Azure pre-flight and cost estimate |
 | [Mahmed Shaker](05-Mahmed-Shaker.md) | siem01 base VM and staging status, plus the evidence register |
 

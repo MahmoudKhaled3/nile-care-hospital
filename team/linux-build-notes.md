@@ -1,4 +1,4 @@
-# linux-build-notes.md - Youssef Al-Sayed
+# linux-build-notes.md - Linux build record
 
 كل خطوة تتسجل بعد تنفيذها فعلاً. لا تكتب نتيجة لم تُجرَّب. الأسرار `<SET-IN-VAULT>`. حالة كل بند: `NOT RUN` / `STAGED` / `REPRODUCED` (على لاب Mahmoud) / `BLOCKED`.
 
@@ -6,7 +6,7 @@
 
 | البند | القيمة |
 |---|---|
-| لاب Youssef: CPU | `<PENDING>` |
+| لاب التحضير: CPU | `<PENDING>` |
 | RAM | 8 GB (حسب الفريق) |
 | Free disk | `<PENDING>` |
 | Virtualization مفعّل؟ | `<PENDING>` |
@@ -70,11 +70,11 @@ Ubuntu minimal، NIC واحدة. عنوانه حسب الـhoming: VLAN 30 = `10
 | syntax-check لكل playbook | `ansible-playbook playbooks/<name>.yml --syntax-check` | `<PENDING>` | | NOT RUN |
 | تشغيل فعلي | `ansible-playbook ...` | `ansible-<name>.log` | | NOT RUN |
 
-## نتائج الـ staging (تقرير الـ owner، 2026-12-10)
+## نتائج الـ staging (تقرير الـ staging، 2026-12-10)
 
 | الاختبار | النتيجة | المخرجات / الدليل |
 |---|---|---|
-| بناء emr01 وpacs01 وportal01 وlin-client على staging | تم (مُبلَّغ من الـ owner) | `<PENDING>` أوامر `ip -br a` و`systemctl is-active` و`curl` |
+| بناء emr01 وpacs01 وportal01 وlin-client على staging | تم على لاب التحضير | `<PENDING>` أوامر `ip -br a` و`systemctl is-active` و`curl` |
 | DICOM C-ECHO من lin-client إلى pacs01 | نجح (منفذ 4242) | `<PENDING>` مخرجات `echoscu` |
 | DICOM C-FIND | نجح | `<PENDING>` مخرجات `findscu` |
 | DICOM C-STORE | نجح | `<PENDING>` مخرجات `storescu` |
@@ -89,9 +89,9 @@ Ubuntu minimal، NIC واحدة. عنوانه حسب الـhoming: VLAN 30 = `10
 |---|---|---|---|---|
 | | | | | |
 
-## الفروقات بين لاب Youssef ولاب Mahmoud
+## الفروقات بين لاب التحضير ولاب Mahmoud
 
-| البند | لاب Youssef | لاب Mahmoud | الأثر على إعادة التنفيذ |
+| البند | لاب التحضير | لاب Mahmoud | الأثر على إعادة التنفيذ |
 |---|---|---|---|
 | برنامج الـVMs | `<PENDING>` | VMware | أسماء الـNICs قد تختلف (`ens160` مقابل غيره). تحقق بـ `ip -br link` |
 | الشبكات | staging معزولة، بدون VMnets المشروع | VMnet10-17 | VMnets لا تنتقل مع الـVMs. تُعاد عند Mahmoud |
@@ -115,7 +115,7 @@ Recorded in [`report/DECISIONS.md`](../report/DECISIONS.md); the runbooks were u
 - `D-01` DICOM port: **TCP 4242** on pacs01. The IANA-standard port is 104; this deployment uses
   4242 because it is unprivileged and because the executed lab and its evidence already use it.
   `report/B-runbooks/B5-linux.md` §3 and its `storescu` example now both use 4242, and
-  `team/youssef-linux/ansible/host_vars/pacs01.yml` enables the VLAN 30 rules for 4242 and 445.
+  `team/linux-ansible/ansible/host_vars/pacs01.yml` enables the VLAN 30 rules for 4242 and 445.
 - `D-02` Patient portal: served at **`/portal/`** only. `/interface` and `/adminer` return 403 at the
   proxy and are never reachable through the WAN forward. `report/B-runbooks/B5-linux.md` §4 now
   carries the matching nginx configuration.
