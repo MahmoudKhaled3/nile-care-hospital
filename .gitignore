@@ -16,3 +16,6 @@ vault*.yml
 *_password*.txt
 .idea/
 .vscode/
+
+# The Synthea run log is evidence for the dataset and is committed on purpose.
+!team/data/synthea/synthea-run.log
