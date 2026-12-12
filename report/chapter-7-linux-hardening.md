@@ -1,7 +1,7 @@
 # Chapter 7 (Linux half) - hardening of the Linux hosts
 
 Owner: Mahmoud Khaled. Date: 2026-12-12. This section covers the Linux side of the security
-implementation. The Windows, firewall and IDS halves of Chapter 7 are documented separately.
+implementation. The firewall and segmentation controls are in Chapter 3, the Windows hardening is in Chapter 4, and the intrusion detection deployment is recorded with the firewall in Chapter 3.
 
 State: the hardening playbook is written and the manual configuration was applied on the staging
 hosts. No hardening run has been executed from the control node, and no before-and-after comparison
