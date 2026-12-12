@@ -6,8 +6,8 @@
 |---|---|
 | [Mahmoud](01-Mahmoud.md) | Final laptop capacity and Gate 1 status |
 | [Linux, Ansible and Linux backup](02-Linux-and-Ansible.md) | Staging inventory, first Ubuntu build notes and playbook status |
-| [Iprahim Said](03-Iprahim-Said.md) | Read-only Azure pre-flight and cost estimate |
-| [Mahmed Shaker](05-Mahmed-Shaker.md) | siem01 base VM and staging status, plus the evidence register |
+| [Cloud DR](03-Azure-Cloud-DR.md) | Read-only Azure pre-flight and cost estimate |
+| [SIEM](05-SIEM-and-Monitoring.md) | siem01 base VM and staging status, plus the evidence register |
 
 Status: working plan for a four-person team
 Project owner and final integrator: Mahmoud
@@ -20,13 +20,13 @@ Use these display names exactly in the working files. Official university names,
 | Member | Working name | Primary ownership | Practical load |
 |---|---|---|---|
 | 1 | Mahmoud | Lead integration, VMware/pfSense, Windows, final assembly | Heavy: final lab on Mahmoud's laptop |
-| 2 | Youssef Al-Sayed | Four Linux VMs (emr01, pacs01, portal01, lin-client), Ansible and Linux backup | Heavy: independent laptop staging, then guided deployment on Mahmoud's laptop |
-| 3 | Iprahim Said | Azure DR, strongSwan cloud side, Blob immutability, Azure Monitor | Cloud work; no access to Mahmoud's laptop required for most tasks |
-| 4 | Mahmed Shaker | siem01 (4 GB), Wazuh, evidence, diagrams, Chapter 9, report assembly and QA | Practical work: stage siem01 and Wazuh, then integrate on Mahmoud's laptop |
+| 2 | Linux build | Four Linux VMs (emr01, pacs01, portal01, lin-client), Ansible and Linux backup | Heavy: independent laptop staging, then guided deployment on Mahmoud's laptop |
+| 3 | Cloud DR | Azure DR, strongSwan cloud side, Blob immutability, Azure Monitor | Cloud work; no access to Mahmoud's laptop required for most tasks |
+| 4 | SIEM | siem01 (4 GB), Wazuh, evidence, diagrams, Chapter 9, report assembly and QA | Practical work: stage siem01 and Wazuh, then integrate on Mahmoud's laptop |
 
 The spelling above follows the names supplied by the team. Do not append `ICT` to any name. Replace a working name only after the official university spelling is supplied.
 
-VM ownership totals are Mahmoud 4 local, Youssef 4 local, Shaker 1 local, and Iprahim 1 on Azure. Mahmoud also owns the datasets and the report chapters. All nine local VMs are integrated on Mahmoud's laptop. See the [demo schedule](07-INTEGRATION-PLAYBOOK.md#5-demo-power-schedule).
+VM ownership totals are Mahmoud 4 local, Linux build workstream 4 local, SIEM workstream 1 local, and cloud DR workstream 1 on Azure. Mahmoud also owns the datasets and the report chapters. All nine local VMs are integrated on Mahmoud's laptop. See the [demo schedule](07-INTEGRATION-PLAYBOOK.md#5-demo-power-schedule).
 
 ## 2. Rules Everyone Follows
 
@@ -43,7 +43,7 @@ VM ownership totals are Mahmoud 4 local, Youssef 4 local, Shaker 1 local, and Ip
 
 The on-host design has nine VMs and `17.75 GB` provisioned RAM with a `10.5 GB` concurrent cap. A was sized against a reference host measured at `15.9 GB` RAM. Mahmoud reports a ninth-generation Intel Core i7 and `16 GB RAM` on the final laptop. Exact CPU model, usable memory, virtualization support and free space are `<PENDING>`. Use the smaller of the approved `10.5 GB` cap and the amount the laptop can actually spare. Validate the necessary phase on the laptop before scheduling it. The Azure `cloud-dr` VM is outside the on-host cap.
 
-Youssef's laptop is reported as `8 GB RAM`; CPU, free disk, and hardware virtualization status are `<PENDING>`. It must not run the full stack. Stage one Ubuntu VM or configuration at a time, use WSL only for syntax checks when useful, and label all results as staged until reproduced on Mahmoud's laptop.
+The preparation laptop is reported as `8 GB RAM`; CPU, free disk, and hardware virtualization status are `<PENDING>`. It must not run the full stack. Stage one Ubuntu VM or configuration at a time, use WSL only for syntax checks when useful, and label all results as staged until reproduced on Mahmoud's laptop.
 
 ## 4. Gate Ownership and Dependencies
 
@@ -51,14 +51,14 @@ Each gate has a work package in [`work-packages/`](work-packages/README.md) with
 
 | Gate | Primary | Support | Entry condition | Acceptance owner |
 |---|---|---|---|---|
-| Gate 1: VMnets and fw01 | Mahmoud | Mahmed Shaker for evidence | VMnet screenshots/status and fw01 installation path available | Mahmoud; Shaker records evidence |
-| Gate 2: dc01, DNS, DHCP, OUs, GPO | Mahmoud | Mahmed Shaker | Gate 1 accepted. Verify early AppLocker separately before relying on AppLocker or its gated scenarios. | Mahmoud |
-| Gate 3: Linux base and Ansible | Youssef | Shaker supplies base siem01, Mahmoud verifies reachability | Gate 2 healthy and Shaker's base VM handoff accepted | Mahmoud |
-| Gate 4: VPN and MariaDB replication | Mahmoud for pfSense, Youssef for emr01, Iprahim for cloud-dr | Shaker for timeline | Gate 3 accepted and Azure pre-flight complete | Mahmoud |
-| Gate 5: Wazuh agents and rules | Mahmed Shaker | Youssef supports Linux agents, Mahmoud supports Windows and pfSense, Iprahim supports cloud-dr | Gate 4 accepted and relevant paths available | Mahmoud |
-| Gate 6: backup and restore | Mahmoud for Windows/pfSense; Youssef for Linux/DB; Iprahim for Blob | Shaker for Wazuh config backup and evidence | Gate 5 agents and alert paths available | Mahmoud |
+| Gate 1: VMnets and fw01 | Mahmoud | SIEM for evidence | VMnet screenshots/status and fw01 installation path available | Mahmoud; SIEM records evidence |
+| Gate 2: dc01, DNS, DHCP, OUs, GPO | Mahmoud | SIEM | Gate 1 accepted. Verify early AppLocker separately before relying on AppLocker or its gated scenarios. | Mahmoud |
+| Gate 3: Linux base and Ansible | Linux build | SIEM supplies base siem01, Mahmoud verifies reachability | Gate 2 healthy and the SIEM's base VM handoff accepted | Mahmoud |
+| Gate 4: VPN and MariaDB replication | Mahmoud for pfSense, Linux build for emr01, Cloud DR for cloud-dr | SIEM for timeline | Gate 3 accepted and Azure pre-flight complete | Mahmoud |
+| Gate 5: Wazuh agents and rules | SIEM | Linux build supports Linux agents, Mahmoud supports Windows and pfSense, Cloud DR supports cloud-dr | Gate 4 accepted and relevant paths available | Mahmoud |
+| Gate 6: backup and restore | Mahmoud for Windows/pfSense; Linux build for Linux/DB; Cloud DR for Blob | SIEM for Wazuh config backup and evidence | Gate 5 agents and alert paths available | Mahmoud |
 
-No member may declare a gate passed alone. The owner provides the command output; Mahmoud and Shaker check the evidence and the gate log.
+No member may declare a gate passed alone. The owner provides the command output; Mahmoud and the SIEM workstream check the evidence and the gate log.
 
 ## 5. Work-to-Deliverable Map
 
@@ -66,19 +66,19 @@ No member may declare a gate passed alone. The owner provides the command output
 |---|---|---|
 | A design package | Mahmoud, with all owners reviewing their sections | Approved IP/VM/port table; no unresolved design changes |
 | B0 and B4 | Mahmoud | fw01 and Windows build records, settings screenshots, exact versions |
-| B5 | Youssef for Linux and Ansible, Shaker for base siem01 and Wazuh agent configuration | Linux build notes, playbooks, inventory, baseline VM and syntax output |
-| B6 | Iprahim plus Mahmoud/Youssef | Azure region/SKU/IP, VNet/NSG/Blob outputs, cloud strongSwan config with secrets removed |
-| B7 | Shaker for Wazuh, Mahmoud for pfSense/Suricata, Youssef for Linux hardening | Configuration, agent list, rule outputs and limitations |
-| B8 | Mahmoud for Windows/pfSense, Youssef for Linux and Ansible configs, Iprahim for Blob, Shaker for Wazuh config | Backup timers, replication, restore commands and measured timelines |
-| C test plan | Mahmed Shaker | Empty result tables first; measured values only after execution |
+| B5 | Linux build for Linux and Ansible, SIEM for base siem01 and Wazuh agent configuration | Linux build notes, playbooks, inventory, baseline VM and syntax output |
+| B6 | Cloud DR plus Mahmoud/Linux build | Azure region/SKU/IP, VNet/NSG/Blob outputs, cloud strongSwan config with secrets removed |
+| B7 | SIEM for Wazuh, Mahmoud for pfSense/Suricata, Linux build for Linux hardening | Configuration, agent list, rule outputs and limitations |
+| B8 | Mahmoud for Windows/pfSense, Linux build for Linux and Ansible configs, Cloud DR for Blob, SIEM for Wazuh config | Backup timers, replication, restore commands and measured timelines |
+| C test plan | SIEM | Empty result tables first; measured values only after execution |
 | D policies | Mahmoud, with the mapping recorded in `report/policy-control-evidence-review.md` | Policy-to-control-to-evidence mapping; official names/contacts pending |
-| E report text | Mahmed Shaker integrates; Mahmoud owns Ch. 1-2 and references | Final text with no guidance boxes and no invented results |
+| E report text | SIEM integrates; Mahmoud owns Ch. 1-2 and references | Final text with no guidance boxes and no invented results |
 
 ## 6. Handoff Contract
 
 Every member submits one `HANDOFF-<name>.md` using [the handoff template](08-HANDOFF-TEMPLATE.md). Include one row per deliverable and mark it done, partial, blocked, staged, or not run. Give the receiving owner the exact version, evidence and remaining dependency for each row.
 
-The owner sends the handoff to Mahmoud and Mahmed Shaker. Shaker checks that every evidence filename exists; Mahmoud checks technical consistency. A handoff is accepted only when both checks are recorded.
+The owner sends the handoff to Mahmoud and the SIEM workstream. The SIEM workstream checks that every evidence filename exists; Mahmoud checks technical consistency. A handoff is accepted only when both checks are recorded.
 
 ## 7. Final Project Assembly
 
@@ -88,9 +88,9 @@ Mahmoud owns the final merge on his laptop. The assembly order is below. See [th
 2. Import each owner's handoff and copy only reviewed scripts/configuration into `E:\NileCare\repo`.
 3. Recreate VMnets on the final host; never assume a member laptop's VMnet IDs or MACs are portable.
 4. Reproduce the gates in order and write `evidence/gates.log` under the final project's root.
-5. Shaker registers every evidence file and maps it to the required figure/table.
+5. The SIEM workstream registers every evidence file and maps it to the required figure/table.
 6. Mahmoud verifies data sources, legal references, synthetic-data wording and the no-real-patient-data declaration; the checks are recorded in `report/source-compliance-review-log.md`.
-7. Shaker merges chapters into the official template, removes guidance boxes, updates table/figure numbering and the TOC, and runs the final consistency checklist.
+7. The SIEM workstream merges chapters into the official template, removes guidance boxes, updates table/figure numbering and the TOC, and runs the final consistency checklist.
 8. Mahmoud performs the technical release review: IPs, ports, VM sizes, versions, firewall direction, backups, and gate status.
 9. The team signs the release checklist. Any `<PENDING>`, missing evidence, or blocked test remains visible in the report's limitations.
 
@@ -98,7 +98,7 @@ Mahmoud owns the final merge on his laptop. The assembly order is below. See [th
 
 - [ ] Official team spellings, student IDs, supervisor, and contact fields filled.
 - [ ] Five-person allocation appears in Appendix D and the working plan.
-- [ ] No remaining statement says the project has three team members.
+- [ ] No remaining statement describes the project as three people; the plan and Appendix D use workstreams.
 - [ ] All A/B/C/D/E references use the same IP, VLAN, VMnet, port, RAM, and OS values.
 - [ ] Gate 1 is evidenced on the final laptop. Earlier VMnet10/16 screenshots apply to the earlier host only, where VMnet12/13/14/15/17 were still unverified.
 - [ ] Every measured field is real or marked `<PENDING>`.
@@ -110,15 +110,15 @@ Mahmoud owns the final merge on his laptop. The assembly order is below. See [th
 ## 9. Current Open Administrative Items
 
 - Mahmoud's official full name and student ID: `<PENDING>`.
-- Youssef, Iprahim and Mahmed Shaker official spellings and IDs: `<PENDING>`.
+- Linux build workstream, cloud DR workstream and SIEM workstream official spellings and IDs: `<PENDING>`.
 - Supervisor name and contact: `<PENDING>`.
 - Defense date: `<PENDING>`; work is sequenced by dependencies rather than an invented calendar.
-- Youssef laptop CPU, free disk, and virtualization support: `<PENDING>`.
+- Linux build workstream laptop CPU, free disk, and virtualization support: `<PENDING>`.
 - Mahmoud laptop usable RAM, exact CPU model, free disk, virtualization status and effective lab path: `<PENDING>`.
 
 ## 10. Template-to-Design Corrections
 
-Mahmed Shaker uses this list while assembling the official template:
+The SIEM workstream uses this list while assembling the official template:
 
 | Template wording or old assumption | Final project position |
 |---|---|

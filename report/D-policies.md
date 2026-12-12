@@ -167,11 +167,11 @@ Version 1.0 — 2026-11-19. Report language: English. Each policy = 1–2 report
 | Role | Responsibility | Contact |
 |---|---|---|
 | **Incident commander** | Overall decisions, severity assignment, simulated escalation, authorises DR invocation | Mahmoud — [official ID / phone pending] |
-| **Security analyst** | Triage and investigation: SIEM triage, evidence preservation (`dr-timeline.log`), scope assessment, post-incident review | Mahmed Shaker — [official ID / phone pending] |
+| **Security analyst** | Triage and investigation: SIEM triage, evidence preservation (`dr-timeline.log`), scope assessment, post-incident review | SIEM — [official ID / phone pending] |
 | **Systems engineer** | Containment and recovery: isolation, snapshot/restore execution, service rebuild per runbooks Ch. 8 | Mahmoud — [official ID / phone pending] |
-| **Cloud/DR engineer** | Azure DR, strongSwan cloud endpoint, Blob immutability, cloud-side recovery support | Iprahim Said — [official ID / phone pending] |
+| **Cloud/DR engineer** | Azure DR, strongSwan cloud endpoint, Blob immutability, cloud-side recovery support | Cloud DR — [official ID / phone pending] |
 | **Data and compliance lead** | Synthetic-data provenance, references, policy wording, drafts simulated staff and management updates for the exercise | Mahmoud — [official ID / phone pending] |
-| **Evidence and release lead** | Evidence register, report assembly, test traceability, release QA and communications pack | Mahmed Shaker — [official ID / phone pending] |
+| **Evidence and release lead** | Evidence register, report assembly, test traceability, release QA and communications pack | SIEM — [official ID / phone pending] |
 
 **Escalation path:** detection (any staff/monitor) → security analyst (1 working hour) → incident commander for P1 → data and compliance lead for simulated communications. Out-of-hours: the on-call rotation covers the commander and engineer roles; the DPO is engaged immediately for any suspected personal-data breach.
 

@@ -60,8 +60,8 @@
 - Perform and document a controlled restore validation before Gate 6 acceptance.
 
 ### Later integration
-- Gate 4: pfSense IPsec side with Iprahim; only approved cloud-dr -> emr01 TCP 3306 direction. Never place PSKs/private keys in GitHub.
-- Gate 5: integrate Shaker's siem01/Wazuh agents and pfSense/Suricata/Windows event flow.
+- Gate 4: pfSense IPsec side with cloud DR workstream; only approved cloud-dr -> emr01 TCP 3306 direction. Never place PSKs/private keys in GitHub.
+- Gate 5: integrate the SIEM workstream's siem01/Wazuh agents and pfSense/Suricata/Windows event flow.
 - Gate 6: coordinate Windows/pfSense, Linux/database, Blob and Wazuh configuration recovery with the owners.
 
 ## 4. Evidence to save under controlled local storage
@@ -91,7 +91,7 @@
 ### Syslog / Wazuh integration — configured, not verified
 - pfSense Remote Logging target: `10.10.60.21:514` (UDP), Source Address `LANMGMT Address`, Remote Syslog Contents `Everything`.
 - MGMT interface pass rule documented/configured for UDP from `LANMGMT subnets` to alias `SIEM01` on port `514`, logging enabled and ordered before the default-deny rule.
-- Ping from pfSense `10.10.60.1` to `10.10.60.21` returned 0/4. Mahmoud confirms SIEM01 is not present in his lab; SIEM01 is Shaker's responsibility. Therefore syslog delivery, Suricata-to-Wazuh forwarding, and Wazuh alert receipt are not verified and await Shaker's SIEM01 handoff.
+- Ping from pfSense `10.10.60.1` to `10.10.60.21` returned 0/4. Mahmoud confirms SIEM01 is not present in his lab; SIEM01 is the SIEM workstream's responsibility. Therefore syslog delivery, Suricata-to-Wazuh forwarding, and Wazuh alert receipt are not verified and await the SIEM workstream's SIEM01 handoff.
 
 ### Evidence and gate state
 - Screenshots were provided in the working conversation for package installation, interface status, ET Open update, EVE settings, categories/live load, and WAN alerts. They have not yet been copied into the controlled evidence folder or registered as raw evidence files; evidence maturity remains `STAGED`.

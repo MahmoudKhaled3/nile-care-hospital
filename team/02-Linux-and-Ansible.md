@@ -13,10 +13,10 @@ The preparation laptop has `8 GB RAM`. CPU, free disk and virtualisation support
 ## Primary work
 
 1. Stage Ubuntu Server `24.04.3` for the four Linux VMs: `emr01`, `pacs01`, `portal01` and `lin-client`, using the addresses and roles in A.
-2. Implement B5: OpenEMR/nginx/PHP-FPM/MariaDB, Orthanc/DICOMweb, portal01, UFW/AppArmor/Fail2ban, SSSD integration after dc01 exists, Linux-side rsyslog forwarding in coordination with Shaker, and Ansible.
-3. In Gate 3, configure and run Ansible on the base siem01 VM handed over by Shaker. Coordinate Linux-side agent installation with Shaker in Gate 5 and keep the Wazuh agent playbook aligned with Shaker's settings. Shaker owns manager and alert validation.
+2. Implement B5: OpenEMR/nginx/PHP-FPM/MariaDB, Orthanc/DICOMweb, portal01, UFW/AppArmor/Fail2ban, SSSD integration after dc01 exists, Linux-side rsyslog forwarding in coordination with SIEM workstream, and Ansible.
+3. In Gate 3, configure and run Ansible on the base siem01 VM handed over by SIEM workstream. Coordinate Linux-side agent installation with SIEM workstream in Gate 5 and keep the Wazuh agent playbook aligned with the SIEM workstream's settings. The SIEM workstream owns manager and alert validation.
 4. Implement B8 §1/§3 Linux backup pieces: MariaDB dump, GPG/restic flow, Ansible configuration backup, and the Linux service configuration backups.
-5. Own the replication source and EMR validation. Iprahim owns the cloud replica and Mahmoud owns the firewall path. The replica initiates TCP 3306 to emr01 over IPsec.
+5. Own the replication source and EMR validation. The Cloud DR workstream owns the cloud replica and Mahmoud owns the firewall path. The replica initiates TCP 3306 to emr01 over IPsec.
 
 ## Ansible placement
 
@@ -27,7 +27,7 @@ The project files place the Ansible control node on `siem01`. WSL may be used on
 - `HANDOFF-Linux-Build.md`.
 - B5 playbooks, inventory templates, host variables, and syntax-check output.
 - `linux-build-notes.md` with exact commands, errors, fixes, package versions, and staged/reproduced status.
-- Linux-side agent deployment notes and Ansible changes handed to Shaker for Gate 5.
+- Linux-side agent deployment notes and Ansible changes handed to SIEM workstream for Gate 5.
 - MariaDB replication and backup commands with secrets left as `<SET-IN-VAULT>`.
 - A list of differences between the staging environment and the project laptop.
 
@@ -36,7 +36,7 @@ The project files place the Ansible control node on `siem01`. WSL may be used on
 - The AD join waits until dc01 is healthy at Gate 2.
 - Gate 3 is not claimed until `ansible all -m ping`, syntax checks, and the real playbook run are evidenced.
 - Gate 4 is not claimed until the IPsec path and `SHOW REPLICA STATUS` are evidenced.
-- The Linux hosts and approved agent settings go to Shaker before the Gate 5 validation.
+- The Linux hosts and approved agent settings go to SIEM workstream before the Gate 5 validation.
 
 ## Acceptance checks
 
@@ -48,4 +48,4 @@ The project files place the Ansible control node on `siem01`. WSL may be used on
 
 ## Where this work goes
 
-The editable inventory and playbooks, the source and version of each dependency, and the order needed to rebuild all go to Mahmoud. [The handoff template](08-HANDOFF-TEMPLATE.md) carries one row per service and per test. Shaker receives the service evidence for Chapter 5, the Linux hardening evidence for Chapter 7, and the backup and replica notes for Chapter 8. The approved synthetic data manifest in [`team/data/data-manifest.md`](data/data-manifest.md) is needed before the import, and the emr01 source details go to Iprahim before the replica setup.
+The editable inventory and playbooks, the source and version of each dependency, and the order needed to rebuild all go to Mahmoud. [The handoff template](08-HANDOFF-TEMPLATE.md) carries one row per service and per test. The SIEM workstream receives the service evidence for Chapter 5, the Linux hardening evidence for Chapter 7, and the backup and replica notes for Chapter 8. The approved synthetic data manifest in [`team/data/data-manifest.md`](data/data-manifest.md) is needed before the import, and the emr01 source details go to cloud DR workstream before the replica setup.

@@ -111,7 +111,7 @@ $users = @(
   @{F="Omar";      L="Hassan";    Dept="Clinical"; Grp="GRP-Doctors-ER";  Title="ER Physician";   Vip=$true},
   @{F="Fatma";     L="Ibrahim";   Dept="Clinical"; Grp="GRP-Doctors-ER";  Title="ER Physician"},
   @{F="Mariam";    L="Tarek";     Dept="Clinical"; Grp="GRP-Nurses";      Title="Nurse"},
-  @{F="Youssef";   L="Adel";      Dept="Clinical"; Grp="GRP-Nurses";      Title="Nurse"},
+  @{F="Yara";   L="Adel";      Dept="Clinical"; Grp="GRP-Nurses";      Title="Nurse"},
   @{F="Salma";     L="Fahmy";     Dept="Clinical"; Grp="GRP-Pharmacists"; Title="Pharmacist"},
   @{F="Khaled";    L="Mansour";   Dept="Clinical"; Grp="GRP-Radiology";   Title="Radiologist"},
   @{F="Hoda";      L="Zaki";      Dept="Admin";    Grp="GRP-Billing";     Title="Billing Clerk"},

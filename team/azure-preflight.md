@@ -1,8 +1,8 @@
-# Azure Pre-Flight Check — Iprahim Said (`cloud-dr`)
+# Azure Pre-Flight Check — cloud DR workstream (`cloud-dr`)
 
 Date: 2026-11-27
 Runbook reference: `report/B-runbooks/B6-cloud.md` (§1)
-Member brief: `team/03-Iprahim-Said.md`
+Member brief: `team/03-Azure-Cloud-DR.md`
 Subscription status: Active — **no Azure resources created yet** (`$0.00` spent; stopped per Stop Condition).
 
 > **Status: superseded in part.** The approved region and size are `spaincentral` with
@@ -54,7 +54,7 @@ Restrictions: NotAvailableForSubscription
 
 Only large memory/compute/GPU families (`Standard_FX*`, `Standard_M*`, `Standard_HB*`, `Standard_EC*`, `Standard_NC*`, `Standard_NV*`) are unrestricted in `uaenorth`, which exceed both the `Total Regional vCPUs` (`6`) / family quotas and the student credit budget.
 
-Per `team/03-Iprahim-Said.md` (**Stop conditions**), resource creation was stopped before creating any VM or network resources.
+Per `team/03-Azure-Cloud-DR.md` (**Stop conditions**), resource creation was stopped before creating any VM or network resources.
 
 ---
 
@@ -138,5 +138,5 @@ az vm list-sizes --location swedencentral ...
 ## 7. Required Decisions & Next Dependency
 
 1. **Mahmoud (Design & Integration Sign-off):** Done. The region and size change to **`spaincentral`** with **`Standard_D2s_v4`** was approved with PR #7 and is recorded as `S-05` / `D-04` in `report/DECISIONS.md`. `report/B-runbooks/B6-cloud.md` now uses it throughout.
-2. **Mahmed Shaker (Report / Ch. 6 & 8):** Use `spaincentral` + `Standard_D2s_v4` for the Chapter 6 wording. The residency line is settled in `D-04`: only synthetic data leaves Egypt, no real patient data, with the compliance caveat recorded in `report/source-compliance-review-log.md`.
+2. **SIEM workstream (Report / Ch. 6 & 8):** Use `spaincentral` + `Standard_D2s_v4` for the Chapter 6 wording. The residency line is settled in `D-04`: only synthetic data leaves Egypt, no real patient data, with the compliance caveat recorded in `report/source-compliance-review-log.md`.
 3. **Gate 3 Prerequisite:** Wait for Gate 3 acceptance before provisioning `nilecare-dr`, `vnet-dr`, and `cloud-dr` so credit is not consumed prematurely.

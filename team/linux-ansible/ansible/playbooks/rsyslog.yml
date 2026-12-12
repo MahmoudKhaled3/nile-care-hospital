@@ -1,6 +1,6 @@
 ---
 # B5 8. Forward syslog to siem01 over TCP 514 (sender side only).
-# Receipt is verified at Gate 5 once the Wazuh syslog listener exists (Shaker).
+# Receipt is verified at Gate 5 once the Wazuh syslog listener exists (SIEM workstream).
 - name: Forward syslog to siem01
   hosts: linux:!siem01
   become: true

@@ -2,7 +2,7 @@
 # B5 7.2. Ubuntu 24.04: UFW + AppArmor + Fail2ban (no SELinux).
 # Per-host ports come from host_vars (ufw_service_ports, ufw_extra_rules).
 - name: Baseline hardening
-  hosts: linux:!siem01   # siem01 is Shaker's; include only with his explicit approval
+  hosts: linux:!siem01   # siem01 is the SIEM workstream's; include only with the SIEM workstream's explicit approval
   become: true
   tasks:
     - name: sysctl hardening

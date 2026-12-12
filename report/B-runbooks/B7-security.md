@@ -35,7 +35,7 @@ alert tcp !10.10.60.0/24 any -> 10.10.60.0/24 1515 (msg:"NILECARE agent enrolmen
 
 ## 4. SIEM — Wazuh all-in-one on siem01 (§7.4)
 
-Team ownership: Mahmed Shaker owns the siem01 build and Wazuh setup. Hand off the base VM to Youssef for Ansible at Gate 3 and run integrated Wazuh checks at Gate 5 on Mahmoud's laptop. Youssef supports Linux agents, Mahmoud supports Windows agents and pfSense/Suricata, and Iprahim supports the cloud-dr agent. Mahmoud signs off on the integrated result.
+Team ownership: the SIEM workstream owns the siem01 build and Wazuh setup. Hand off the base VM to Linux build workstream for Ansible at Gate 3 and run integrated Wazuh checks at Gate 5 on Mahmoud's laptop. The Linux build workstream supports Linux agents, Mahmoud supports Windows agents and pfSense/Suricata, and cloud DR workstream supports the cloud-dr agent. Mahmoud signs off on the integrated result.
 
 ### 4.1 Install (record exact 4.x version used)
 ```bash

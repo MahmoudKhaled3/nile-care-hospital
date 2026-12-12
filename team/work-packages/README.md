@@ -8,9 +8,9 @@ starts only when the previous gate is accepted, and no gate is marked passed on 
 |---|---|---|---|---|
 | 1 | [GATE-1 VMware networks and fw01](GATE-1-vmware-pfsense.md) | Mahmoud | none | `PARTIAL` |
 | 2 | [GATE-2 Windows and AD](GATE-2-windows-ad.md) | Mahmoud | GATE-1 accepted | `PARTIAL` |
-| 3 | [GATE-3 Linux base and Ansible](GATE-3-linux-ansible.md) | Youssef Al-Sayed (siem01 base from Shaker) | GATE-2 accepted | `PENDING` |
-| 4 | [GATE-4 Azure, IPsec and replication](GATE-4-azure-ipsec.md) | Iprahim Said (fw01 side: Mahmoud) | GATE-3 accepted | `PENDING` |
-| 5 | [GATE-5 Wazuh and integrated monitoring](GATE-5-wazuh-monitoring.md) | Mahmed Shaker (agents: Youssef, pfSense forwarding: Mahmoud) | GATE-3 and GATE-4 accepted | `PENDING` |
+| 3 | [GATE-3 Linux base and Ansible](GATE-3-linux-ansible.md) | Linux build (siem01 base from SIEM) | GATE-2 accepted | `PENDING` |
+| 4 | [GATE-4 Azure, IPsec and replication](GATE-4-azure-ipsec.md) | Cloud DR (fw01 side: Mahmoud) | GATE-3 accepted | `PENDING` |
+| 5 | [GATE-5 Wazuh and integrated monitoring](GATE-5-wazuh-monitoring.md) | SIEM (agents: Linux build, pfSense forwarding: Mahmoud) | GATE-3 and GATE-4 accepted | `PENDING` |
 | 6 | [GATE-6 Backup, restore and release](GATE-6-backup-release.md) | Mahmoud with all owners | GATE-5 accepted | `PENDING` |
 
 ## How a work package is used

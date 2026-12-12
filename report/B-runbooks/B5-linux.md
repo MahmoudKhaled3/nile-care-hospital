@@ -271,7 +271,7 @@ Access from Clinical (VLAN 10) is **blocked by pfSense** by design (reports live
 
 ## 7. Ansible automation (§5.7) — control node on siem01
 
-Team handoff: Shaker supplies the base siem01 VM for Gate 3. Youssef owns the Ansible controller configuration and runs the Linux automation. Shaker leads integrated Wazuh enrollment at Gate 5 with Youssef's Linux-side support (§7.4).
+Team handoff: SIEM workstream supplies the base siem01 VM for Gate 3. The Linux build workstream owns the Ansible controller configuration and runs the Linux automation. The SIEM workstream leads integrated Wazuh enrollment at Gate 5, with Linux-side support from the Linux build workstream (§7.4).
 ```bash
 # on siem01
 apt install -y ansible-core sshpass python3-pip

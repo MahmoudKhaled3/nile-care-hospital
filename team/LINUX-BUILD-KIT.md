@@ -71,7 +71,7 @@ up only when needed.
 | 2 | `pacs01` | VLAN 30 / VMnet13 | 10.10.30.21 | 1 | 1 GB | 12 GB | Orthanc, DICOMweb, nginx |
 | 3 | `portal01` | VLAN 40 / VMnet14 | 10.10.40.10 | 1 | 768 MB | 8 GB | nginx reverse proxy |
 | 4 | `lin-client` | VLAN 50 / VMnet15 first | 10.10.50.60 | 1 | 512 MB | 8 GB | Test client, one NIC, re-homed per scenario |
-| 5 | `siem01` | VLAN 60 / VMnet16 | 10.10.60.21 | 2 | 4 GB | 24 GB | Ansible control node; the SIEM itself is built by the SIEM workstream |
+| 5 | `siem01` | VLAN 60 / VMnet16 | 10.10.60.21 | 2 | 4 GB | 24 GB | Ansible control node; the SIEM itself is built by the SIEM |
 
 `lin-client` is deliberately single-homed and re-addressed per scenario: 10.10.50.60 on VLAN 50 for the
 guest-segmentation test, 10.10.60.150 on VLAN 60 for the SSH test, 10.10.30.60 on VLAN 30 for the DICOM
@@ -439,7 +439,7 @@ purpose:
 
 The domain controllers, the firewall, the Windows client and the cloud DR site are outside this kit and
 belong to the Windows, firewall and cloud runbooks. The SIEM itself, including the Wazuh manager, is the
-SIEM workstream's build; this kit only adds the Ansible control node to that host. The domain join in
+The SIEM workstream builds siem01; this kit only adds the Ansible control node to that host. The domain join in
 Chapter 5 section 5.5 cannot be done before Gate 2 exists, and the replication in Chapter 8 cannot be
 done before the IPsec tunnel exists, so both are written as steps that follow those gates rather than as
 steps in this sequence.

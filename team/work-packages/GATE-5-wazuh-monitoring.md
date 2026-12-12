@@ -1,9 +1,9 @@
 # GATE-5 - Wazuh and integrated monitoring
 
 **State:** `PENDING`
-**Owner:** Mahmed Shaker; Linux agents with Youssef, pfSense forwarding with Mahmoud
+**Owner:** SIEM workstream; Linux agents with Linux build workstream, pfSense forwarding with Mahmoud
 **Runbook:** [`report/B-runbooks/B7-security.md`](../../report/B-runbooks/B7-security.md) and
-[`team/Shaker-siem/docs/Gate5-Gate6-Runbook.md`](../Shaker-siem/docs/Gate5-Gate6-Runbook.md)
+[`team/siem/docs/Gate5-Gate6-Runbook.md`](../siem/docs/Gate5-Gate6-Runbook.md)
 **Chapter:** 7
 **Tracking issue:** #5
 **Depends on:** GATE-3 and GATE-4 accepted
@@ -20,7 +20,7 @@ rather than by `wazuh-logtest`.
 - GATE-4 accepted: tunnel up, so the cloud agent path exists.
 - siem01 moved or rebuilt on VMnet16 with the static address, gateway `10.10.60.1` and the DCs as
   DNS.
-- The decoder and rule files that ship in `team/Shaker-siem/wazuh-config/` match what runs on
+- The decoder and rule files that ship in `team/siem/wazuh-config/` match what runs on
   siem01. This is currently not the case and must be resolved before any rule claim is repeated.
 
 ## Steps
