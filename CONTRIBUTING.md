@@ -14,7 +14,7 @@ Create one branch per work package:
 work/<member>-<short-package>
 ```
 
-Examples: `work/linux-ansible`, `work/siem-wazuh`, `work/cloud-dr-azure`.
+Examples: `work/linux-ansible`, `work/shaker-wazuh`, `work/iprahim-azure`.
 
 Use small commits with clear messages, for example `docs: record emr01 handoff` or `test: add Gate 3 evidence register`. Do not commit directly to `main`.
 
@@ -30,4 +30,4 @@ Use small commits with clear messages, for example `docs: record emr01 handoff` 
 - Update `team/STATUS.md` in the same PR.
 - Confirm that no secret, VM/ISO file, raw evidence, or real patient data is included.
 
-Every work package is reviewed before merge. The SIEM workstream checks evidence mapping and report assembly. Mahmoud checks sources and data claims as the owner of that work, and where he is the only author of a document the review that counts is of the evidence it cites. Mahmoud gives final integration sign-off. After merge, Mahmoud creates a small status-only PR to mark the package `ACCEPTED` and close its tracking issue. Never mark a package `ACCEPTED` before the work PR is merged.
+Every work package is reviewed before merge. Mahmed Shaker checks evidence mapping and report assembly. Mahmoud checks sources and data claims as the owner of that work, and where he is the only author of a document the review that counts is of the evidence it cites. Mahmoud gives final integration sign-off. After merge, Mahmoud creates a small status-only PR to mark the package `ACCEPTED` and close its tracking issue. Never mark a package `ACCEPTED` before the work PR is merged.

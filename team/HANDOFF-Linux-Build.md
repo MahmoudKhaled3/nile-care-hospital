@@ -20,12 +20,12 @@
 | B5 §4 portal01: nginx reverse proxy إلى emr01:443 | STAGED | `/interface` و`/adminer` محجوبان | reverse proxy لمسار `/portal/` وحجب `/interface` و`/adminer` على staging (نتيجة الـstaging؛ مخرجات curl `<PENDING>`). B5 يحتاج تحديث ليطابق المسار الفعلي | مخرجات curl `<PENDING>` | Linux build |
 | B5 §5 SSSD / AD join على emr01 | NOT RUN | `realm join` بعد Gate 2 فقط | لم يبدأ. معتمد على dc01 | `fig-5.2-domain-user-login-linux.png`، `realm-sssd-output.png` | Mahmoud يبلغ بنجاح Gate 2 أولاً |
 | B5 §6 Samba على pacs01 | NOT RUN | مشاركة radiology داخل VLAN 30 | لم يتم بعد | `smbd` status `<PENDING>` | Linux build |
-| B5 §7 Ansible: inventory + host_vars + 4 playbooks | PARTIAL | تشغيل فعلي من siem01 | الملفات في `team/linux-ansible/ansible/`، فُحص YAML parsing فقط. تم تصحيح: استبعاد siem01 من كل playbooks، AppArmor check حقيقي بدل `|| true`، تثبيت Wazuh agent على 4.9.2-1. `ansible-playbook --syntax-check` وping والتشغيل الفعلي لم تتم | `ansible/` | تُشغَّل بعد تسليم siem01 من SIEM |
-| Gate 3: `ansible all -m ping` + syntax + تشغيل فعلي | NOT RUN | دليل لكل خطوة | لم يتم | `ansible-playbooks-run.png`، `ansible-<name>.log` | SIEM يسلم siem01 الأساسي أولاً |
-| B5 §8 rsyslog forwarding إلى 10.10.60.21:514 | NOT RUN | ملف `90-forward-siem.conf` على 4 هوستات + `logger` test | `rsyslog.yml` مكتوب ولم يُشغَّل | `ansible/playbooks/rsyslog.yml` | Receipt يتحقق في Gate 5 مع SIEM |
-| MariaDB replication source على emr01 | NOT RUN | binlog + مستخدم repl + UFW مقيّد على 172.16.10.10 | لم يتم بعد | `SHOW BINARY LOG STATUS` `<PENDING>` | تسليم تفاصيل المصدر لـ Cloud DR. Gate 4 يحتاج IPsec |
+| B5 §7 Ansible: inventory + host_vars + 4 playbooks | PARTIAL | تشغيل فعلي من siem01 | الملفات في `team/linux-ansible/ansible/`، فُحص YAML parsing فقط. تم تصحيح: استبعاد siem01 من كل playbooks، AppArmor check حقيقي بدل `|| true`، تثبيت Wazuh agent على 4.9.2-1. `ansible-playbook --syntax-check` وping والتشغيل الفعلي لم تتم | `ansible/` | تُشغَّل بعد تسليم siem01 من Shaker |
+| Gate 3: `ansible all -m ping` + syntax + تشغيل فعلي | NOT RUN | دليل لكل خطوة | لم يتم | `ansible-playbooks-run.png`، `ansible-<name>.log` | Shaker يسلم siem01 الأساسي أولاً |
+| B5 §8 rsyslog forwarding إلى 10.10.60.21:514 | NOT RUN | ملف `90-forward-siem.conf` على 4 هوستات + `logger` test | `rsyslog.yml` مكتوب ولم يُشغَّل | `ansible/playbooks/rsyslog.yml` | Receipt يتحقق في Gate 5 مع Shaker |
+| MariaDB replication source على emr01 | NOT RUN | binlog + مستخدم repl + UFW مقيّد على 172.16.10.10 | لم يتم بعد | `SHOW BINARY LOG STATUS` `<PENDING>` | تسليم تفاصيل المصدر لـ Iprahim. Gate 4 يحتاج IPsec |
 | B8 §1/§3 Linux backup (mysqldump+GPG، restic، Ansible configs) | NOT RUN | تشغيل وقياس restore | لم يتم بعد | `B8-linux-backup-notes.md` `<PENDING>` | بدون قياسات قبل Gate 6 |
-| ملاحظات Wazuh agent لينكس لـ SIEM (Gate 5) | PARTIAL | ملف playbook متوافق مع إعدادات SIEM | `wazuh-agent.yml` مثبّت على 4.9.2-1 (إصدار manager عند SIEM)، لم يُشغَّل | `ansible/playbooks/wazuh-agent.yml` | SIEM يؤكد إصدار الـmanager قبل التثبيت |
+| ملاحظات Wazuh agent لينكس لـ Shaker (Gate 5) | PARTIAL | ملف playbook متوافق مع إعدادات Shaker | `wazuh-agent.yml` مثبّت على 4.9.2-1 (إصدار manager عند Shaker)، لم يُشغَّل | `ansible/playbooks/wazuh-agent.yml` | Shaker يؤكد إصدار الـmanager قبل التثبيت |
 | قائمة الفروقات بين لاب التحضير ولاب Mahmoud | NOT RUN | تُملأ أثناء البناء | قالب فقط في `linux-build-notes.md` | `linux-build-notes.md` §الفروقات | Linux build |
 
 - `DONE` نفذت المطلوب والدليل موجود. اعتماد الدمج بيتسجل تحت.
@@ -44,16 +44,16 @@
 - منفذ DICOM: التنفيذ والاختبار على 4242 بينما مثال `storescu` في B5 فيه 104. المطلوب تثبيت القرار في A §3.3.
 - `portal01`: B5 §4 يحتاج تحديث ليعكس مسار `/portal/` وإعداد Host المستخدم فعلاً.
 - Samba/radiology: B5 §6 يستخدم حساب محلي `radiology`، بينما الـ AD group المسجل في الريبو هو `GRP-Radiology` (ليس `GG-Radiology`). لا يُفعَّل Samba قبل اعتماد Gate 2 وتوحيد الاسم وطريقة المصادقة.
-- siem01 مستبعد من playbooks هذه الحزمة (ملك SIEM workstream) إلا بموافقته. أي تغيير في IP أو port أو حجم VM يتسجل هنا بعد موافقة Mahmoud.
+- siem01 مستبعد من playbooks هذه الحزمة (ملك Shaker) إلا بموافقته. أي تغيير في IP أو port أو حجم VM يتسجل هنا بعد موافقة Mahmoud.
 
 ## نقطة الدمج
 
 | السؤال | الإجابة |
 |---|---|
-| مين هيستلم ومحتاج يبدأ بإيه؟ | SIEM: ملف `wazuh-agent.yml` وقائمة الهوستات قبل Gate 5. Cloud DR: تفاصيل مصدر emr01 قبل الـreplica. Mahmoud: inventory وplaybooks وترتيب إعادة البناء |
+| مين هيستلم ومحتاج يبدأ بإيه؟ | Shaker: ملف `wazuh-agent.yml` وقائمة الهوستات قبل Gate 5. Iprahim: تفاصيل مصدر emr01 قبل الـreplica. Mahmoud: inventory وplaybooks وترتيب إعادة البناء |
 | أي Gate وفصل أو Figure هيتأثروا؟ | Gate 3 و4 و6. الفصول 5 و7 و8. Figures 5.1 و5.2 |
 | فين نلاقي نسخة سابقة لو التحديث فشل؟ | snapshots: `emr01-baseline`، `pacs01-baseline`، `portal01-baseline` `<PENDING>` |
-| فريق SIEM. هل الأدلة اتفتحت واتطابقت مع البنود؟ | `<PENDING>` |
+| شاكر. هل الأدلة اتفتحت واتطابقت مع البنود؟ | `<PENDING>` |
 | محمود. هل المخرجات متوافقة مع التصميم واتجربت في بيئتها المطلوبة؟ | `<PENDING>` |
 | القرار وتاريخه | `<PENDING>` |
 

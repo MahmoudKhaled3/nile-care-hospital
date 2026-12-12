@@ -1,7 +1,7 @@
 # GATE-4 - Azure, IPsec and database replication
 
 **State:** `PENDING`
-**Owner:** cloud DR workstream (cloud side); Mahmoud (fw01 IPsec side)
+**Owner:** Iprahim Said (cloud side); Mahmoud (fw01 IPsec side)
 **Runbook:** [`report/B-runbooks/B6-cloud.md`](../../report/B-runbooks/B6-cloud.md)
 **Chapter:** 6
 **Tracking issue:** #3

@@ -320,7 +320,7 @@ Build the fresh **Windows 11 Education (Index 4, unactivated)** VM on D: (2 vCPU
 
 All nine local VMs are integrated on Mahmoud's laptop. The demonstration plan uses at most four local VMs at a time. `cloud-dr` runs on Azure during a live DR demonstration. See the [demo schedule](../team/07-INTEGRATION-PLAYBOOK.md#5-demo-power-schedule).
 
-The [team plan](../team/00-TEAM-PLAN.md) records build ownership. The SIEM workstream prepares `siem01` and Wazuh. The Linux build workstream configures and runs Ansible on the same VM after SIEM workstream hands over the base build.
+The [team plan](../team/00-TEAM-PLAN.md) records build ownership. Mahmed Shaker prepares `siem01` and Wazuh. Youssef Al-Sayed configures and runs Ansible on the same VM after Shaker hands over the base build.
 
 | Step | Deliverable | Output location |
 |---|---|---|

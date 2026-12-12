@@ -1,8 +1,8 @@
 # GATE-6 - Backup, restore and release
 
 **State:** `PENDING`
-**Owner:** Mahmoud (release and sign-off) with Linux build workstream (Linux and database), cloud DR workstream (Blob),
-the SIEM workstream (report QA and evidence), Mahmoud (sources and compliance)
+**Owner:** Mahmoud (release and sign-off) with Youssef (Linux and database), Iprahim (Blob),
+Mahmed Shaker (report QA and evidence), Mahmoud (sources and compliance)
 **Runbook:** [`report/B-runbooks/B8-backup-dr.md`](../../report/B-runbooks/B8-backup-dr.md)
 **Chapters:** 8 and 9
 **Tracking issue:** #1, with the other owners' issues closed as their parts are accepted
@@ -34,7 +34,7 @@ support.
    append-only timeline (scenario 7).
 6. Export the pfSense configuration and store it in the controlled archive, then confirm the
    weekly restic snapshot includes the configuration set.
-7. Run report QA: close every item in `team/siem/docs/report-qa.md`, replace every
+7. Run report QA: close every item in `team/Shaker-siem/docs/report-qa.md`, replace every
    `<PENDING>` in the Chapter 9 tables with a measured value or a recorded failure, and check that
    every figure referenced in the chapters exists with its exact filename.
 8. Walk the release checklist in `team/00-TEAM-PLAN.md` §8 and record the sign-off.

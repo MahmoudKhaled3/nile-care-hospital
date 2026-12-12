@@ -27,7 +27,7 @@ The domain password policy was temporarily relaxed by command (minimum length 1,
 5. Final Gate 6: coordinate restore and rehearse the defense on the same laptop.
 6. Merge all reviewed handoffs, resolve conflicts against A, and sign the final technical checklist.
 
-Your four VMs are `fw01`, `dc01`, `dc02` and `win-client`. The SIEM workstream owns `siem01` and Wazuh. In Gate 5, connect that setup on your laptop, coordinate Windows agent checks and pfSense/Suricata forwarding, and sign off with the actual evidence. For the defense, switch between the groups listed in the [demo schedule](07-INTEGRATION-PLAYBOOK.md#5-demo-power-schedule).
+Your four VMs are `fw01`, `dc01`, `dc02` and `win-client`. Shaker owns `siem01` and Wazuh. In Gate 5, connect his setup on your laptop, coordinate Windows agent checks and pfSense/Suricata forwarding, and sign off with the actual evidence. For the defense, switch between the groups listed in the [demo schedule](07-INTEGRATION-PLAYBOOK.md#5-demo-power-schedule).
 
 ## Exact source sections
 
@@ -52,7 +52,7 @@ Your four VMs are `fw01`, `dc01`, `dc02` and `win-client`. The SIEM workstream o
 - Gate 1 is not marked PASS until its B0 §8 checks are actually evidenced.
 - dc01 `dcdiag`, DNS, DHCP relay, and GPO output are captured.
 - No Windows result is called passed without a screenshot or command output.
-- Every technical merge is checked against A before SIEM workstream updates the report.
+- Every technical merge is checked against A before Shaker updates the report.
 
 ## Stop conditions
 
@@ -60,8 +60,8 @@ Stop and report if a member proposes a different IP/port/VM size, if a VMnet can
 
 ## Handoff format
 
-Use [the handoff template](08-HANDOFF-TEMPLATE.md). Add a row for Gate 1, dc01/Windows validation, dc02 and shares, pfSense IPsec, and Windows/pfSense backup. Include the final laptop capacity, VM settings, evidence and the outstanding checks for each gate. The SIEM workstream reviews the evidence paths. You own the final lab and its release.
+Use [the handoff template](08-HANDOFF-TEMPLATE.md). Add a row for Gate 1, dc01/Windows validation, dc02 and shares, pfSense IPsec, and Windows/pfSense backup. Include the final laptop capacity, VM settings, evidence and the outstanding checks for each gate. Shaker reviews the evidence paths. You own the final lab and its release.
 
 ## Where your work goes
 
-Ch. 3 receives the approved network and firewall implementation. Ch. 4 receives the Windows build and its validation. Ch. 6 receives your VPN-side values, and Ch. 8 receives your backup and recovery evidence. Give SIEM workstream the approved facts plus filenames. Use your integration status file to track which revision of each of the other four handoffs is on your laptop and which checks were repeated.
+Ch. 3 receives the approved network and firewall implementation. Ch. 4 receives the Windows build and its validation. Ch. 6 receives your VPN-side values, and Ch. 8 receives your backup and recovery evidence. Give Shaker the approved facts plus filenames. Use your integration status file to track which revision of each of the other four handoffs is on your laptop and which checks were repeated.

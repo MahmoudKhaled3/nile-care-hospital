@@ -2,7 +2,7 @@
 
 Control node: `siem01`, directory `/opt/nilecare` (per A and B5 section 7). WSL or a laptop VM is for syntax checks only.
 
-Status: **drafted, not executed**. Only YAML parsing was checked. `ansible-playbook --syntax-check`, `ansible all -m ping` and real runs are `NOT RUN` until siem01 is handed over by SIEM workstream (Gate 3).
+Status: **drafted, not executed**. Only YAML parsing was checked. `ansible-playbook --syntax-check`, `ansible all -m ping` and real runs are `NOT RUN` until siem01 is handed over by Shaker (Gate 3).
 
 ## Order
 
@@ -23,7 +23,7 @@ Syntax check each: `ansible-playbook playbooks/<name>.yml --syntax-check`.
 - `packages.yml`: unchanged in logic.
 - `wazuh-agent.yml`: uses a `signed-by` keyring, replaces the address with `replace`, inserts `localfile` blocks before `</ossec_config>`, and supports pinning the agent version.
 - Added `rsyslog.yml` for B5 section 8.
-- Review fixes (2026-12-10): `hardening.yml` and `packages.yml` now exclude `siem01` (the SIEM workstream's host); AppArmor uses `aa-status --enabled` instead of a silent `|| true` and `apparmor-utils` is installed; `wazuh-agent.yml` is pinned to `4.9.2-1` to match the manager (confirm the exact revision with `apt-cache madison wazuh-agent`). The placeholder `host_vars/siem01.yml` was removed.
+- Review fixes (2026-12-10): `hardening.yml` and `packages.yml` now exclude `siem01` (Shaker's host); AppArmor uses `aa-status --enabled` instead of a silent `|| true` and `apparmor-utils` is installed; `wazuh-agent.yml` is pinned to `4.9.2-1` to match the manager (confirm the exact revision with `apt-cache madison wazuh-agent`). The placeholder `host_vars/siem01.yml` was removed.
 
 ## Open items
 

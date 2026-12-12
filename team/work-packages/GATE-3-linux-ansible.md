@@ -1,7 +1,7 @@
 # GATE-3 - Linux base and Ansible
 
 **State:** `PENDING`
-**Owner:** Linux build workstream; siem01 base build handed over by SIEM workstream
+**Owner:** Youssef Al-Sayed; siem01 base build handed over by Mahmed Shaker
 **Runbook:** [`report/B-runbooks/B5-linux.md`](../../report/B-runbooks/B5-linux.md)
 **Chapter:** 5
 **Tracking issue:** #2
@@ -17,7 +17,7 @@ control node on siem01, and the AD join working from a Linux host.
 
 - GATE-2 accepted: domain, DNS, DHCP and the OU/group structure exist, and `GRP-IT-Admins` is a
   real group.
-- siem01 base VM handed over by SIEM workstream and reachable at `10.10.60.21`.
+- siem01 base VM handed over by Shaker and reachable at `10.10.60.21`.
 - SSH keys for `opsadmin` distributed and key login verified by hand before password auth is
   disabled.
 - Decisions `D-01` (DICOM TCP 4242) and `D-03` (radiology through `GRP-Radiology`) are recorded in
@@ -75,5 +75,5 @@ control node on siem01, and the AD join working from a Linux host.
 ## Do not
 
 - Do not run `hardening.yml` before key login is proven, and do not run it on siem01, which is
-  the SIEM workstream's host.
+  Shaker's host.
 - Do not enable the Samba share before `D-03` is recorded.

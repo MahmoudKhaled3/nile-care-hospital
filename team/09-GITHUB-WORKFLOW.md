@@ -6,10 +6,10 @@ This repository is the supervisor-facing source of progress. The local VM enviro
 
 | Owner | Branch prefix | Main package | Reviewer | First status target |
 |---|---|---|---|---|
-| Mahmoud | `work/mahmoud-` | fw01, dc01, dc02, win-client, integration | Linux build or Cloud DR peer review + SIEM evidence check; Mahmoud final sign-off | Gate 1 partial, then Gate 2 |
-| Linux build | `work/linux-` | emr01, pacs01, portal01, lin-client, Ansible | Mahmoud technical check | Linux staging handoff |
-| Cloud DR | `work/cloud-dr-` | cloud-dr, VNet/NSG, strongSwan, Blob, Monitor | Mahmoud + Linux build dependency check | Azure pre-flight |
-| SIEM | `work/siem-` | siem01, Wazuh, diagrams, evidence, report QA | Mahmoud technical sign-off | siem01 base handoff |
+| Mahmoud | `work/mahmoud-` | fw01, dc01, dc02, win-client, integration | Youssef or Iprahim peer review + Shaker evidence check; Mahmoud final sign-off | Gate 1 partial, then Gate 2 |
+| Youssef Al-Sayed | `work/youssef-` | emr01, pacs01, portal01, lin-client, Ansible | Mahmoud technical check | Linux staging handoff |
+| Iprahim Said | `work/iprahim-` | cloud-dr, VNet/NSG, strongSwan, Blob, Monitor | Mahmoud + Youssef dependency check | Azure pre-flight |
+| Mahmed Shaker | `work/shaker-` | siem01, Wazuh, diagrams, evidence, report QA | Mahmoud technical sign-off | siem01 base handoff |
 
 ## Branch to merge
 
