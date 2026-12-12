@@ -2,10 +2,11 @@
 
     python3 report/build/build.py report   # -> report/Nile-Care-report.pdf
     python3 report/build/build.py guide    # -> team/ASSEMBLY-GUIDE.pdf
+    python3 report/build/build.py guide-ar # -> team/ASSEMBLY-GUIDE-AR.pdf
 
 Needs pandoc and weasyprint. Run it from anywhere; paths are resolved from this file.
 """
-import io, os, subprocess, sys
+import io, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -113,11 +114,54 @@ def build_guide():
     print('team/ASSEMBLY-GUIDE.pdf')
 
 
+LRI, PDI = '\u2066', '\u2069'
+UNIT_RE = re.compile(r'(?<![\w.\-/])(\d+(?:[.,]\d+)?\s?(?:GB|MB|TB|KB|GHz|MHz|Mbps|vCPU)'
+                     r'(?:\s[A-Za-z][A-Za-z-]*)?)(?![\w])')
+
+
+def ar_bidi(md):
+    """Keep a number and its unit one LTR run, and a sentence-final period with
+    the bold term it follows, so neither gets reordered or wrapped alone in RTL text."""
+    parts = []
+    for seg in re.split(r'(`[^`]*`)', md):
+        if seg.startswith('`'):
+            parts.append(seg)
+            continue
+        seg = UNIT_RE.sub(lambda m: LRI + m.group(1) + PDI, seg)
+        parts.append(seg)
+    s = ''.join(parts)
+    s = re.sub(r'\*\*([A-Za-z0-9][A-Za-z0-9 :/._…&+\-→]*)\*\*\.',
+               lambda m: '**' + m.group(1) + '.**', s)
+    return s
+
+
+def build_guide_ar():
+    src = os.path.join(REPO, 'team', 'ASSEMBLY-GUIDE-AR.md')
+    prepped = os.path.join('/tmp', 'assembly-ar.prep.md')
+    with open(src, encoding='utf-8') as fh:
+        with open(prepped, 'w', encoding='utf-8') as out:
+            out.write(ar_bidi(fh.read()))
+    src = prepped
+    html = os.path.join(HERE, 'assembly-ar.html')
+    subprocess.run(['pandoc', src, '-o', html, '--standalone', '--toc', '--toc-depth=2',
+                    '--css', os.path.join(HERE, 'arabic.css'),
+                    '-V', 'lang=ar', '-V', 'dir=rtl',
+                    '--metadata', 'title=دليل التجميع',
+                    '--metadata', 'subtitle=من VMware Workstation فاضي للـestate كاملة',
+                    '--metadata', 'author=Mahmoud Khaled',
+                    '--metadata', 'date=2026-12-12'], check=True)
+    from weasyprint import HTML
+    HTML(html).write_pdf(os.path.join(REPO, 'team', 'ASSEMBLY-GUIDE-AR.pdf'))
+    print('team/ASSEMBLY-GUIDE-AR.pdf')
+
+
 if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) > 1 else 'report'
     if what == 'report':
         build_report()
     elif what == 'guide':
         build_guide()
+    elif what == 'guide-ar':
+        build_guide_ar()
     else:
-        sys.exit('usage: build.py [report|guide]')
+        sys.exit('usage: build.py [report|guide|guide-ar]')
