@@ -91,6 +91,8 @@ Four phase sets cover every test in the plan: the Windows set at 9.5 GB, the Lin
 
 The matrix is the authoritative statement of what may cross between segments. Allow means unrestricted, limited means only the ports in the flow table, and deny is an explicit logged block rather than an absence of a rule, so that a blocked attempt leaves a record.
 
+::: {.landscape}
+
 | From / to | Clinical | Admin | Medical | DMZ | Guest | Management | Servers | Internet |
 |---|---|---|---|---|---|---|---|---|
 | Clinical | - | Deny | Limited 443 | Limited 443 | Deny | Limited 1514/1515 | Limited AD, EMR 443 | Limited 80/443 |
@@ -101,6 +103,8 @@ The matrix is the authoritative statement of what may cross between segments. Al
 | Management | Limited management ports | Limited management ports | Limited management ports | Limited management ports | Deny | - | Limited management ports | Limited 80/443, DNS, NTP |
 | Servers | Deny | Deny | Deny | Deny | Deny | Limited 1514/1515, 514 | - | Limited updates and backup 443 |
 | Internet | Deny | Deny | Deny | Limited 443 to `portal01` | Deny | Deny | Deny | - |
+
+:::
 
 Two asymmetries are deliberate. Management may reach the medical segment to administer it, while the medical segment may only return telemetry; and the medical segment is denied access to the domain controllers entirely, because imaging devices are the segment most likely to be compromised and joining them to the directory would open Kerberos and LDAP from that segment into the domain for no functional gain.
 
