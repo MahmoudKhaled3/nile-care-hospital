@@ -29,7 +29,7 @@ strongest evidence available on 2026-12-12. Evidence maturity uses the same scal
 | 10.1.1 role-based groups | GRP-Doctors-ER, GRP-Nurses, GRP-Pharmacists, GRP-Billing, GRP-Radiology, GRP-IT-Admins | A section 4, B4 section 4 | Groups created with 11 GPOs on the domain; `GRP-Radiology` is the authorised group for PACS access (`D-03`) | `STAGED` |
 | 10.1.2 least privilege, cross-department denied and logged | Inter-VLAN matrix | A section 6 (Tables 3.4/3.5), B0 | Matrix specified; firewall functional tests (deny-and-log cases) are still open in Gate 1 | `NOT RUN` |
 | 10.1.5 Linux join limited to administrative hosts | SSSD access filter | B5 section 3 | SSSD configuration written; the join itself waits on Gate 2 | `NOT RUN` |
-| 10.1.7 break-glass account raises Wazuh rule 100130 | `svc-breakglass`, rule 100130 | B7 section 5, `team/Shaker-siem/rules/` | The rule was checked in `wazuh-logtest` only; no live agent has produced the alert, and siem01 is not reachable from the lab yet | `STAGED` |
+| 10.1.7 break-glass account raises Wazuh rule 100130 | `svc-breakglass`, rule 100130 | B7 section 5, `team/Shaker-siem/wazuh-config/` | The rule was checked in `wazuh-logtest` only; no live agent has produced the alert, and siem01 is not reachable from the lab yet | `STAGED` |
 
 Correction applied to the chapter text: statement 10.1.7 keeps the design intent but the report must
 not say the alert has been observed. Chapter 7 records rule 100130 as verified in the rule tester.

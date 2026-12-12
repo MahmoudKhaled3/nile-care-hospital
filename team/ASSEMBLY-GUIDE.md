@@ -215,12 +215,12 @@ database connection all depend on it.
 | `emr01` | `realm list` (after the domain join in stage 5.5) | the `nilecare.local` realm, configured |
 | `pacs01` | `systemctl is-active orthanc nginx` | two lines, each `active` |
 | `pacs01` | `curl -k -I https://10.10.30.21/` | `HTTP/1.1 200` |
-| `pacs01` | from `lin-client`: `echoscu -d 10.10.30.21 4242` | `DICOM C-ECHO ... success` |
+| `pacs01` | from `lin-client`: `echoscu -aec NILE-PACS 10.10.30.21 4242` | `DICOM C-ECHO ... success` |
 | `portal01` | `curl -k -I https://10.10.40.10/portal/` | `HTTP/1.1 200` |
 | `portal01` | `curl -k -o /dev/null -s -w '%{http_code}' https://10.10.40.10/interface` | `403` |
 | `siem01` | `systemctl is-active wazuh-manager` | `active` |
 | `siem01` | `curl -k -I https://10.10.60.21/` | `HTTP/1.1 200` from the dashboard |
-| `lin-client` | `ip -br a`, then `echoscu -d 10.10.30.21 4242` | the homed address, then `success` |
+| `lin-client` | `ip -br a`, then `echoscu -aec NILE-PACS 10.10.30.21 4242` | the homed address, then `success` |
 
 If a service is not `active`, `systemctl status <name>` and `journalctl -u <name> -n 50` name the cause
 before you change anything.
@@ -309,8 +309,8 @@ Chapter 6.
 ## 8. Stage 6: the SIEM agents, and the demonstration order
 
 The Wazuh manager is already on `siem01` when the OVA arrives. What is missing is the agents and a live
-alert. `team/siem/docs/Gate5-Gate6-Runbook.md` has the configuration; the Linux side is in
-`team/linux-ansible/ansible/playbooks/wazuh-agent.yml`.
+alert. `team/Shaker-siem/docs/Gate5-Gate6-Runbook.md` has the configuration; the Linux side is in
+`team/youssef-linux/ansible/playbooks/wazuh-agent.yml`.
 
 **Checkpoint 9.** The dashboard at `https://10.10.60.21/` lists the enrolled agents as `Active`, and a
 deliberate failed logon on one host raises an alert in the dashboard. That alert is the Gate 5 evidence.
@@ -365,7 +365,7 @@ names it), and a tunnel that will not come up (section 7's three causes).
 | Hardening | `report/B-runbooks/B7-security.md`, `report/chapter-7-linux-hardening.md` |
 | The tunnel, the replica and the storage | `report/B-runbooks/B6-cloud.md` |
 | Backup and restore | `report/B-runbooks/B8-backup-dr.md` |
-| The SIEM configuration and the Gate 5/6 runbook | `team/siem/docs/Gate5-Gate6-Runbook.md` |
+| The SIEM configuration and the Gate 5/6 runbook | `team/Shaker-siem/docs/Gate5-Gate6-Runbook.md` |
 | The datasets and their manifest | `team/data/README.md`, `team/data/data-manifest.md` |
 | The tests that measure the estate | `report/C-test-plan.md` |
 | What is built, staged and accepted | `team/STATUS.md` |
