@@ -45,7 +45,7 @@ sudo netplan apply && ip -4 addr show ens33 && ping -c 3 10.10.60.1
 sudo nano /var/ossec/etc/ossec.conf
 ```
 
-2. Add both blocks inside `<ossec_config>`. Two listeners are needed: pfSense/Suricata sends syslog over UDP, and the Linux hosts forward over TCP because `team/linux-ansible/ansible/playbooks/rsyslog.yml` uses `*.* @@10.10.60.21:514` (`@@` is TCP). Add or remove source ranges only with the owner of that host.
+2. Add both blocks inside `<ossec_config>`. Two listeners are needed: pfSense/Suricata sends syslog over UDP, and the Linux hosts forward over TCP because `team/youssef-linux/ansible/playbooks/rsyslog.yml` uses `*.* @@10.10.60.21:514` (`@@` is TCP). Add or remove source ranges only with the owner of that host.
 ```xml
 <!-- pfSense / Suricata: UDP 514 from the pfSense VLAN 60 address only -->
 <remote>

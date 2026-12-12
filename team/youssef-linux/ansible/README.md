@@ -1,4 +1,4 @@
-# Ansible for the Linux hosts
+# Ansible for Linux hosts (Youssef)
 
 Control node: `siem01`, directory `/opt/nilecare` (per A and B5 section 7). WSL or a laptop VM is for syntax checks only.
 
