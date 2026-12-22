@@ -1,4 +1,4 @@
-<mxfile host="app.diagrams.net" modified="2026-12-09T20:00:00.000Z" agent="NileCare" version="24.7.17">
+<mxfile host="app.diagrams.net" modified="2026-12-10T08:00:00.000Z" agent="NileCare" version="24.7.17">
   <diagram id="fig-3-1-network" name="Figure 3.1 - Network Architecture">
     <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
       <root>
@@ -41,23 +41,23 @@
 
         <!-- VLAN 60: MGMT / SIEM -->
         <mxCell id="v60" value="VLAN 60 — MGMT / Security (VMnet16)&#xa;10.10.60.0/24" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ede7f6;strokeColor=#4527a0;fontStyle=1;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="320" y="310" width="240" height="170" as="geometry" />
+          <mxGeometry x="320" y="310" width="245" height="175" as="geometry" />
         </mxCell>
-        <mxCell id="siem01" value="siem01 (Wazuh SIEM v4.9.2 + Ansible)&#xa;10.10.60.21&#xa;Ports: 443, 1514/1515 TCP, 514 UDP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4527a0;fontSize=11;" vertex="1" parent="v60">
-          <mxGeometry x="15" y="55" width="210" height="80" as="geometry" />
+        <mxCell id="siem01" value="siem01 (Wazuh SIEM v4.9.2 + Ansible)&#xa;10.10.60.21&#xa;Ports: 443, 1514/1515 TCP&#xa;Syslog: 514 UDP (pfSense) / TCP (Linux)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4527a0;fontSize=10.5;" vertex="1" parent="v60">
+          <mxGeometry x="12" y="55" width="221" height="90" as="geometry" />
         </mxCell>
 
         <!-- VLAN 30: Medical / PACS -->
         <mxCell id="v30" value="VLAN 30 — Medical / Imaging&#xa;10.10.30.0/24" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#ef6c00;fontStyle=1;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="590" y="310" width="230" height="170" as="geometry" />
+          <mxGeometry x="595" y="310" width="225" height="175" as="geometry" />
         </mxCell>
         <mxCell id="pacs01" value="pacs01 (Orthanc DICOM + Samba)&#xa;10.10.30.21" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ef6c00;fontSize=11;" vertex="1" parent="v30">
-          <mxGeometry x="15" y="60" width="200" height="65" as="geometry" />
+          <mxGeometry x="12" y="60" width="200" height="65" as="geometry" />
         </mxCell>
 
         <!-- VLAN 40: DMZ -->
         <mxCell id="v40" value="VLAN 40 — DMZ / Portal&#xa;10.10.40.0/24" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fce4ec;strokeColor=#ad1457;fontStyle=1;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="850" y="310" width="230" height="170" as="geometry" />
+          <mxGeometry x="850" y="310" width="230" height="175" as="geometry" />
         </mxCell>
         <mxCell id="portal01" value="portal01 (Nginx Reverse Proxy)&#xa;10.10.40.10&#xa;HTTPS → emr01:443" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ad1457;fontSize=11;" vertex="1" parent="v40">
           <mxGeometry x="15" y="60" width="200" height="65" as="geometry" />
@@ -65,7 +65,7 @@
 
         <!-- User VLANs (10, 20, 50) -->
         <mxCell id="v_users" value="User &amp; Access VLANs (DHCP Relay via fw01 → dc01/dc02)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#616161;fontStyle=1;fontSize=11;" vertex="1" parent="1">
-          <mxGeometry x="320" y="530" width="760" height="120" as="geometry" />
+          <mxGeometry x="320" y="535" width="760" height="120" as="geometry" />
         </mxCell>
         <mxCell id="v10" value="VLAN 10 — Clinical&#xa;win-client (Windows 11 Ed.)&#xa;AD Joined + AppLocker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#424242;fontSize=11;" vertex="1" parent="v_users">
           <mxGeometry x="20" y="40" width="220" height="60" as="geometry" />
@@ -94,9 +94,8 @@
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="580" y="280" />
-              <mxPoint x="575" y="280" />
-              <mxPoint x="575" y="505" />
-              <mxPoint x="700" y="505" />
+              <mxPoint x="580" y="510" />
+              <mxPoint x="700" y="510" />
             </Array>
           </mxGeometry>
         </mxCell>
