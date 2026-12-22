@@ -49,12 +49,14 @@ The project addresses this by:
 
 ### 1.5 Data Used for Testing
 
-All clinical data used for testing is synthetic or public:
+All clinical data used for testing is synthetic or public. The current project dataset package is documented under **Mahmoud Khaled** in the [dataset manifest](../mahmoud-data/data-manifest.md). The source folder and its file-level manifest are available in [Google Drive](https://drive.google.com/drive/folders/1ph-r5UQI6AcjxtiWX7ONa8EcFJGpLInh).
 
-- **Synthetic EMR records** generated with Synthea, an open-source synthetic patient generator. Synthea models patients from demographic data based on the US Census, so the default population is **US-based and does not represent the population of Egypt** (MITRE, *Synthea Synthetic Data Overview*). Generator version, Java version, seed, generation date and patient counts are `[PENDING — from Salh's data-manifest]`.
-- **Medical images** from the public LungCT-Diagnosis collection on The Cancer Imaging Archive (TCIA). The collection contains 61 CT subjects and 4,682 images of lung adenocarcinoma, de-identified by TCIA (Grove et al., 2015). Import counts actually received by `pacs01` are `[PENDING — from Youssef's import log]`.
+| Dataset | Contents | Version / seed | Licence and provenance |
+|---|---|---|---|
+| Synthetic EMR records | 10 synthetic patients; 320 encounters; 4,103 observations; 263 conditions; 704 procedures; 89 medications across 18 CSV tables. | Synthea v4.0.0; seed 20261212. | Apache-2.0. Synthea's default population is US-based and does not represent the population of Egypt (MITRE, *Synthea Synthetic Data Overview*). |
+| CT images | 58 CT images from two TCIA LungCT-Diagnosis series: subject R_172 (24 images) and subject R_157 (34 images). | TCIA LungCT-Diagnosis; DOI 10.7937/K9/TCIA.2015.A6V7JIWX. | CC BY 3.0. These are TCIA's images, de-identified by TCIA and not by us. They belong to no Synthea patient. |
 
-Synthea produces EMR records only. It does not produce DICOM images. EMR records and PACS images are therefore not linked to the same synthetic patients, and no claim of patient-level correspondence is made.
+The Synthea records and TCIA images are separate datasets. Synthea produces EMR records only; it does not produce DICOM images. The TCIA images must not be described as Synthea output or assigned to any Synthea patient. **Observed import counts** for `emr01` and `pacs01` are **MISSING** until verified from the target systems' import logs; the package totals above are not observed import results.
 
 ---
 
@@ -113,8 +115,8 @@ Based on a secondary summary of the law (Andersen, *Law No. 151 of 2020*, Englis
 
 ### 2.6 Data Licensing and Attribution
 
-- **LungCT-Diagnosis (TCIA):** licensed CC BY 3.0. Users must follow the TCIA Data Usage Policy and Restrictions. The collection page does not mention any head/neck image restriction or re-identification restriction, so the head/neck caution in the plan applies to a different collection, but confirm that no head/neck series is included in the delivered files `[PENDING: Salh to confirm series list]`.
-- **Synthea:** licence `[VERIFY — not confirmed in this draft]`.
+- **Synthea:** Apache-2.0. The project dataset uses Synthea v4.0.0 with seed 20261212.
+- **LungCT-Diagnosis (TCIA):** CC BY 3.0. DOI: https://doi.org/10.7937/K9/TCIA.2015.A6V7JIWX. These are TCIA's images, de-identified by TCIA and not by us. They belong to no Synthea patient.
 
 ---
 
@@ -124,7 +126,7 @@ Based on a secondary summary of the law (Andersen, *Law No. 151 of 2020*, Englis
 
 [2] MITRE Corporation, "Synthea Synthetic Data Overview," *FHIR for Research*. [Online]. Available: https://mitre.github.io/fhir-for-research/modules/synthea-overview. Accessed: `[PENDING]`.
 
-[3] Synthea project, *synthetichealth/synthea*, GitHub. [Online]. Available: https://github.com/synthetichealth/synthea. Accessed: `[PENDING]`. `[VERIFY: version used and licence]`
+[3] Synthea project, *synthetichealth/synthea*, version v4.0.0, licensed Apache-2.0. [Online]. Available: https://github.com/synthetichealth/synthea. Accessed: `[MISSING: access date]`.
 
 [4] Arab Republic of Egypt, "Law No. 151 of 2020 on the Protection of Personal Data." `[PENDING: Official Gazette reference and link to official text]`
 
