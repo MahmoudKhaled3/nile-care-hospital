@@ -1,0 +1,37 @@
+DATE,PATIENT,ENCOUNTER,CODE,DESCRIPTION,QUANTITY
+2012-03-14,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-bb78-b4bcf7ffccbd,337388004,Blood glucose testing strips (physical object),50
+2012-03-14,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-bb78-b4bcf7ffccbd,1137596000,Blood lancet (physical object),100
+2014-02-19,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-7756-bd9c343fb03c,337388004,Blood glucose testing strips (physical object),50
+2016-03-02,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-c7c5-b65ba09589e1,337388004,Blood glucose testing strips (physical object),50
+2016-03-02,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-c7c5-b65ba09589e1,1137596000,Blood lancet (physical object),100
+2017-03-08,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-c81c-37ef35cd2843,337388004,Blood glucose testing strips (physical object),50
+2017-03-08,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-c81c-37ef35cd2843,1137596000,Blood lancet (physical object),100
+2018-03-14,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-3c62-35cd01c8b545,337388004,Blood glucose testing strips (physical object),50
+2018-03-14,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-3c62-35cd01c8b545,1137596000,Blood lancet (physical object),100
+2019-03-20,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-3ca9-21374b5f15c8,337388004,Blood glucose testing strips (physical object),50
+2020-03-25,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-a779-c9948aee7718,337388004,Blood glucose testing strips (physical object),50
+2020-03-25,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-a779-c9948aee7718,1137596000,Blood lancet (physical object),100
+2022-04-06,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-f8c9-5ddb6e0aa799,337388004,Blood glucose testing strips (physical object),50
+2022-04-06,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-f8c9-5ddb6e0aa799,1137596000,Blood lancet (physical object),100
+2023-04-12,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-7587-c09827ac70e0,337388004,Blood glucose testing strips (physical object),50
+2024-04-17,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-55ec-51d88e61713b,337388004,Blood glucose testing strips (physical object),50
+2024-04-17,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-55ec-51d88e61713b,1137596000,Blood lancet (physical object),100
+2026-04-29,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-4ce8-322fa8859abd,337388004,Blood glucose testing strips (physical object),50
+2020-03-24,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,431069006,Packed red blood cells (product),2
+2003-08-03,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-e6a1-07e96306be6e,337388004,Blood glucose testing strips (physical object),50
+2014-02-16,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-2d37-0711afe3a44a,337388004,Blood glucose testing strips (physical object),50
+2016-02-28,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-a2c6-56067b506d7c,337388004,Blood glucose testing strips (physical object),50
+2019-03-17,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-4ab6-fdb2c0a3e757,337388004,Blood glucose testing strips (physical object),50
+2021-03-28,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-d42e-ec8f93073b2b,337388004,Blood glucose testing strips (physical object),50
+2021-03-28,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-d42e-ec8f93073b2b,1137596000,Blood lancet (physical object),100
+2022-04-03,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-09b5-f67a6afafe9e,337388004,Blood glucose testing strips (physical object),50
+2023-04-09,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-9790-17cd86e41cc0,8537005,Solution (substance),100
+2024-04-14,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-4824-00152e1a8222,337388004,Blood glucose testing strips (physical object),50
+2025-04-20,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-0de1-f3abd6b8d9ef,337388004,Blood glucose testing strips (physical object),50
+2026-04-26,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-1f9a-4966ca3d8d08,337388004,Blood glucose testing strips (physical object),50
+2026-04-26,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-1f9a-4966ca3d8d08,1137596000,Blood lancet (physical object),100
+2023-02-13,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-a84e-0e47b4ae78bd,337388004,Blood glucose testing strips (physical object),50
+2024-02-08,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-5c16-73bff03d52a7,337388004,Blood glucose testing strips (physical object),50
+2024-02-08,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-5c16-73bff03d52a7,1137596000,Blood lancet (physical object),100
+2025-02-13,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-d0cc-66649a962903,337388004,Blood glucose testing strips (physical object),50
+2025-02-13,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-d0cc-66649a962903,1137596000,Blood lancet (physical object),100

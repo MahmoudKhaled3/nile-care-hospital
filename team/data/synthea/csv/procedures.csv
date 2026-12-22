@@ -1,0 +1,705 @@
+START,STOP,PATIENT,ENCOUNTER,SYSTEM,CODE,DESCRIPTION,BASE_COST,REASONCODE,REASONDESCRIPTION
+2017-03-08T00:56:20Z,2017-03-08T01:44:57Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-c81c-37ef35cd2843,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2017-03-08T01:44:57Z,2017-03-08T01:57:26Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-c81c-37ef35cd2843,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2017-03-08T01:57:26Z,2017-03-08T02:26:28Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-c81c-37ef35cd2843,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2017-03-08T02:26:28Z,2017-03-08T02:37:51Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-c81c-37ef35cd2843,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2017-03-08T02:37:51Z,2017-03-08T03:02:39Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-c81c-37ef35cd2843,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2018-03-14T00:56:20Z,2018-03-14T01:54:21Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-3c62-35cd01c8b545,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2018-03-14T01:54:21Z,2018-03-14T01:59:21Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-3c62-35cd01c8b545,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,66383009,Gingivitis (disorder)
+2018-03-28T00:56:20Z,2018-03-28T01:35:10Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-eca4-dcc1c2b02867,CDT,D2391,resinbased composite  one surface posterior,2.50,,
+2019-03-20T00:56:20Z,2019-03-20T01:11:20Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-3ca9-21374b5f15c8,SNOMED-CT,430193006,Medication reconciliation (procedure),862.80,,
+2019-03-20T00:56:20Z,2019-03-20T01:48:02Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-3ca9-21374b5f15c8,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2019-03-20T01:48:02Z,2019-03-20T02:26:52Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-3ca9-21374b5f15c8,SNOMED-CT,866148006,Screening for domestic abuse (procedure),431.40,,
+2019-03-20T02:26:52Z,2019-03-20T02:41:14Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-3ca9-21374b5f15c8,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2019-03-20T02:41:14Z,2019-03-20T03:03:49Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-3ca9-21374b5f15c8,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2019-03-20T03:03:49Z,2019-03-20T03:17:03Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-3ca9-21374b5f15c8,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2019-03-20T03:17:03Z,2019-03-20T03:37:44Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-3ca9-21374b5f15c8,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2020-03-25T00:56:20Z,2020-03-25T01:55:13Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-a779-c9948aee7718,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2020-03-25T01:55:13Z,2020-03-25T02:24:38Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-a779-c9948aee7718,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2020-03-25T02:24:38Z,2020-03-25T02:39:04Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-a779-c9948aee7718,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2020-03-25T02:39:04Z,2020-03-25T03:03:42Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-a779-c9948aee7718,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2020-03-25T03:03:42Z,2020-03-25T03:09:44Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-a779-c9948aee7718,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2020-04-08T00:56:20Z,2020-04-08T01:27:53Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-c00e-8640950ba381,CDT,D9223,deep sedation/general anesthesia  each subsequent 15 minute increment,12.27,,
+2020-04-08T01:27:53Z,2020-04-08T02:02:27Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-c00e-8640950ba381,CDT,D9610,therapeutic parenteral drug single administration,2.09,,
+2020-04-08T02:02:27Z,2020-04-08T02:23:24Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-c00e-8640950ba381,CDT,D7240,removal of impacted tooth  completely bony,116.56,,
+2020-07-24T00:56:20Z,2020-07-24T01:26:20Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-36ad-b91cc7a3be8e,SNOMED-CT,40701008,Echocardiography (procedure),345.12,,
+2020-07-24T01:26:20Z,2020-07-24T01:56:20Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-36ad-b91cc7a3be8e,SNOMED-CT,433112001,Percutaneous mechanical thrombectomy of portal vein using fluoroscopic guidance with contrast (procedure),35850.82,,
+2021-03-31T00:56:20Z,2021-03-31T01:11:20Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-ec54-4a14e35933d0,SNOMED-CT,430193006,Medication reconciliation (procedure),215.70,,
+2021-03-31T00:56:20Z,2021-03-31T01:52:34Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-ec54-4a14e35933d0,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2021-03-31T01:52:34Z,2021-03-31T02:13:19Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-ec54-4a14e35933d0,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2021-03-31T02:13:19Z,2021-03-31T02:26:11Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-ec54-4a14e35933d0,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2021-03-31T02:26:11Z,2021-03-31T02:50:42Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-ec54-4a14e35933d0,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2021-03-31T02:50:42Z,2021-03-31T03:03:11Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-ec54-4a14e35933d0,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2021-03-31T03:03:11Z,2021-03-31T03:25:11Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-ec54-4a14e35933d0,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2021-03-31T03:25:11Z,2021-03-31T03:35:50Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-ec54-4a14e35933d0,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2021-04-14T00:56:20Z,2021-04-14T01:30:00Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-6dc2-40f4342237f2,CDT,D1208,topical application of fluoride  excluding varnish,104.88,,
+2022-04-06T00:56:20Z,2022-04-06T01:11:20Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-f8c9-5ddb6e0aa799,SNOMED-CT,430193006,Medication reconciliation (procedure),767.89,,
+2022-04-06T00:56:20Z,2022-04-06T01:36:25Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-f8c9-5ddb6e0aa799,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2022-04-06T01:36:25Z,2022-04-06T02:00:18Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-f8c9-5ddb6e0aa799,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2022-04-06T02:00:18Z,2022-04-06T02:13:38Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-f8c9-5ddb6e0aa799,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2022-04-06T02:13:38Z,2022-04-06T02:42:59Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-f8c9-5ddb6e0aa799,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2022-04-06T02:42:59Z,2022-04-06T02:51:00Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-f8c9-5ddb6e0aa799,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,66383009,Gingivitis (disorder)
+2022-04-20T00:56:20Z,2022-04-20T01:44:07Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-1b53-ed8b6acc074f,CDT,D4341,periodontal scaling and root planing  four or more teeth per quadrant,20.11,,
+2022-04-27T00:56:20Z,2022-04-27T00:58:20Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-9981-84ff12ad1eb7,SNOMED-CT,710839006,Assessment of cardiac status using monitoring device (procedure),431.40,,
+2022-04-27T00:58:20Z,2022-04-27T01:03:30Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-9981-84ff12ad1eb7,SNOMED-CT,29303009,Electrocardiographic procedure (procedure),1288.49,,
+2022-04-27T01:03:30Z,2022-04-27T01:18:30Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-9981-84ff12ad1eb7,SNOMED-CT,371908008,Oxygen administration by mask (procedure),431.40,,
+2022-04-27T01:03:30Z,2022-04-27T01:10:20Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-9981-84ff12ad1eb7,SNOMED-CT,15220000,Laboratory test (procedure),431.40,,
+2022-04-27T01:10:20Z,2022-04-27T01:20:20Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-9981-84ff12ad1eb7,SNOMED-CT,399208008,Plain X-ray of chest (procedure),13132.81,,
+2022-04-27T01:20:20Z,2022-04-27T01:35:20Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-9981-84ff12ad1eb7,SNOMED-CT,165197003,Diagnostic assessment (procedure),431.40,,
+2022-04-27T01:20:20Z,2022-04-27T01:50:20Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-9981-84ff12ad1eb7,SNOMED-CT,29303009,Electrocardiographic procedure (procedure),867.63,,
+2022-04-27T01:50:20Z,2022-04-27T02:20:20Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-e75b-e3ee5134f933,SNOMED-CT,225338004,Risk assessment (procedure),431.40,401314000,Acute non-ST segment elevation myocardial infarction (disorder)
+2022-04-28T20:20:20Z,2022-04-28T20:35:20Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-e75b-e3ee5134f933,SNOMED-CT,33367005,Angiography of coronary artery (procedure),431.40,,
+2022-04-28T20:20:20Z,2022-04-28T21:15:17Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-e75b-e3ee5134f933,SNOMED-CT,415070008,Percutaneous coronary intervention,9255.60,401314000,Acute non-ST segment elevation myocardial infarction (disorder)
+2022-04-28T21:15:17Z,2022-04-28T21:45:17Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-e75b-e3ee5134f933,SNOMED-CT,433236007,Transthoracic echocardiography (procedure),431.40,,
+2023-04-12T00:56:20Z,2023-04-12T01:49:15Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-7587-c09827ac70e0,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2023-04-12T01:49:15Z,2023-04-12T02:15:52Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-7587-c09827ac70e0,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2023-04-12T02:15:52Z,2023-04-12T02:30:27Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-7587-c09827ac70e0,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2023-04-12T02:30:27Z,2023-04-12T02:51:25Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-7587-c09827ac70e0,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2023-04-12T02:51:25Z,2023-04-12T03:03:29Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-7587-c09827ac70e0,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2023-04-26T00:56:20Z,2023-04-26T01:15:24Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-23d8-1b702ea1a896,CDT,D1208,topical application of fluoride  excluding varnish,29.99,,
+2024-04-17T00:56:20Z,2024-04-17T01:11:20Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-55ec-51d88e61713b,SNOMED-CT,430193006,Medication reconciliation (procedure),862.80,,
+2024-04-17T00:56:20Z,2024-04-17T01:28:59Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-55ec-51d88e61713b,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2024-04-17T01:28:59Z,2024-04-17T01:45:11Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-55ec-51d88e61713b,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2024-04-17T01:45:11Z,2024-04-17T02:12:22Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-55ec-51d88e61713b,SNOMED-CT,866148006,Screening for domestic abuse (procedure),431.40,,
+2024-04-17T02:12:22Z,2024-04-17T02:26:55Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-55ec-51d88e61713b,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2024-04-17T02:26:55Z,2024-04-17T02:50:27Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-55ec-51d88e61713b,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2024-04-17T02:50:27Z,2024-04-17T02:59:32Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-55ec-51d88e61713b,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2024-05-01T00:56:20Z,2024-05-01T01:26:14Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-434e-162c3b001fc8,CDT,D1120,prophylaxis  child,117.19,,
+2025-04-23T00:56:20Z,2025-04-23T01:38:31Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-19bb-50684ad8f021,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2025-04-23T01:38:31Z,2025-04-23T01:52:17Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-19bb-50684ad8f021,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2025-04-23T01:52:17Z,2025-04-23T02:14:51Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-19bb-50684ad8f021,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2026-04-29T00:56:20Z,2026-04-29T01:48:45Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-4ce8-322fa8859abd,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2026-04-29T01:48:45Z,2026-04-29T02:03:17Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-4ce8-322fa8859abd,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2026-04-29T02:03:17Z,2026-04-29T02:31:02Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-4ce8-322fa8859abd,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2026-04-29T02:31:02Z,2026-04-29T02:44:22Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-4ce8-322fa8859abd,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2026-04-29T02:44:22Z,2026-04-29T03:08:30Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-4ce8-322fa8859abd,SNOMED-CT,763302001,Assessment using Alcohol Use Disorders Identification Test - Consumption (procedure),431.40,,
+2026-04-29T03:08:30Z,2026-04-29T03:18:46Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-4ce8-322fa8859abd,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2026-05-13T00:56:20Z,2026-05-13T01:23:42Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-7c4a-9aac27b15707,CDT,D0120,periodic oral evaluation  established patient,6.51,,
+2026-05-13T01:23:42Z,2026-05-13T02:09:44Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-7c4a-9aac27b15707,CDT,D0274,bitewings  four radiographic images,143.79,,
+2026-05-13T02:09:44Z,2026-05-13T02:34:30Z,940a7f0f-05e4-0cfb-31f3-2a286e86d601,940a7f0f-05e4-0cfb-7c4a-9aac27b15707,CDT,D0120,periodic oral evaluation  established patient,0.04,,
+2018-03-03T18:25:23Z,2018-03-03T18:40:23Z,b3c3a0d8-d868-888a-1e05-53b8bd682ddf,b3c3a0d8-d868-888a-a3b2-3cd386d14fe4,SNOMED-CT,430193006,Medication reconciliation (procedure),215.70,,
+2018-05-05T18:25:23Z,2018-05-05T18:40:23Z,b3c3a0d8-d868-888a-1e05-53b8bd682ddf,b3c3a0d8-d868-888a-f0f2-db7b73326ee6,SNOMED-CT,430193006,Medication reconciliation (procedure),215.70,,
+2019-01-05T18:25:23Z,2019-01-05T18:40:23Z,b3c3a0d8-d868-888a-1e05-53b8bd682ddf,b3c3a0d8-d868-888a-f7bd-4669d71aeb20,SNOMED-CT,430193006,Medication reconciliation (procedure),826.64,,
+2019-05-26T22:25:23Z,2019-05-26T22:40:23Z,b3c3a0d8-d868-888a-1e05-53b8bd682ddf,b3c3a0d8-d868-888a-6502-9d5f9b166256,SNOMED-CT,117015009,Throat culture (procedure),922.62,43878008,Streptococcal sore throat (disorder)
+2020-07-04T18:25:23Z,2020-07-04T18:40:23Z,b3c3a0d8-d868-888a-1e05-53b8bd682ddf,b3c3a0d8-d868-888a-8168-e9ea669437a2,SNOMED-CT,430193006,Medication reconciliation (procedure),416.83,,
+2022-01-01T18:25:23Z,2022-01-01T18:40:23Z,b3c3a0d8-d868-888a-1e05-53b8bd682ddf,b3c3a0d8-d868-888a-e30d-43198b3fc5be,SNOMED-CT,430193006,Medication reconciliation (procedure),252.72,,
+2024-01-13T18:25:23Z,2024-01-13T18:40:23Z,b3c3a0d8-d868-888a-1e05-53b8bd682ddf,b3c3a0d8-d868-888a-878d-861a0b2cb893,SNOMED-CT,430193006,Medication reconciliation (procedure),215.70,,
+2024-12-07T20:25:23Z,2024-12-07T20:40:23Z,b3c3a0d8-d868-888a-1e05-53b8bd682ddf,b3c3a0d8-d868-888a-d3ba-c02af158f3bf,SNOMED-CT,117015009,Throat culture (procedure),862.80,195662009,Acute viral pharyngitis (disorder)
+2025-01-18T18:25:23Z,2025-01-18T18:40:23Z,b3c3a0d8-d868-888a-1e05-53b8bd682ddf,b3c3a0d8-d868-888a-9f99-a7498562f67e,SNOMED-CT,430193006,Medication reconciliation (procedure),659.38,,
+2025-01-22T04:25:23Z,2025-01-22T04:31:27Z,b3c3a0d8-d868-888a-1e05-53b8bd682ddf,b3c3a0d8-d868-888a-be8f-99020d34feda,SNOMED-CT,269911007,Sputum examination (procedure),10521.00,10509002,Acute bronchitis (disorder)
+2019-06-30T12:25:55Z,2019-06-30T13:05:38Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-1034-7b76a93f248b,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2019-06-30T13:05:38Z,2019-06-30T13:49:07Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-1034-7b76a93f248b,SNOMED-CT,866148006,Screening for domestic abuse (procedure),431.40,,
+2019-06-30T13:49:07Z,2019-06-30T13:59:23Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-1034-7b76a93f248b,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2019-06-30T13:59:23Z,2019-06-30T14:21:48Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-1034-7b76a93f248b,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2020-11-16T12:25:55Z,2020-11-16T12:40:34Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-cb28-2060adb6d0ce,SNOMED-CT,261352009,Face mask (physical object),4.06,840544004,Suspected disease caused by Severe acute respiratory coronavirus 2 (situation)
+2022-01-09T12:25:55Z,2022-01-09T13:10:21Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-a422-00f4b2e00efa,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2022-01-09T13:10:21Z,2022-01-09T13:38:49Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-a422-00f4b2e00efa,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2022-01-09T13:38:49Z,2022-01-09T13:51:29Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-a422-00f4b2e00efa,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2022-01-09T13:51:29Z,2022-01-09T14:21:23Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-a422-00f4b2e00efa,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2022-01-09T14:21:23Z,2022-01-09T14:36:09Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-a422-00f4b2e00efa,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2022-01-09T14:36:09Z,2022-01-09T14:58:39Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-a422-00f4b2e00efa,SNOMED-CT,763302001,Assessment using Alcohol Use Disorders Identification Test - Consumption (procedure),431.40,,
+2022-01-09T14:58:39Z,2022-01-09T15:03:39Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-a422-00f4b2e00efa,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2022-01-23T12:25:55Z,2022-01-23T12:50:18Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-0b29-e9c2a4bdba09,CDT,D2394,resinbased composite  four or more surfaces posterior,252.45,,
+2022-01-23T12:50:18Z,2022-01-23T13:23:53Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-0b29-e9c2a4bdba09,CDT,D0220,intraoral  periapical first radiographic image,8.17,,
+2022-01-23T13:23:53Z,2022-01-23T13:52:38Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-0b29-e9c2a4bdba09,CDT,D0120,periodic oral evaluation  established patient,16.22,,
+2022-07-03T12:25:55Z,2022-07-03T12:56:59Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-409f-44d333aa5196,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2022-07-03T12:56:59Z,2022-07-03T13:07:14Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-409f-44d333aa5196,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2022-07-03T13:07:14Z,2022-07-03T13:37:07Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-409f-44d333aa5196,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2022-07-03T13:37:07Z,2022-07-03T13:47:15Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-409f-44d333aa5196,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2022-07-03T13:47:15Z,2022-07-03T14:09:18Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-409f-44d333aa5196,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2022-07-03T14:09:18Z,2022-07-03T14:37:08Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-409f-44d333aa5196,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2022-07-17T12:25:55Z,2022-07-17T12:53:20Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-5d79-8f0f697c32a7,CDT,D4341,periodontal scaling and root planing  four or more teeth per quadrant,74.08,,
+2025-04-20T12:25:55Z,2025-04-20T12:40:55Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-a01a-c981f0996d72,SNOMED-CT,430193006,Medication reconciliation (procedure),476.33,,
+2025-04-20T12:25:55Z,2025-04-20T13:12:23Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-a01a-c981f0996d72,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2025-04-20T13:12:23Z,2025-04-20T13:37:52Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-a01a-c981f0996d72,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2025-04-20T13:37:52Z,2025-04-20T13:50:13Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-a01a-c981f0996d72,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2025-04-20T13:50:13Z,2025-04-20T14:10:18Z,f76f07a0-c9e5-de64-671f-c1cf82e2aa25,f76f07a0-c9e5-de64-a01a-c981f0996d72,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2017-02-25T19:49:08Z,2017-02-25T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-0588-ecacb65fd7dd,SNOMED-CT,430193006,Medication reconciliation (procedure),749.10,,
+2017-02-25T19:49:08Z,2017-02-25T20:02:16Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-0588-ecacb65fd7dd,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2017-02-25T20:02:16Z,2017-02-25T20:24:51Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-0588-ecacb65fd7dd,SNOMED-CT,715252007,Depression screening using Patient Health Questionnaire Nine Item score (procedure),27.64,,
+2017-02-25T20:24:51Z,2017-02-25T20:38:11Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-0588-ecacb65fd7dd,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2017-02-25T20:38:11Z,2017-02-25T20:48:28Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-0588-ecacb65fd7dd,SNOMED-CT,868187001,Assessment using Car  Relax  Alone  Forget  Friends  Trouble Screening Test (procedure),431.40,,
+2017-02-25T20:48:28Z,2017-02-25T21:06:27Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-0588-ecacb65fd7dd,SNOMED-CT,370995009,Health risks education (procedure),431.40,160968000,Risk activity involvement (finding)
+2018-03-03T19:49:08Z,2018-03-03T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-c704-2244a2bb5306,SNOMED-CT,430193006,Medication reconciliation (procedure),862.80,,
+2018-03-03T19:49:08Z,2018-03-03T20:06:32Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-c704-2244a2bb5306,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2018-03-03T20:06:32Z,2018-03-03T20:17:54Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-c704-2244a2bb5306,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2018-03-03T20:17:54Z,2018-03-03T20:43:06Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-c704-2244a2bb5306,SNOMED-CT,715252007,Depression screening using Patient Health Questionnaire Nine Item score (procedure),26.02,,
+2018-03-03T20:43:06Z,2018-03-03T20:54:18Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-c704-2244a2bb5306,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2018-03-03T20:54:18Z,2018-03-03T21:21:37Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-c704-2244a2bb5306,SNOMED-CT,868187001,Assessment using Car  Relax  Alone  Forget  Friends  Trouble Screening Test (procedure),431.40,,
+2018-03-03T21:21:37Z,2018-03-03T21:39:38Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-c704-2244a2bb5306,SNOMED-CT,370995009,Health risks education (procedure),431.40,160968000,Risk activity involvement (finding)
+2018-03-03T21:39:38Z,2018-03-03T21:58:04Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-c704-2244a2bb5306,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,66383009,Gingivitis (disorder)
+2018-03-17T19:49:08Z,2018-03-17T20:09:35Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-6734-cf9c7fc1f041,CDT,D0140,limited oral evaluation  problem focused,6.65,,
+2018-05-05T19:49:08Z,2018-05-05T19:56:36Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-ac05-204ff840bc0b,SNOMED-CT,84100007,History taking (procedure),431.40,,
+2018-05-05T19:56:36Z,2018-05-05T20:08:10Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-ac05-204ff840bc0b,SNOMED-CT,223470000,Discussion about signs and symptoms (procedure),431.40,,
+2018-05-05T20:08:10Z,2018-05-05T20:23:10Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-ac05-204ff840bc0b,SNOMED-CT,67879005,History and physical examination  limited (procedure),431.40,,
+2018-05-05T20:23:10Z,2018-05-05T20:38:10Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-ac05-204ff840bc0b,SNOMED-CT,386053000,Evaluation procedure (procedure),431.40,,
+2018-05-05T20:38:10Z,2018-05-05T20:48:10Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-ac05-204ff840bc0b,SNOMED-CT,57617002,Urine specimen collection (procedure),431.40,,
+2018-05-05T20:48:10Z,2018-05-05T20:58:10Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-ac05-204ff840bc0b,SNOMED-CT,441550005,Urinalysis with reflex to microscopy and culture (procedure),431.40,,
+2018-05-05T20:58:10Z,2018-05-05T21:08:10Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-ac05-204ff840bc0b,SNOMED-CT,281789004,Antibiotic therapy (procedure),431.40,,
+2019-03-09T19:49:08Z,2019-03-09T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-313d-5f05e6e8f259,SNOMED-CT,430193006,Medication reconciliation (procedure),215.70,,
+2019-03-09T19:49:08Z,2019-03-09T20:25:58Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-313d-5f05e6e8f259,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2019-03-09T20:25:58Z,2019-03-09T21:00:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-313d-5f05e6e8f259,SNOMED-CT,866148006,Screening for domestic abuse (procedure),431.40,,
+2019-03-09T21:00:08Z,2019-03-09T21:10:57Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-313d-5f05e6e8f259,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2019-03-09T21:10:57Z,2019-03-09T21:33:56Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-313d-5f05e6e8f259,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2019-03-09T21:33:56Z,2019-03-09T21:45:00Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-313d-5f05e6e8f259,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2019-03-09T21:45:00Z,2019-03-09T22:10:57Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-313d-5f05e6e8f259,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2020-03-14T19:49:08Z,2020-03-14T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-defa-90f5cb281c7f,SNOMED-CT,430193006,Medication reconciliation (procedure),215.70,,
+2020-03-14T19:49:08Z,2020-03-14T20:38:48Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-defa-90f5cb281c7f,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2020-07-05T21:49:08Z,2020-07-05T22:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-a405-55c5546af892,SNOMED-CT,117015009,Throat culture (procedure),1717.07,195662009,Acute viral pharyngitis (disorder)
+2022-02-26T19:49:08Z,2022-02-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-9d4b-ffed18803bff,SNOMED-CT,252160004,Standard pregnancy test (procedure),2261.69,72892002,Normal pregnancy (finding)
+2022-02-26T19:49:08Z,2022-02-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-9d4b-ffed18803bff,SNOMED-CT,169230002,Ultrasound scan for fetal viability (procedure),4049.70,72892002,Normal pregnancy (finding)
+2022-03-16T19:49:08Z,2022-03-16T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-19e9-de2616c04c16,SNOMED-CT,10383002,Counseling for termination of pregnancy (procedure),431.40,72892002,Normal pregnancy (finding)
+2022-03-16T19:49:08Z,2022-03-16T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-19e9-de2616c04c16,SNOMED-CT,714812005,Induced termination of pregnancy (procedure),15712.14,72892002,Normal pregnancy (finding)
+2022-04-03T19:49:08Z,2022-04-03T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-8f61-2a97315e8dd0,SNOMED-CT,51116004,Passive immunization (procedure),1225.67,72892002,Normal pregnancy (finding)
+2022-04-03T19:49:08Z,2022-04-03T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-8f61-2a97315e8dd0,SNOMED-CT,386394001,Pregnancy termination care (regime/therapy),438.30,72892002,Normal pregnancy (finding)
+2022-04-03T19:49:08Z,2022-04-03T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-8f61-2a97315e8dd0,SNOMED-CT,5880005,Physical examination procedure (procedure),431.40,72892002,Normal pregnancy (finding)
+2022-04-03T19:49:08Z,2022-04-03T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-8f61-2a97315e8dd0,SNOMED-CT,171207006,Depression screening (procedure),431.40,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,252160004,Standard pregnancy test (procedure),6864.87,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,169230002,Ultrasound scan for fetal viability (procedure),8337.57,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),9046.75,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),2261.69,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,44608003,Blood group typing (procedure),3199.32,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,104091002,Hemogram  automated  with red blood cells  white blood cells  hemoglobin  hematocrit  indices  platelet count  and manual white blood cell differential (procedure),862.80,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,47758006,Hepatitis B surface antigen measurement (procedure),3451.20,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,31676001,Human immunodeficiency virus antigen test (procedure),3451.20,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,310861008,Chlamydia antigen test (procedure),3451.20,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,165829005,Gonorrhea infection titer test (procedure),3451.20,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,269828009,Syphilis infectious titer test (procedure),862.80,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,117010004,Urine culture (procedure),2529.86,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,90226004,Cytopathology procedure  preparation of smear  genital source (procedure),862.80,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,395123002,Urine screening test for diabetes (procedure),862.80,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,104375008,Hepatitis C antibody  confirmatory test (procedure),862.80,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,314098000,Rubella screening test (procedure),431.40,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,104326007,Measurement of Varicella-zoster virus antibody (procedure),915.39,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,28163009,Skin test for tuberculosis  Tine test (procedure),1285.02,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,60218003,Urinalysis  protein  qualitative (procedure),431.40,72892002,Normal pregnancy (finding)
+2022-11-26T19:49:08Z,2022-11-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-b592-233e83a0a946,SNOMED-CT,5880005,Physical examination procedure (procedure),431.40,72892002,Normal pregnancy (finding)
+2022-12-24T19:49:08Z,2022-12-24T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-205f-9f530c212df9,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),3059.12,72892002,Normal pregnancy (finding)
+2022-12-24T19:49:08Z,2022-12-24T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-205f-9f530c212df9,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),2261.69,72892002,Normal pregnancy (finding)
+2022-12-24T19:49:08Z,2022-12-24T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-205f-9f530c212df9,SNOMED-CT,443529005,Detection of chromosomal aneuploidy in prenatal amniotic fluid specimen using fluorescence in situ hybridization screening technique (procedure),862.80,72892002,Normal pregnancy (finding)
+2023-01-21T19:49:08Z,2023-01-21T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-f7ed-001bc5b26c76,SNOMED-CT,271442007,Fetal anatomy study (procedure),431.40,72892002,Normal pregnancy (finding)
+2023-01-21T19:49:08Z,2023-01-21T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-f7ed-001bc5b26c76,SNOMED-CT,275833003,Alpha-fetoprotein test - antenatal (procedure),1111.30,72892002,Normal pregnancy (finding)
+2023-01-21T19:49:08Z,2023-01-21T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-f7ed-001bc5b26c76,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),8362.11,72892002,Normal pregnancy (finding)
+2023-01-21T19:49:08Z,2023-01-21T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-f7ed-001bc5b26c76,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),4601.75,72892002,Normal pregnancy (finding)
+2023-02-18T19:49:08Z,2023-02-18T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-afdd-03a4b53e793a,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),3592.95,72892002,Normal pregnancy (finding)
+2023-02-18T19:49:08Z,2023-02-18T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-afdd-03a4b53e793a,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),2261.69,72892002,Normal pregnancy (finding)
+2023-03-18T19:49:08Z,2023-03-18T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-89a8-bab04bdafd87,SNOMED-CT,430193006,Medication reconciliation (procedure),395.95,,
+2023-03-18T19:49:08Z,2023-03-18T20:26:09Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-89a8-bab04bdafd87,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2023-03-18T20:26:09Z,2023-03-18T20:31:09Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-89a8-bab04bdafd87,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,66383009,Gingivitis (disorder)
+2023-03-25T19:49:08Z,2023-03-25T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-7019-f94c00da9679,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),5055.65,72892002,Normal pregnancy (finding)
+2023-03-25T19:49:08Z,2023-03-25T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-7019-f94c00da9679,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),2261.69,72892002,Normal pregnancy (finding)
+2023-04-01T19:49:08Z,2023-04-01T20:17:09Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-4280-d0cf5bd26199,CDT,D0145,oral evaluation for a patient under three years of age and counseling with primary caregiver,0.35,,
+2023-04-22T19:49:08Z,2023-04-22T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-1571-c5522203b468,SNOMED-CT,169673001,Antenatal RhD antibody screening (procedure),862.80,72892002,Normal pregnancy (finding)
+2023-04-22T19:49:08Z,2023-04-22T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-1571-c5522203b468,SNOMED-CT,51116004,Passive immunization (procedure),1108.27,72892002,Normal pregnancy (finding)
+2023-04-22T19:49:08Z,2023-04-22T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-1571-c5522203b468,SNOMED-CT,104091002,Hemogram  automated  with red blood cells  white blood cells  hemoglobin  hematocrit  indices  platelet count  and manual white blood cell differential (procedure),3451.20,72892002,Normal pregnancy (finding)
+2023-04-22T19:49:08Z,2023-04-22T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-1571-c5522203b468,SNOMED-CT,399014008,Administration of vaccine product containing only Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae antigens (procedure),4433.10,72892002,Normal pregnancy (finding)
+2023-04-22T19:49:08Z,2023-04-22T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-1571-c5522203b468,SNOMED-CT,268556000,Urine screening for glucose (procedure),862.80,72892002,Normal pregnancy (finding)
+2023-04-22T19:49:08Z,2023-04-22T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-1571-c5522203b468,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),8483.16,72892002,Normal pregnancy (finding)
+2023-04-22T19:49:08Z,2023-04-22T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-1571-c5522203b468,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),2311.54,72892002,Normal pregnancy (finding)
+2023-05-20T19:49:08Z,2023-05-20T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-c3e3-f646ac11804f,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),4411.68,72892002,Normal pregnancy (finding)
+2023-05-20T19:49:08Z,2023-05-20T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-c3e3-f646ac11804f,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),9046.75,72892002,Normal pregnancy (finding)
+2023-06-17T19:49:08Z,2023-06-17T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-aea0-f4b1dc2af2fc,SNOMED-CT,118001005,Streptococcus pneumoniae group B antigen assay (procedure),1136.45,72892002,Normal pregnancy (finding)
+2023-06-17T19:49:08Z,2023-06-17T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-aea0-f4b1dc2af2fc,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),7359.09,72892002,Normal pregnancy (finding)
+2023-06-17T19:49:08Z,2023-06-17T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-aea0-f4b1dc2af2fc,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),2261.69,72892002,Normal pregnancy (finding)
+2023-07-01T19:49:08Z,2023-07-01T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-419b-89a300b8ffd8,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),6096.66,72892002,Normal pregnancy (finding)
+2023-07-01T19:49:08Z,2023-07-01T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-419b-89a300b8ffd8,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),2261.69,72892002,Normal pregnancy (finding)
+2023-07-08T19:49:08Z,2023-07-08T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-7a82-9f4a30ff8bc5,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),8917.53,72892002,Normal pregnancy (finding)
+2023-07-08T19:49:08Z,2023-07-08T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-7a82-9f4a30ff8bc5,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),2261.69,72892002,Normal pregnancy (finding)
+2023-07-15T19:49:08Z,2023-07-15T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-e2c1-cd8d60bf8786,SNOMED-CT,85548006,Episiotomy (procedure),4841.98,72892002,Normal pregnancy (finding)
+2023-07-15T19:49:08Z,2023-07-15T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-e2c1-cd8d60bf8786,SNOMED-CT,386216000,Human parturition  function (observable entity),431.40,72892002,Normal pregnancy (finding)
+2023-08-26T19:49:08Z,2023-08-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-e358-0bab18b9dfce,SNOMED-CT,51116004,Passive immunization (procedure),1108.27,,
+2023-08-26T19:49:08Z,2023-08-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-e358-0bab18b9dfce,SNOMED-CT,5880005,Physical examination procedure (procedure),431.40,,
+2023-08-26T19:49:08Z,2023-08-26T20:04:08Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-e358-0bab18b9dfce,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2026-03-21T19:49:08Z,2026-03-21T20:40:52Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-a4fc-f654b38848dd,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2026-03-21T20:40:52Z,2026-03-21T20:59:50Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-a4fc-f654b38848dd,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2026-03-21T20:59:50Z,2026-03-21T21:11:40Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-a4fc-f654b38848dd,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2026-03-21T21:11:40Z,2026-03-21T21:33:24Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-a4fc-f654b38848dd,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2026-03-21T21:33:24Z,2026-03-21T21:44:38Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-a4fc-f654b38848dd,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2026-03-21T21:44:38Z,2026-03-21T22:05:51Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-a4fc-f654b38848dd,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2026-03-21T22:05:51Z,2026-03-21T22:10:51Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-a4fc-f654b38848dd,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,66383009,Gingivitis (disorder)
+2026-04-04T19:49:08Z,2026-04-04T20:28:17Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-600e-12665e1019b6,CDT,D0171,reevaluation  postoperative office visit,17.22,,
+2026-08-17T19:49:08Z,2026-08-17T20:36:17Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-f69b-eb84aa557ea6,SNOMED-CT,268533009,Sterilization education (procedure),431.40,,
+2026-08-31T20:36:17Z,2026-08-31T23:08:17Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-7ac3-bfe0cead956e,SNOMED-CT,287664005,Ligation of bilateral fallopian tubes (procedure),7068.60,183996000,Sterilization requested (situation)
+2026-08-31T23:08:17Z,2026-09-01T05:03:17Z,f5f777c5-7076-c873-3c2d-055e42a6e16e,f5f777c5-7076-c873-7ac3-bfe0cead956e,SNOMED-CT,133899007,Postoperative care (regime/therapy),431.40,267020005,History of tubal ligation (situation)
+2018-02-14T22:37:30Z,2018-02-14T23:17:16Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-56d9-5599ffe4b2e3,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2018-02-14T23:17:16Z,2018-02-14T23:46:57Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-56d9-5599ffe4b2e3,SNOMED-CT,866148006,Screening for domestic abuse (procedure),431.40,,
+2018-02-14T23:46:57Z,2018-02-14T23:59:58Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-56d9-5599ffe4b2e3,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2018-02-14T23:59:58Z,2018-02-15T00:23:07Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-56d9-5599ffe4b2e3,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2018-02-15T00:23:07Z,2018-02-15T00:34:44Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-56d9-5599ffe4b2e3,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2018-02-15T00:34:44Z,2018-02-15T01:03:01Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-56d9-5599ffe4b2e3,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2018-10-08T23:03:00Z,2018-10-08T23:33:00Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-d8b2-1718a05ecd13,SNOMED-CT,168594001,Plain X-ray of clavicle (procedure),431.40,,
+2018-10-08T23:03:00Z,2018-10-09T00:25:00Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-d8b2-1718a05ecd13,SNOMED-CT,305428000,Admission to orthopedic department (procedure),431.40,58150001,Fracture of clavicle (disorder)
+2019-02-20T22:37:30Z,2019-02-20T22:52:30Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-50e0-4b92f6c33885,SNOMED-CT,430193006,Medication reconciliation (procedure),215.70,,
+2019-02-20T22:37:30Z,2019-02-20T23:20:02Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-50e0-4b92f6c33885,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2019-02-20T23:20:02Z,2019-02-20T23:43:59Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-50e0-4b92f6c33885,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2019-02-20T23:43:59Z,2019-02-21T00:22:11Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-50e0-4b92f6c33885,SNOMED-CT,866148006,Screening for domestic abuse (procedure),431.40,,
+2019-02-21T00:22:11Z,2019-02-21T00:36:06Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-50e0-4b92f6c33885,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2019-02-21T00:36:06Z,2019-02-21T00:58:39Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-50e0-4b92f6c33885,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2019-02-21T00:58:39Z,2019-02-21T01:11:24Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-50e0-4b92f6c33885,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2019-02-21T01:11:24Z,2019-02-21T01:38:13Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-50e0-4b92f6c33885,SNOMED-CT,763302001,Assessment using Alcohol Use Disorders Identification Test - Consumption (procedure),431.40,,
+2020-02-02T00:25:00Z,2020-02-02T00:55:00Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-82b1-9a6bf88f0f2e,SNOMED-CT,713024005,Plain X-ray of wrist region (procedure),431.40,,
+2020-02-02T00:25:00Z,2020-02-02T00:49:09Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-82b1-9a6bf88f0f2e,SNOMED-CT,274474001,Bone immobilization (procedure),431.40,263102004,Fracture subluxation of wrist (disorder)
+2020-02-02T00:49:09Z,2020-02-02T01:04:09Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-82b1-9a6bf88f0f2e,SNOMED-CT,312681000,Bone density scan (procedure),4095.69,263102004,Fracture subluxation of wrist (disorder)
+2020-02-26T22:37:30Z,2020-02-26T22:52:30Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-2bf9-21a3cc916fb0,SNOMED-CT,430193006,Medication reconciliation (procedure),215.70,,
+2020-02-26T22:37:30Z,2020-02-26T23:16:12Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-2bf9-21a3cc916fb0,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2020-02-26T23:16:12Z,2020-02-26T23:31:21Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-2bf9-21a3cc916fb0,SNOMED-CT,762993000,Assessment using Morse Fall Scale (procedure),431.40,,
+2020-02-26T23:31:21Z,2020-02-26T23:42:41Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-2bf9-21a3cc916fb0,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2020-02-26T23:42:41Z,2020-02-27T00:06:28Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-2bf9-21a3cc916fb0,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2020-02-27T00:06:28Z,2020-02-27T00:17:09Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-2bf9-21a3cc916fb0,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2020-02-27T00:17:09Z,2020-02-27T00:44:46Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-2bf9-21a3cc916fb0,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2020-03-04T22:37:30Z,2020-03-04T23:12:31Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-dcfa-c70ca2913806,SNOMED-CT,183519002,Referral to cardiology service (procedure),431.40,414545008,Ischemic heart disease (disorder)
+2020-03-06T22:12:31Z,2020-03-06T23:01:44Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-fa8f-e03c5a55bb45,SNOMED-CT,698314001,Consultation for treatment (procedure),64.71,414545008,Ischemic heart disease (disorder)
+2020-03-06T23:01:44Z,2020-03-07T00:08:01Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-fa8f-e03c5a55bb45,SNOMED-CT,33367005,Angiography of coronary artery (procedure),431.40,414545008,Ischemic heart disease (disorder)
+2020-03-07T00:08:01Z,2020-03-07T02:25:01Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-fa8f-e03c5a55bb45,SNOMED-CT,736169004,Post anesthesia care management (procedure),431.40,274531002,Abnormal findings diagnostic imaging heart+coronary circulat (finding)
+2020-03-07T02:25:01Z,2020-03-07T02:37:27Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-fa8f-e03c5a55bb45,SNOMED-CT,306185001,Referral to cardiac surgery service (procedure),431.40,274531002,Abnormal findings diagnostic imaging heart+coronary circulat (finding)
+2020-03-12T19:37:27Z,2020-03-12T20:43:19Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-c309-f592aed3ba1d,SNOMED-CT,110467000,Pre-surgery testing (procedure),431.40,,
+2020-03-12T20:43:19Z,2020-03-12T20:58:19Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-c309-f592aed3ba1d,SNOMED-CT,44608003,Blood group typing (procedure),1141.64,,
+2020-03-12T20:43:19Z,2020-03-12T20:49:30Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-c309-f592aed3ba1d,SNOMED-CT,29303009,Electrocardiographic procedure (procedure),431.40,,
+2020-03-12T20:49:30Z,2020-03-12T21:19:30Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-c309-f592aed3ba1d,SNOMED-CT,399208008,Plain X-ray of chest (procedure),3283.20,,
+2020-03-12T20:49:30Z,2020-03-12T21:19:30Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-c309-f592aed3ba1d,SNOMED-CT,40701008,Echocardiography (procedure),682.39,,
+2020-03-12T20:49:30Z,2020-03-12T21:04:30Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-c309-f592aed3ba1d,SNOMED-CT,709138001,Notification of treatment plan (procedure),431.40,,
+2020-03-12T20:49:30Z,2020-03-12T21:04:30Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-c309-f592aed3ba1d,SNOMED-CT,410538000,Scheduling (procedure),431.40,274531002,Abnormal findings diagnostic imaging heart+coronary circulat (finding)
+2020-03-18T14:49:30Z,2020-03-18T14:58:24Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f15f-229e0af0f2f5,SNOMED-CT,392247006,Insertion of catheter into artery (procedure),431.40,,
+2020-03-18T14:58:24Z,2020-03-18T16:13:54Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f15f-229e0af0f2f5,SNOMED-CT,410770002,Administration of anesthesia for procedure (procedure),431.40,,
+2020-03-18T16:13:54Z,2020-03-18T16:28:54Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f15f-229e0af0f2f5,SNOMED-CT,52765003,Intubation (procedure),427.51,,
+2020-03-18T16:13:54Z,2020-03-18T16:23:11Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f15f-229e0af0f2f5,SNOMED-CT,65677008,Pulmonary catheterization with Swan-Ganz catheter (procedure),431.40,,
+2020-03-18T16:23:11Z,2020-03-18T16:30:30Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f15f-229e0af0f2f5,SNOMED-CT,223495004,Preparation of patient for procedure (regime/therapy),431.40,,
+2020-03-18T16:30:30Z,2020-03-18T16:36:30Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f15f-229e0af0f2f5,SNOMED-CT,359672006,Median sternotomy (procedure),431.40,,
+2020-03-18T16:36:30Z,2020-03-18T20:28:06Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f15f-229e0af0f2f5,SNOMED-CT,418824004,Off-pump coronary artery bypass (procedure),431.40,414545008,Ischemic heart disease (disorder)
+2020-03-18T20:28:06Z,2020-03-18T20:37:22Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f15f-229e0af0f2f5,SNOMED-CT,23745001,Documentation procedure (procedure),431.40,,
+2020-03-18T20:37:22Z,2020-03-18T21:09:43Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,271280005,Removal of endotracheal tube (procedure),206.20,,
+2020-03-18T21:09:43Z,2020-03-18T21:51:04Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,29303009,Electrocardiographic procedure (procedure),2458.98,,
+2020-03-18T21:51:04Z,2020-03-18T22:21:04Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,399208008,Plain X-ray of chest (procedure),4719.60,,
+2020-03-19T21:51:04Z,2020-03-19T22:33:55Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,29303009,Electrocardiographic procedure (procedure),2458.98,,
+2020-03-19T22:33:55Z,2020-03-19T23:03:55Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,399208008,Plain X-ray of chest (procedure),6066.21,,
+2020-03-20T22:33:55Z,2020-03-20T23:14:12Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,29303009,Electrocardiographic procedure (procedure),431.40,,
+2020-03-20T23:14:12Z,2020-03-20T23:44:12Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,399208008,Plain X-ray of chest (procedure),10281.44,,
+2020-03-21T23:14:12Z,2020-03-21T23:57:50Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,29303009,Electrocardiographic procedure (procedure),431.40,,
+2020-03-21T23:57:50Z,2020-03-22T00:27:50Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,399208008,Plain X-ray of chest (procedure),7443.49,,
+2020-03-22T23:57:50Z,2020-03-23T00:44:08Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,29303009,Electrocardiographic procedure (procedure),2458.98,,
+2020-03-23T00:44:08Z,2020-03-23T01:14:08Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,399208008,Plain X-ray of chest (procedure),6080.17,,
+2020-03-24T00:44:08Z,2020-03-24T01:26:53Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,29303009,Electrocardiographic procedure (procedure),2192.17,,
+2020-03-24T01:26:53Z,2020-03-24T01:56:53Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,399208008,Plain X-ray of chest (procedure),11549.75,,
+2020-03-24T01:26:53Z,2020-03-24T01:41:53Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,71493000,Transfusion of packed red blood cells (procedure),431.40,,
+2020-03-25T01:26:53Z,2020-03-25T02:10:20Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,29303009,Electrocardiographic procedure (procedure),1416.62,,
+2020-03-25T02:10:20Z,2020-03-25T02:40:20Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,399208008,Plain X-ray of chest (procedure),11946.04,,
+2020-03-26T02:10:20Z,2020-03-26T02:50:23Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,29303009,Electrocardiographic procedure (procedure),2458.98,,
+2020-03-26T02:50:23Z,2020-03-26T03:20:23Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,399208008,Plain X-ray of chest (procedure),4013.17,,
+2020-03-27T02:50:23Z,2020-03-27T03:35:26Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,29303009,Electrocardiographic procedure (procedure),784.72,,
+2020-03-27T03:35:26Z,2020-03-27T04:05:26Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,399208008,Plain X-ray of chest (procedure),3283.20,,
+2020-03-28T03:35:26Z,2020-03-28T04:19:23Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,29303009,Electrocardiographic procedure (procedure),431.40,,
+2020-03-28T04:19:23Z,2020-03-28T04:49:23Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,399208008,Plain X-ray of chest (procedure),6996.21,,
+2020-03-29T04:19:23Z,2020-03-29T04:34:23Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-f47d-50cdcad78cd2,SNOMED-CT,306706006,Discharge to ward (procedure),431.40,,
+2020-03-29T04:19:23Z,2020-03-29T05:12:33Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-7ae3-2f1cecf8bb24,SNOMED-CT,243063003,Postoperative procedure education (procedure),431.40,399261000,History of coronary artery bypass grafting (situation)
+2020-03-29T05:12:33Z,2020-03-29T05:18:05Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-7ae3-2f1cecf8bb24,SNOMED-CT,302761001,Walking exercise test (procedure),431.40,399261000,History of coronary artery bypass grafting (situation)
+2020-03-29T05:18:05Z,2020-03-29T05:31:29Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-7ae3-2f1cecf8bb24,SNOMED-CT,252482003,Stair-climbing test (procedure),431.40,399261000,History of coronary artery bypass grafting (situation)
+2020-03-29T05:31:29Z,2020-03-29T05:55:08Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-7ae3-2f1cecf8bb24,SNOMED-CT,308283009,Discharge from hospital (procedure),431.40,399261000,History of coronary artery bypass grafting (situation)
+2021-03-03T22:37:30Z,2021-03-03T22:52:30Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-02cf-c6781de845ad,SNOMED-CT,430193006,Medication reconciliation (procedure),215.70,,
+2021-03-03T22:37:30Z,2021-03-03T23:19:02Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-02cf-c6781de845ad,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2021-03-03T23:19:02Z,2021-03-03T23:30:45Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-02cf-c6781de845ad,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2021-03-03T23:30:45Z,2021-03-03T23:55:14Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-02cf-c6781de845ad,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2021-03-03T23:55:14Z,2021-03-04T00:05:42Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-02cf-c6781de845ad,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2021-03-04T00:05:42Z,2021-03-04T00:27:21Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-02cf-c6781de845ad,SNOMED-CT,763302001,Assessment using Alcohol Use Disorders Identification Test - Consumption (procedure),431.40,,
+2022-03-09T22:37:30Z,2022-03-09T22:52:30Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-8407-bc9accbfcc7c,SNOMED-CT,430193006,Medication reconciliation (procedure),292.99,,
+2022-03-09T22:37:30Z,2022-03-09T23:20:08Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-8407-bc9accbfcc7c,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2022-03-09T23:20:08Z,2022-03-09T23:37:26Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-8407-bc9accbfcc7c,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2022-03-09T23:37:26Z,2022-03-10T00:12:49Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-8407-bc9accbfcc7c,SNOMED-CT,866148006,Screening for domestic abuse (procedure),431.40,,
+2022-03-10T00:12:49Z,2022-03-10T00:22:49Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-8407-bc9accbfcc7c,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2022-03-10T00:22:49Z,2022-03-10T00:45:40Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-8407-bc9accbfcc7c,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2022-03-10T00:45:40Z,2022-03-10T00:56:27Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-8407-bc9accbfcc7c,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2022-03-10T00:56:27Z,2022-03-10T01:19:25Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-8407-bc9accbfcc7c,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2022-03-10T01:19:25Z,2022-03-10T01:31:46Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-8407-bc9accbfcc7c,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,66383009,Gingivitis (disorder)
+2022-03-23T22:37:30Z,2022-03-23T23:19:54Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-2906-885559408542,CDT,D0120,periodic oral evaluation  established patient,3.18,,
+2022-03-23T23:19:54Z,2022-03-23T23:49:34Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-2906-885559408542,CDT,D1110,prophylaxis  adult,59.83,,
+2023-03-15T22:37:30Z,2023-03-15T23:25:23Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-08bc-701bb6161e5c,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2023-03-15T23:25:23Z,2023-03-15T23:43:36Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-08bc-701bb6161e5c,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2023-03-15T23:43:36Z,2023-03-16T00:08:42Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-08bc-701bb6161e5c,SNOMED-CT,866148006,Screening for domestic abuse (procedure),431.40,,
+2023-03-16T00:08:42Z,2023-03-16T00:20:55Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-08bc-701bb6161e5c,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2023-03-16T00:20:55Z,2023-03-16T00:49:37Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-08bc-701bb6161e5c,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2023-03-16T00:49:37Z,2023-03-16T01:04:36Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-08bc-701bb6161e5c,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2023-03-16T01:04:36Z,2023-03-16T01:32:49Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-08bc-701bb6161e5c,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2023-03-16T01:32:49Z,2023-03-16T01:37:49Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-08bc-701bb6161e5c,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2023-03-29T22:37:30Z,2023-03-29T23:03:00Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-e66f-bb2bbbb6d872,CDT,D0190,screening of a patient,17.45,,
+2024-03-20T22:37:30Z,2024-03-20T23:19:57Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-ed7b-31a2e0147e77,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2024-03-20T23:19:57Z,2024-03-20T23:45:59Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-ed7b-31a2e0147e77,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2024-03-20T23:45:59Z,2024-03-21T00:26:40Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-ed7b-31a2e0147e77,SNOMED-CT,866148006,Screening for domestic abuse (procedure),431.40,,
+2024-03-21T00:26:40Z,2024-03-21T00:40:57Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-ed7b-31a2e0147e77,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2024-03-21T00:40:57Z,2024-03-21T01:10:32Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-ed7b-31a2e0147e77,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2024-03-21T01:10:32Z,2024-03-21T01:22:19Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-ed7b-31a2e0147e77,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2024-03-21T01:22:19Z,2024-03-21T01:49:10Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-ed7b-31a2e0147e77,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2025-03-26T22:37:30Z,2025-03-26T23:24:08Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-29a1-6c6dbe045f71,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2025-03-26T23:24:08Z,2025-03-26T23:37:08Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-29a1-6c6dbe045f71,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2025-03-26T23:37:08Z,2025-03-26T23:58:55Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-29a1-6c6dbe045f71,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2025-03-26T23:58:55Z,2025-03-27T00:10:26Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-29a1-6c6dbe045f71,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2025-03-27T00:10:26Z,2025-03-27T00:34:35Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-29a1-6c6dbe045f71,SNOMED-CT,763302001,Assessment using Alcohol Use Disorders Identification Test - Consumption (procedure),431.40,,
+2025-03-27T00:34:35Z,2025-03-27T00:43:04Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-29a1-6c6dbe045f71,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,66383009,Gingivitis (disorder)
+2025-04-09T22:37:30Z,2025-04-09T23:04:47Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-76c0-0e918fdee79b,CDT,D7210,extraction erupted tooth requiring removal of bone and/or sectioning of tooth and including elevation of mucoperiosteal flap if indicated,9.86,,
+2025-04-09T23:04:47Z,2025-04-09T23:30:21Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-76c0-0e918fdee79b,CDT,D7140,extraction erupted tooth or exposed root elevation and/or forceps removal,84.02,,
+2026-04-01T22:37:30Z,2026-04-01T23:20:47Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-85ef-46f1afe89b50,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2026-04-01T23:20:47Z,2026-04-01T23:50:28Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-85ef-46f1afe89b50,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2026-04-01T23:50:28Z,2026-04-02T00:01:17Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-85ef-46f1afe89b50,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2026-04-02T00:01:17Z,2026-04-02T00:23:13Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-85ef-46f1afe89b50,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2026-04-02T00:23:13Z,2026-04-02T00:35:05Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-85ef-46f1afe89b50,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2026-04-02T00:35:05Z,2026-04-02T01:04:00Z,5ce6278b-e984-d727-6479-c3d920b7c510,5ce6278b-e984-d727-85ef-46f1afe89b50,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2016-12-31T03:23:17Z,2016-12-31T03:49:57Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-0b44-0f3d8d87bf35,SNOMED-CT,180256009,Subcutaneous immunotherapy (procedure),5121.09,,
+2017-01-25T03:49:57Z,2017-01-25T04:48:23Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-0220-e09aab691cfb,SNOMED-CT,180256009,Subcutaneous immunotherapy (procedure),6771.38,,
+2017-02-19T04:48:23Z,2017-02-19T05:48:07Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-bc8a-3d9ba4d79a53,SNOMED-CT,180256009,Subcutaneous immunotherapy (procedure),5121.09,,
+2017-03-16T05:48:07Z,2017-03-16T06:20:28Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-3804-f05cdff4b8ef,SNOMED-CT,180256009,Subcutaneous immunotherapy (procedure),5353.84,,
+2017-03-28T10:48:03Z,2017-03-28T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-c35b-ce6a68008bf0,SNOMED-CT,430193006,Medication reconciliation (procedure),862.80,,
+2017-03-28T10:48:03Z,2017-03-28T11:00:42Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-c35b-ce6a68008bf0,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2017-03-28T11:00:42Z,2017-03-28T11:23:06Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-c35b-ce6a68008bf0,SNOMED-CT,715252007,Depression screening using Patient Health Questionnaire Nine Item score (procedure),25.88,,
+2017-04-10T06:20:28Z,2017-04-10T07:14:00Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-0700-1bf0d24d1699,SNOMED-CT,180256009,Subcutaneous immunotherapy (procedure),14089.60,,
+2017-05-02T10:48:03Z,2017-05-02T11:09:16Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-3d1c-2c4121ef7b88,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2017-05-02T11:09:16Z,2017-05-02T11:22:53Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-3d1c-2c4121ef7b88,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2017-05-02T11:22:53Z,2017-05-02T11:51:51Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-3d1c-2c4121ef7b88,SNOMED-CT,715252007,Depression screening using Patient Health Questionnaire Nine Item score (procedure),34.51,,
+2017-05-02T11:51:51Z,2017-05-02T12:03:59Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-3d1c-2c4121ef7b88,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2017-05-02T12:03:59Z,2017-05-02T12:23:47Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-3d1c-2c4121ef7b88,SNOMED-CT,868187001,Assessment using Car  Relax  Alone  Forget  Friends  Trouble Screening Test (procedure),431.40,,
+2017-05-02T12:23:47Z,2017-05-02T12:33:51Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-3d1c-2c4121ef7b88,SNOMED-CT,370995009,Health risks education (procedure),431.40,160968000,Risk activity involvement (finding)
+2017-05-02T12:33:51Z,2017-05-02T12:42:45Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-3d1c-2c4121ef7b88,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,66383009,Gingivitis (disorder)
+2017-05-16T10:48:03Z,2017-05-16T11:47:29Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-7d28-fac236b7481b,SNOMED-CT,180256009,Subcutaneous immunotherapy (procedure),5121.09,,
+2017-05-23T10:48:03Z,2017-05-23T11:11:51Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-6520-a74ab012d6ee,CDT,D1206,topical application of fluoride varnish,18.31,,
+2017-06-10T11:47:29Z,2017-06-10T12:23:15Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-87cc-7836b4a6556a,SNOMED-CT,180256009,Subcutaneous immunotherapy (procedure),17903.73,,
+2017-07-06T12:23:15Z,2017-07-06T13:21:55Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-cef8-d53c3ace4e1e,SNOMED-CT,180256009,Subcutaneous immunotherapy (procedure),5121.09,,
+2017-07-30T13:21:55Z,2017-07-30T14:06:28Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-02ea-ff2179ff7175,SNOMED-CT,180256009,Subcutaneous immunotherapy (procedure),9432.32,,
+2017-08-22T14:06:28Z,2017-08-22T14:46:48Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-ee25-ab546fc5345c,SNOMED-CT,180256009,Subcutaneous immunotherapy (procedure),5121.09,,
+2017-09-15T14:46:48Z,2017-09-15T15:12:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-5e62-8807a339d56e,SNOMED-CT,180256009,Subcutaneous immunotherapy (procedure),20223.38,,
+2017-10-11T15:12:03Z,2017-10-11T15:41:54Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-39ed-4e6001d8b211,SNOMED-CT,180256009,Subcutaneous immunotherapy (procedure),7508.93,,
+2017-11-06T15:41:54Z,2017-11-06T16:14:49Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-a91b-261419cdc1fd,SNOMED-CT,180256009,Subcutaneous immunotherapy (procedure),5121.09,,
+2017-11-27T16:14:49Z,2017-11-27T17:10:55Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-c380-79f0846ab7b6,SNOMED-CT,180256009,Subcutaneous immunotherapy (procedure),5121.09,,
+2017-12-20T17:10:55Z,2017-12-20T18:09:14Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-c9fb-cb8ad59e5b27,SNOMED-CT,180256009,Subcutaneous immunotherapy (procedure),8203.81,,
+2018-01-16T18:09:14Z,2018-01-16T18:41:58Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-11f8-666664a44afd,SNOMED-CT,180256009,Subcutaneous immunotherapy (procedure),20484.38,,
+2018-02-09T18:41:58Z,2018-02-09T19:32:53Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-fd9a-b5e4268bb519,SNOMED-CT,180256009,Subcutaneous immunotherapy (procedure),8229.86,,
+2018-03-02T19:32:53Z,2018-03-02T20:08:56Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-6fe2-fc73999f6899,SNOMED-CT,180256009,Subcutaneous immunotherapy (procedure),6387.14,,
+2018-03-26T20:08:56Z,2018-03-26T20:45:08Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-2dba-52726a913af9,SNOMED-CT,395142003,Allergy screening test (procedure),431.40,,
+2018-04-03T10:48:03Z,2018-04-03T11:00:58Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-6b4e-8c02a424d780,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2018-04-03T11:00:58Z,2018-04-03T11:28:32Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-6b4e-8c02a424d780,SNOMED-CT,715252007,Depression screening using Patient Health Questionnaire Nine Item score (procedure),27.74,,
+2018-04-03T11:28:32Z,2018-04-03T11:42:20Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-6b4e-8c02a424d780,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2018-04-03T11:42:20Z,2018-04-03T11:54:42Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-6b4e-8c02a424d780,SNOMED-CT,868187001,Assessment using Car  Relax  Alone  Forget  Friends  Trouble Screening Test (procedure),431.40,,
+2018-04-03T11:54:42Z,2018-04-03T12:12:51Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-6b4e-8c02a424d780,SNOMED-CT,370995009,Health risks education (procedure),431.40,160968000,Risk activity involvement (finding)
+2019-04-09T10:48:03Z,2019-04-09T11:34:32Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-7df8-77b09b826cd2,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2019-04-09T11:34:32Z,2019-04-09T12:10:33Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-7df8-77b09b826cd2,SNOMED-CT,866148006,Screening for domestic abuse (procedure),431.40,,
+2019-04-09T12:10:33Z,2019-04-09T12:23:59Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-7df8-77b09b826cd2,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2019-04-09T12:23:59Z,2019-04-09T12:46:06Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-7df8-77b09b826cd2,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2020-04-14T10:48:03Z,2020-04-14T11:39:11Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-980b-292d07309a98,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2020-04-14T11:39:11Z,2020-04-14T11:59:39Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-980b-292d07309a98,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2020-04-14T11:59:39Z,2020-04-14T12:28:05Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-980b-292d07309a98,SNOMED-CT,866148006,Screening for domestic abuse (procedure),431.40,,
+2020-04-14T12:28:05Z,2020-04-14T12:38:25Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-980b-292d07309a98,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2020-04-14T12:38:25Z,2020-04-14T13:07:07Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-980b-292d07309a98,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2020-04-14T13:07:07Z,2020-04-14T13:18:44Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-980b-292d07309a98,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2020-04-14T13:18:44Z,2020-04-14T13:39:13Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-980b-292d07309a98,SNOMED-CT,763302001,Assessment using Alcohol Use Disorders Identification Test - Consumption (procedure),431.40,,
+2020-04-14T13:39:13Z,2020-04-14T13:56:50Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-980b-292d07309a98,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2020-04-28T10:48:03Z,2020-04-28T11:05:44Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-647a-ec83581e2712,CDT,D1206,topical application of fluoride varnish,39.92,,
+2020-08-23T10:48:03Z,2020-08-23T10:58:44Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-4586-749515b9d327,SNOMED-CT,84100007,History taking (procedure),431.40,,
+2020-08-23T10:58:44Z,2020-08-23T11:10:35Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-4586-749515b9d327,SNOMED-CT,223470000,Discussion about signs and symptoms (procedure),431.40,,
+2020-08-23T11:10:35Z,2020-08-23T11:25:35Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-4586-749515b9d327,SNOMED-CT,67879005,History and physical examination  limited (procedure),431.40,,
+2020-08-23T11:25:35Z,2020-08-23T11:40:35Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-4586-749515b9d327,SNOMED-CT,386053000,Evaluation procedure (procedure),431.40,,
+2020-08-23T11:40:35Z,2020-08-23T11:50:35Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-4586-749515b9d327,SNOMED-CT,440546007,Discussion about pregnancy (procedure),431.40,,
+2020-08-23T11:50:35Z,2020-08-23T12:00:35Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-4586-749515b9d327,SNOMED-CT,57617002,Urine specimen collection (procedure),431.40,,
+2020-08-23T12:00:35Z,2020-08-23T12:10:35Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-4586-749515b9d327,SNOMED-CT,441550005,Urinalysis with reflex to microscopy and culture (procedure),431.40,,
+2020-08-23T12:10:35Z,2020-08-23T12:20:35Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-4586-749515b9d327,SNOMED-CT,281789004,Antibiotic therapy (procedure),431.40,,
+2020-12-21T19:20:35Z,2020-12-21T20:17:19Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-e2d7-b4d17bb6007a,SNOMED-CT,448337001,Telemedicine consultation with patient (procedure),68.16,,
+2020-12-21T20:17:19Z,2020-12-21T20:26:06Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-e2d7-b4d17bb6007a,SNOMED-CT,84100007,History taking (procedure),431.40,,
+2020-12-21T20:26:06Z,2020-12-21T20:32:38Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-e2d7-b4d17bb6007a,SNOMED-CT,223470000,Discussion about signs and symptoms (procedure),431.40,,
+2020-12-21T20:32:38Z,2020-12-21T21:00:34Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-e2d7-b4d17bb6007a,SNOMED-CT,386053000,Evaluation procedure (procedure),431.40,,
+2020-12-21T21:00:34Z,2020-12-21T21:10:34Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-e2d7-b4d17bb6007a,SNOMED-CT,281789004,Antibiotic therapy (procedure),431.40,,
+2020-12-21T21:10:34Z,2020-12-21T21:25:34Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-e2d7-b4d17bb6007a,SNOMED-CT,266753000,Referral for laboratory tests (procedure),431.40,,
+2020-12-22T10:25:34Z,2020-12-22T10:35:34Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-926a-a25596893079,SNOMED-CT,57617002,Urine specimen collection (procedure),431.40,,
+2020-12-22T10:35:34Z,2020-12-22T10:45:34Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-926a-a25596893079,SNOMED-CT,441550005,Urinalysis with reflex to microscopy and culture (procedure),431.40,,
+2020-12-23T17:45:34Z,2020-12-23T17:50:34Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-8a03-172c4443a801,SNOMED-CT,165355002,Patient informed - test result (situation),431.40,,
+2020-12-23T17:50:34Z,2020-12-23T17:55:34Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-8a03-172c4443a801,SNOMED-CT,410299006,Lab findings education  guidance  and counseling (procedure),431.40,,
+2020-12-23T17:55:34Z,2020-12-23T18:00:34Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-8a03-172c4443a801,SNOMED-CT,223484005,Discussion about treatment (procedure),60.39,,
+2020-12-23T18:00:34Z,2020-12-23T18:05:34Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-8a03-172c4443a801,SNOMED-CT,225953001,Evaluating response to treatment (procedure),431.40,,
+2023-04-18T10:48:03Z,2023-04-18T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-eea3-fb445bdb8272,SNOMED-CT,430193006,Medication reconciliation (procedure),862.80,,
+2023-04-18T10:48:03Z,2023-04-18T11:22:13Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-eea3-fb445bdb8272,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2023-04-18T11:22:13Z,2023-04-18T12:06:50Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-eea3-fb445bdb8272,SNOMED-CT,866148006,Screening for domestic abuse (procedure),431.40,,
+2023-04-18T12:06:50Z,2023-04-18T12:11:50Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-eea3-fb445bdb8272,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,66383009,Gingivitis (disorder)
+2023-04-25T10:48:03Z,2023-04-25T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-c5b4-aaafdef52014,SNOMED-CT,252160004,Standard pregnancy test (procedure),2261.69,72892002,Normal pregnancy (finding)
+2023-04-25T10:48:03Z,2023-04-25T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-c5b4-aaafdef52014,SNOMED-CT,169230002,Ultrasound scan for fetal viability (procedure),4049.70,72892002,Normal pregnancy (finding)
+2023-05-02T10:48:03Z,2023-05-02T11:30:28Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-3f3e-6ba3f672555d,CDT,D9610,therapeutic parenteral drug single administration,0.19,,
+2023-05-08T10:48:03Z,2023-05-08T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f8be-c481273c2973,SNOMED-CT,10383002,Counseling for termination of pregnancy (procedure),431.40,72892002,Normal pregnancy (finding)
+2023-05-08T10:48:03Z,2023-05-08T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f8be-c481273c2973,SNOMED-CT,714812005,Induced termination of pregnancy (procedure),6904.35,72892002,Normal pregnancy (finding)
+2023-05-27T10:48:03Z,2023-05-27T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-27de-67712a014dbc,SNOMED-CT,386394001,Pregnancy termination care (regime/therapy),862.80,72892002,Normal pregnancy (finding)
+2023-05-27T10:48:03Z,2023-05-27T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-27de-67712a014dbc,SNOMED-CT,5880005,Physical examination procedure (procedure),431.40,72892002,Normal pregnancy (finding)
+2023-05-27T10:48:03Z,2023-05-27T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-27de-67712a014dbc,SNOMED-CT,171207006,Depression screening (procedure),431.40,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,252160004,Standard pregnancy test (procedure),2261.69,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,169230002,Ultrasound scan for fetal viability (procedure),12487.56,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),2261.69,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),2261.69,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,44608003,Blood group typing (procedure),862.80,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,104091002,Hemogram  automated  with red blood cells  white blood cells  hemoglobin  hematocrit  indices  platelet count  and manual white blood cell differential (procedure),971.16,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,47758006,Hepatitis B surface antigen measurement (procedure),1881.22,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,31676001,Human immunodeficiency virus antigen test (procedure),862.80,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,310861008,Chlamydia antigen test (procedure),1618.29,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,165829005,Gonorrhea infection titer test (procedure),3451.20,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,269828009,Syphilis infectious titer test (procedure),862.80,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,117010004,Urine culture (procedure),862.80,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,90226004,Cytopathology procedure  preparation of smear  genital source (procedure),3324.36,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,395123002,Urine screening test for diabetes (procedure),1410.13,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,104375008,Hepatitis C antibody  confirmatory test (procedure),1993.97,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,314098000,Rubella screening test (procedure),431.40,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,104326007,Measurement of Varicella-zoster virus antibody (procedure),862.80,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,28163009,Skin test for tuberculosis  Tine test (procedure),885.42,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,60218003,Urinalysis  protein  qualitative (procedure),431.40,72892002,Normal pregnancy (finding)
+2023-10-24T10:48:03Z,2023-10-24T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-f783-2b895837c801,SNOMED-CT,5880005,Physical examination procedure (procedure),431.40,72892002,Normal pregnancy (finding)
+2023-11-21T10:48:03Z,2023-11-21T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-7224-0ceaf845349f,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),9046.75,72892002,Normal pregnancy (finding)
+2023-11-21T10:48:03Z,2023-11-21T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-7224-0ceaf845349f,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),9046.75,72892002,Normal pregnancy (finding)
+2023-11-21T10:48:03Z,2023-11-21T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-7224-0ceaf845349f,SNOMED-CT,443529005,Detection of chromosomal aneuploidy in prenatal amniotic fluid specimen using fluorescence in situ hybridization screening technique (procedure),2694.92,72892002,Normal pregnancy (finding)
+2023-12-19T10:48:03Z,2023-12-19T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-6b78-4b34a73cad1b,SNOMED-CT,271442007,Fetal anatomy study (procedure),431.40,72892002,Normal pregnancy (finding)
+2023-12-19T10:48:03Z,2023-12-19T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-6b78-4b34a73cad1b,SNOMED-CT,275833003,Alpha-fetoprotein test - antenatal (procedure),2430.68,72892002,Normal pregnancy (finding)
+2023-12-19T10:48:03Z,2023-12-19T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-6b78-4b34a73cad1b,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),2261.69,72892002,Normal pregnancy (finding)
+2023-12-19T10:48:03Z,2023-12-19T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-6b78-4b34a73cad1b,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),2261.69,72892002,Normal pregnancy (finding)
+2024-01-16T10:48:03Z,2024-01-16T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-5f2d-31acd48a5e59,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),2261.69,72892002,Normal pregnancy (finding)
+2024-01-16T10:48:03Z,2024-01-16T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-5f2d-31acd48a5e59,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),3340.35,72892002,Normal pregnancy (finding)
+2024-02-13T10:48:03Z,2024-02-13T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-ae98-87a2923f546f,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),3823.79,72892002,Normal pregnancy (finding)
+2024-02-13T10:48:03Z,2024-02-13T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-ae98-87a2923f546f,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),2261.69,72892002,Normal pregnancy (finding)
+2024-03-12T10:48:03Z,2024-03-12T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-4cf1-54c1f724438f,SNOMED-CT,104091002,Hemogram  automated  with red blood cells  white blood cells  hemoglobin  hematocrit  indices  platelet count  and manual white blood cell differential (procedure),862.80,72892002,Normal pregnancy (finding)
+2024-03-12T10:48:03Z,2024-03-12T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-4cf1-54c1f724438f,SNOMED-CT,399014008,Administration of vaccine product containing only Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae antigens (procedure),1600.64,72892002,Normal pregnancy (finding)
+2024-03-12T10:48:03Z,2024-03-12T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-4cf1-54c1f724438f,SNOMED-CT,268556000,Urine screening for glucose (procedure),3451.20,72892002,Normal pregnancy (finding)
+2024-03-12T10:48:03Z,2024-03-12T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-4cf1-54c1f724438f,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),2261.69,72892002,Normal pregnancy (finding)
+2024-03-12T10:48:03Z,2024-03-12T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-4cf1-54c1f724438f,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),2261.69,72892002,Normal pregnancy (finding)
+2024-04-09T10:48:03Z,2024-04-09T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-74ed-59cc1f2d63f1,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),2261.69,72892002,Normal pregnancy (finding)
+2024-04-09T10:48:03Z,2024-04-09T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-74ed-59cc1f2d63f1,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),2261.69,72892002,Normal pregnancy (finding)
+2024-05-07T10:48:03Z,2024-05-07T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-31d6-e05f4d0f6d51,SNOMED-CT,118001005,Streptococcus pneumoniae group B antigen assay (procedure),862.80,72892002,Normal pregnancy (finding)
+2024-05-07T10:48:03Z,2024-05-07T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-31d6-e05f4d0f6d51,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),9046.75,72892002,Normal pregnancy (finding)
+2024-05-07T10:48:03Z,2024-05-07T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-31d6-e05f4d0f6d51,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),9046.75,72892002,Normal pregnancy (finding)
+2024-05-21T10:48:03Z,2024-05-21T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-1e60-d08a357eb2f9,SNOMED-CT,274804006,Evaluation of uterine fundal height (procedure),9046.75,72892002,Normal pregnancy (finding)
+2024-05-21T10:48:03Z,2024-05-21T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-1e60-d08a357eb2f9,SNOMED-CT,225158009,Auscultation of the fetal heart (procedure),2261.69,72892002,Normal pregnancy (finding)
+2024-05-28T10:48:03Z,2024-05-28T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-b677-bf0c851976c9,SNOMED-CT,18946005,Epidural anesthesia (procedure),888.80,72892002,Normal pregnancy (finding)
+2024-05-28T10:48:03Z,2024-05-28T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-b677-bf0c851976c9,SNOMED-CT,386216000,Human parturition  function (observable entity),431.40,72892002,Normal pregnancy (finding)
+2024-07-09T10:48:03Z,2024-07-09T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-a034-5b79158c0fd6,SNOMED-CT,5880005,Physical examination procedure (procedure),431.40,,
+2024-07-09T10:48:03Z,2024-07-09T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-a034-5b79158c0fd6,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2025-02-25T10:48:03Z,2025-02-25T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-5cb9-7ea949919bb0,SNOMED-CT,252160004,Standard pregnancy test (procedure),8526.68,72892002,Normal pregnancy (finding)
+2025-02-25T10:48:03Z,2025-02-25T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-5cb9-7ea949919bb0,SNOMED-CT,169230002,Ultrasound scan for fetal viability (procedure),4049.70,72892002,Normal pregnancy (finding)
+2025-03-09T10:48:03Z,2025-03-09T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-a68f-eb32b390c262,SNOMED-CT,10383002,Counseling for termination of pregnancy (procedure),431.40,72892002,Normal pregnancy (finding)
+2025-03-09T10:48:03Z,2025-03-09T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-a68f-eb32b390c262,SNOMED-CT,714812005,Induced termination of pregnancy (procedure),8499.08,72892002,Normal pregnancy (finding)
+2025-03-19T10:48:03Z,2025-03-19T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-df22-bc2f0b972795,SNOMED-CT,386394001,Pregnancy termination care (regime/therapy),862.80,72892002,Normal pregnancy (finding)
+2025-03-19T10:48:03Z,2025-03-19T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-df22-bc2f0b972795,SNOMED-CT,5880005,Physical examination procedure (procedure),431.40,72892002,Normal pregnancy (finding)
+2025-03-19T10:48:03Z,2025-03-19T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-df22-bc2f0b972795,SNOMED-CT,171207006,Depression screening (procedure),431.40,72892002,Normal pregnancy (finding)
+2026-03-03T10:48:03Z,2026-03-03T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-549f-c91a243fccb6,SNOMED-CT,252160004,Standard pregnancy test (procedure),2261.69,72892002,Normal pregnancy (finding)
+2026-03-03T10:48:03Z,2026-03-03T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-549f-c91a243fccb6,SNOMED-CT,169230002,Ultrasound scan for fetal viability (procedure),4049.70,72892002,Normal pregnancy (finding)
+2026-03-18T10:48:03Z,2026-03-18T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-ad91-55b8bc1b10ad,SNOMED-CT,5880005,Physical examination procedure (procedure),431.40,72892002,Normal pregnancy (finding)
+2026-03-18T10:48:03Z,2026-03-18T11:03:03Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-ad91-55b8bc1b10ad,SNOMED-CT,171207006,Depression screening (procedure),431.40,156073000,Complete miscarriage (disorder)
+2026-04-21T10:48:03Z,2026-04-21T11:43:42Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-8af7-396c980d4b0e,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2026-04-21T11:43:42Z,2026-04-21T11:55:55Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-8af7-396c980d4b0e,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2026-04-21T11:55:55Z,2026-04-21T12:20:45Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-8af7-396c980d4b0e,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2026-04-21T12:20:45Z,2026-04-21T12:30:57Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-8af7-396c980d4b0e,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2026-04-21T12:30:57Z,2026-04-21T12:59:28Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-8af7-396c980d4b0e,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2026-07-10T01:48:03Z,2026-07-10T02:44:24Z,424580bb-43a4-65a3-78f7-82070d5074eb,424580bb-43a4-65a3-4848-e32e07330d3e,SNOMED-CT,65200003,Insertion of intrauterine contraceptive device (procedure),3910.33,,
+2017-03-05T14:49:37Z,2017-03-05T15:04:37Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-90f0-e649e048a543,SNOMED-CT,430193006,Medication reconciliation (procedure),281.52,,
+2017-03-05T14:49:37Z,2017-03-05T15:27:09Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-90f0-e649e048a543,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2017-03-05T15:27:09Z,2017-03-05T15:38:03Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-90f0-e649e048a543,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2017-03-05T15:38:03Z,2017-03-05T16:07:58Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-90f0-e649e048a543,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2017-03-05T16:07:58Z,2017-03-05T16:22:21Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-90f0-e649e048a543,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2017-03-05T16:22:21Z,2017-03-05T16:45:40Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-90f0-e649e048a543,SNOMED-CT,763302001,Assessment using Alcohol Use Disorders Identification Test - Consumption (procedure),431.40,,
+2018-03-11T14:49:37Z,2018-03-11T15:34:24Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-7ec0-ee8beba41343,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2018-03-11T15:34:24Z,2018-03-11T15:46:32Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-7ec0-ee8beba41343,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2018-03-11T15:46:32Z,2018-03-11T16:16:08Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-7ec0-ee8beba41343,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2018-03-11T16:16:08Z,2018-03-11T16:30:32Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-7ec0-ee8beba41343,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2018-03-11T16:30:32Z,2018-03-11T16:51:43Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-7ec0-ee8beba41343,SNOMED-CT,763302001,Assessment using Alcohol Use Disorders Identification Test - Consumption (procedure),431.40,,
+2019-03-17T14:49:37Z,2019-03-17T15:28:50Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-4ab6-fdb2c0a3e757,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2019-03-17T15:28:50Z,2019-03-17T15:41:59Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-4ab6-fdb2c0a3e757,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2019-03-17T15:41:59Z,2019-03-17T16:09:08Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-4ab6-fdb2c0a3e757,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2019-03-17T16:09:08Z,2019-03-17T16:24:05Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-4ab6-fdb2c0a3e757,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2019-03-17T16:24:05Z,2019-03-17T16:49:21Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-4ab6-fdb2c0a3e757,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2019-03-17T16:49:21Z,2019-03-17T16:54:21Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-4ab6-fdb2c0a3e757,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2019-03-31T14:49:37Z,2019-03-31T15:23:12Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-16a6-bdd5a68a5e2b,CDT,D4341,periodontal scaling and root planing  four or more teeth per quadrant,51.59,,
+2020-03-22T14:49:37Z,2020-03-22T15:04:37Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-48dd-cbc3056192fd,SNOMED-CT,430193006,Medication reconciliation (procedure),862.80,,
+2020-03-22T14:49:37Z,2020-03-22T15:24:30Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-48dd-cbc3056192fd,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2020-03-22T15:24:30Z,2020-03-22T15:42:33Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-48dd-cbc3056192fd,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2020-03-22T15:42:33Z,2020-03-22T15:53:28Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-48dd-cbc3056192fd,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2020-03-22T15:53:28Z,2020-03-22T16:23:20Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-48dd-cbc3056192fd,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2020-03-22T16:23:20Z,2020-03-22T16:28:20Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-48dd-cbc3056192fd,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,66383009,Gingivitis (disorder)
+2020-04-05T14:49:37Z,2020-04-05T15:11:11Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-bca8-f3237b11698c,CDT,D1208,topical application of fluoride  excluding varnish,179.92,,
+2021-03-28T14:49:37Z,2021-03-28T15:04:37Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-d42e-ec8f93073b2b,SNOMED-CT,430193006,Medication reconciliation (procedure),215.70,,
+2021-03-28T14:49:37Z,2021-03-28T15:22:09Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-d42e-ec8f93073b2b,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2021-03-28T15:22:09Z,2021-03-28T15:38:41Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-d42e-ec8f93073b2b,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2021-03-28T15:38:41Z,2021-03-28T15:50:28Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-d42e-ec8f93073b2b,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2021-03-28T15:50:28Z,2021-03-28T16:12:19Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-d42e-ec8f93073b2b,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2021-03-28T16:12:19Z,2021-03-28T16:24:08Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-d42e-ec8f93073b2b,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2021-03-28T16:24:08Z,2021-03-28T16:53:13Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-d42e-ec8f93073b2b,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2022-04-03T14:49:37Z,2022-04-03T15:45:58Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-09b5-f67a6afafe9e,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2022-04-03T15:45:58Z,2022-04-03T16:11:24Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-09b5-f67a6afafe9e,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2022-04-03T16:11:24Z,2022-04-03T16:22:19Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-09b5-f67a6afafe9e,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2022-04-03T16:22:19Z,2022-04-03T16:43:11Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-09b5-f67a6afafe9e,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2022-04-03T16:43:11Z,2022-04-03T16:55:16Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-09b5-f67a6afafe9e,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2022-04-03T16:55:16Z,2022-04-03T17:18:52Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-09b5-f67a6afafe9e,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2022-04-03T17:18:52Z,2022-04-03T17:38:13Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-09b5-f67a6afafe9e,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,66383009,Gingivitis (disorder)
+2022-04-17T14:49:37Z,2022-04-17T15:09:51Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-d917-6ab6750ec368,CDT,D1208,topical application of fluoride  excluding varnish,45.67,,
+2023-04-09T14:49:37Z,2023-04-09T15:04:37Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-9790-17cd86e41cc0,SNOMED-CT,430193006,Medication reconciliation (procedure),822.55,,
+2023-04-09T14:49:37Z,2023-04-09T15:37:04Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-9790-17cd86e41cc0,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2023-04-09T15:37:04Z,2023-04-09T16:09:33Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-9790-17cd86e41cc0,SNOMED-CT,866148006,Screening for domestic abuse (procedure),431.40,,
+2023-04-09T16:09:33Z,2023-04-09T16:22:54Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-9790-17cd86e41cc0,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2023-04-09T16:22:54Z,2023-04-09T16:45:44Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-9790-17cd86e41cc0,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2023-04-09T16:45:44Z,2023-04-09T16:59:50Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-9790-17cd86e41cc0,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2023-04-09T16:59:50Z,2023-04-09T17:28:09Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-9790-17cd86e41cc0,SNOMED-CT,763302001,Assessment using Alcohol Use Disorders Identification Test - Consumption (procedure),431.40,,
+2023-04-09T17:28:09Z,2023-04-09T17:40:08Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-9790-17cd86e41cc0,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2023-04-23T14:49:37Z,2023-04-23T15:12:13Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-f06b-32b90df0e54b,CDT,D0330,panoramic radiographic image,4.17,,
+2024-04-14T14:49:37Z,2024-04-14T15:46:39Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-4824-00152e1a8222,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2024-04-14T15:46:39Z,2024-04-14T16:13:55Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-4824-00152e1a8222,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2024-04-14T16:13:55Z,2024-04-14T16:24:22Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-4824-00152e1a8222,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2024-04-14T16:24:22Z,2024-04-14T16:46:54Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-4824-00152e1a8222,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2024-04-14T16:46:54Z,2024-04-14T17:01:46Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-4824-00152e1a8222,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2024-04-14T17:01:46Z,2024-04-14T17:31:29Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-4824-00152e1a8222,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2025-04-20T14:49:37Z,2025-04-20T15:04:37Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-0de1-f3abd6b8d9ef,SNOMED-CT,430193006,Medication reconciliation (procedure),336.20,,
+2025-04-20T14:49:37Z,2025-04-20T15:22:16Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-0de1-f3abd6b8d9ef,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2025-04-20T15:22:16Z,2025-04-20T15:59:51Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-0de1-f3abd6b8d9ef,SNOMED-CT,866148006,Screening for domestic abuse (procedure),431.40,,
+2025-04-20T15:59:51Z,2025-04-20T16:12:58Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-0de1-f3abd6b8d9ef,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2025-04-20T16:12:58Z,2025-04-20T16:39:40Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-0de1-f3abd6b8d9ef,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2025-04-20T16:39:40Z,2025-04-20T16:52:17Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-0de1-f3abd6b8d9ef,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2025-05-04T14:49:37Z,2025-05-04T15:30:43Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-ffdb-b189cf5bbef8,CDT,D1206,topical application of fluoride varnish,15.85,,
+2026-04-26T14:49:37Z,2026-04-26T15:21:59Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-1f9a-4966ca3d8d08,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2026-04-26T15:21:59Z,2026-04-26T15:44:22Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-1f9a-4966ca3d8d08,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2026-04-26T15:44:22Z,2026-04-26T15:57:08Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-1f9a-4966ca3d8d08,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2026-04-26T15:57:08Z,2026-04-26T16:20:07Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-1f9a-4966ca3d8d08,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2026-04-26T16:20:07Z,2026-04-26T16:44:15Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-1f9a-4966ca3d8d08,SNOMED-CT,715252007,Depression screening using Patient Health Questionnaire Nine Item score (procedure),34.51,,
+2026-05-16T14:49:37Z,2026-05-16T15:09:11Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-764f-b226b55c32d5,SNOMED-CT,390791001,Referral for echocardiography (procedure),431.40,60573004,Aortic valve stenosis (disorder)
+2026-05-16T15:09:11Z,2026-05-16T15:39:11Z,344e88d9-fb41-59d8-46b8-96ffa4cd737f,344e88d9-fb41-59d8-764f-b226b55c32d5,SNOMED-CT,433236007,Transthoracic echocardiography (procedure),431.40,,
+2017-04-12T11:45:31Z,2017-04-12T11:52:14Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-76bc-2868cb8a7d64,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2017-04-19T11:45:31Z,2017-04-19T12:14:15Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-9762-eae011c8a874,CDT,D0120,periodic oral evaluation  established patient,29.42,,
+2017-04-19T12:14:15Z,2017-04-19T12:54:37Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-9762-eae011c8a874,CDT,D3220,therapeutic pulpotomy excluding final restoration  removal of pulp coronal to the dentinocemental junction and application of medicament,37.21,,
+2017-10-11T11:45:31Z,2017-10-11T12:00:31Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-f2dc-19ae1384e0d9,SNOMED-CT,430193006,Medication reconciliation (procedure),427.63,,
+2018-10-10T11:45:31Z,2018-10-10T12:00:31Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-5e38-334b790b3002,SNOMED-CT,430193006,Medication reconciliation (procedure),215.70,,
+2019-10-16T11:45:31Z,2019-10-16T12:00:31Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-7e96-0d9767f7f812,SNOMED-CT,430193006,Medication reconciliation (procedure),257.04,,
+2019-10-16T11:45:31Z,2019-10-16T11:59:45Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-7e96-0d9767f7f812,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2019-10-23T11:45:31Z,2019-10-23T12:15:57Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-0020-84ad1f14ec8f,CDT,D1110,prophylaxis  adult,82.27,,
+2019-10-23T12:15:57Z,2019-10-23T12:44:58Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-0020-84ad1f14ec8f,CDT,D0230,intraoral  periapical each additional radiographic image,0.42,,
+2019-10-23T12:44:58Z,2019-10-23T13:20:50Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-0020-84ad1f14ec8f,CDT,D0120,periodic oral evaluation  established patient,2.13,,
+2019-10-23T13:20:50Z,2019-10-23T13:42:57Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-0020-84ad1f14ec8f,CDT,D0230,intraoral  periapical each additional radiographic image,41.64,,
+2019-10-23T13:42:57Z,2019-10-23T14:10:39Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-0020-84ad1f14ec8f,CDT,D1110,prophylaxis  adult,22.72,,
+2020-10-21T11:45:31Z,2020-10-21T12:00:31Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-89a5-173719c5b5dd,SNOMED-CT,430193006,Medication reconciliation (procedure),215.70,,
+2021-10-27T11:45:31Z,2021-10-27T12:00:31Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-a42c-ec45076b0a96,SNOMED-CT,430193006,Medication reconciliation (procedure),215.70,,
+2023-11-08T11:45:31Z,2023-11-08T12:00:31Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-7503-8dc95570aa4b,SNOMED-CT,430193006,Medication reconciliation (procedure),215.70,,
+2024-03-19T17:45:31Z,2024-03-19T17:57:56Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-6185-45aefcabb791,SNOMED-CT,23426006,Measurement of respiratory function (procedure),561.16,10509002,Acute bronchitis (disorder)
+2024-12-12T09:45:31Z,2024-12-12T10:00:31Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-5ed3-7ddb42ae2a11,SNOMED-CT,117015009,Throat culture (procedure),2837.30,195662009,Acute viral pharyngitis (disorder)
+2026-11-25T11:45:31Z,2026-11-25T12:00:31Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-8e77-4cdc6aad32d0,SNOMED-CT,430193006,Medication reconciliation (procedure),388.43,,
+2026-11-25T11:45:31Z,2026-11-25T11:58:23Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-8e77-4cdc6aad32d0,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2026-11-25T11:58:23Z,2026-11-25T12:27:51Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-8e77-4cdc6aad32d0,SNOMED-CT,715252007,Depression screening using Patient Health Questionnaire Nine Item score (procedure),25.88,,
+2026-11-25T12:27:51Z,2026-11-25T12:40:34Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-8e77-4cdc6aad32d0,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2026-11-25T12:40:34Z,2026-11-25T13:02:46Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-8e77-4cdc6aad32d0,SNOMED-CT,868187001,Assessment using Car  Relax  Alone  Forget  Friends  Trouble Screening Test (procedure),431.40,,
+2026-11-25T13:02:46Z,2026-11-25T13:16:35Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-8e77-4cdc6aad32d0,SNOMED-CT,386516004,Anticipatory guidance (procedure),431.40,,
+2026-11-25T13:16:35Z,2026-11-25T13:22:39Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-8e77-4cdc6aad32d0,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2026-12-09T11:45:31Z,2026-12-09T12:11:31Z,5f173ec4-16c7-1e21-7b52-18366cc984ab,5f173ec4-16c7-1e21-5212-b5c9305bd342,CDT,D7953,bone replacement graft for ridge preservation  per site,1.94,,
+2017-02-06T03:54:30Z,2017-02-06T04:09:30Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-98a7-07763246f422,SNOMED-CT,430193006,Medication reconciliation (procedure),316.28,,
+2017-02-06T03:54:30Z,2017-02-06T04:47:13Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-98a7-07763246f422,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2017-02-06T04:47:13Z,2017-02-06T05:18:54Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-98a7-07763246f422,SNOMED-CT,866148006,Screening for domestic abuse (procedure),431.40,,
+2017-02-06T05:18:54Z,2017-02-06T05:29:21Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-98a7-07763246f422,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2017-02-06T05:29:21Z,2017-02-06T05:56:19Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-98a7-07763246f422,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2019-09-26T01:54:30Z,2019-09-26T02:09:30Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-04d5-7e5cd542dbf6,SNOMED-CT,117015009,Throat culture (procedure),862.80,43878008,Streptococcal sore throat (disorder)
+2020-02-10T03:54:30Z,2020-02-10T04:09:30Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-a887-a718c9b169fb,SNOMED-CT,430193006,Medication reconciliation (procedure),394.27,,
+2020-02-10T03:54:30Z,2020-02-10T04:48:47Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-a887-a718c9b169fb,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2020-02-10T04:48:47Z,2020-02-10T05:03:42Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-a887-a718c9b169fb,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2020-02-10T05:03:42Z,2020-02-10T05:33:31Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-a887-a718c9b169fb,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2020-02-10T05:33:31Z,2020-02-10T05:55:18Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-a887-a718c9b169fb,SNOMED-CT,715252007,Depression screening using Patient Health Questionnaire Nine Item score (procedure),25.88,,
+2021-06-07T03:54:30Z,2021-06-07T04:28:22Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-62a8-0e106762d6a3,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2021-06-07T04:28:22Z,2021-06-07T04:47:52Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-62a8-0e106762d6a3,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2021-06-07T04:47:52Z,2021-06-07T05:01:24Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-62a8-0e106762d6a3,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2021-06-07T05:01:24Z,2021-06-07T05:23:23Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-62a8-0e106762d6a3,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2021-06-07T05:23:23Z,2021-06-07T05:37:31Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-62a8-0e106762d6a3,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2021-06-07T05:37:31Z,2021-06-07T06:01:04Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-62a8-0e106762d6a3,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2021-06-07T06:01:04Z,2021-06-07T06:06:04Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-62a8-0e106762d6a3,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,66383009,Gingivitis (disorder)
+2021-06-21T03:54:30Z,2021-06-21T04:38:33Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-4265-615d30797f8a,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2021-06-21T04:38:33Z,2021-06-21T04:59:01Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-4265-615d30797f8a,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2021-06-21T04:59:01Z,2021-06-21T05:38:05Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-4265-615d30797f8a,SNOMED-CT,866148006,Screening for domestic abuse (procedure),431.40,,
+2021-06-21T05:38:05Z,2021-06-21T05:50:20Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-4265-615d30797f8a,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2021-06-21T05:50:20Z,2021-06-21T06:19:40Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-4265-615d30797f8a,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2021-06-28T03:54:30Z,2021-06-28T04:25:23Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-b779-bf15da1ac728,CDT,D0601,caries risk assessment and documentation  with a finding of low risk,0.00,,
+2021-07-12T03:54:30Z,2021-07-12T04:39:59Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-eeeb-42681176d47c,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2021-07-12T04:39:59Z,2021-07-12T04:51:26Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-eeeb-42681176d47c,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2021-07-12T04:51:26Z,2021-07-12T05:18:32Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-eeeb-42681176d47c,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2021-07-12T05:18:32Z,2021-07-12T05:33:51Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-eeeb-42681176d47c,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2021-07-26T03:54:30Z,2021-07-26T04:09:30Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-6ee6-560176b247cd,SNOMED-CT,430193006,Medication reconciliation (procedure),236.68,,
+2021-07-26T03:54:30Z,2021-07-26T04:49:40Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-6ee6-560176b247cd,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2021-07-26T04:49:40Z,2021-07-26T05:12:08Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-6ee6-560176b247cd,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2021-07-26T05:12:08Z,2021-07-26T05:22:11Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-6ee6-560176b247cd,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2021-07-26T05:22:11Z,2021-07-26T05:44:39Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-6ee6-560176b247cd,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2021-07-26T05:44:39Z,2021-07-26T05:59:35Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-6ee6-560176b247cd,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2021-07-26T05:59:35Z,2021-07-26T06:26:47Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-6ee6-560176b247cd,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2021-08-02T03:54:30Z,2021-08-02T04:13:49Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-a55d-cb7ab8701b61,CDT,D7210,extraction  erupted tooth requiring removal of bone and/or sectioning of tooth  and including elevation of mucoperiosteal flap if indicated,43.05,,
+2022-11-21T23:54:30Z,2022-11-22T00:09:30Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-b564-33778a299988,SNOMED-CT,117015009,Throat culture (procedure),1608.43,195662009,Acute viral pharyngitis (disorder)
+2023-02-13T03:54:30Z,2023-02-13T04:09:30Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-a84e-0e47b4ae78bd,SNOMED-CT,430193006,Medication reconciliation (procedure),862.80,,
+2023-02-13T03:54:30Z,2023-02-13T04:43:32Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-a84e-0e47b4ae78bd,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2023-02-13T04:43:32Z,2023-02-13T05:06:48Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-a84e-0e47b4ae78bd,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2023-02-13T05:06:48Z,2023-02-13T05:18:50Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-a84e-0e47b4ae78bd,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2023-02-13T05:18:50Z,2023-02-13T05:47:49Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-a84e-0e47b4ae78bd,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2023-02-13T05:47:49Z,2023-02-13T06:01:15Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-a84e-0e47b4ae78bd,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2023-02-13T06:01:15Z,2023-02-13T06:28:21Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-a84e-0e47b4ae78bd,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2023-02-13T06:28:21Z,2023-02-13T06:36:46Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-a84e-0e47b4ae78bd,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2023-02-20T03:54:30Z,2023-02-20T04:24:30Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-2f5c-3a578d0fb473,SNOMED-CT,14768001,Peripheral blood smear interpretation (procedure),431.40,,
+2023-02-20T04:24:30Z,2023-02-20T04:37:44Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-2f5c-3a578d0fb473,SNOMED-CT,415300000,Review of systems (procedure),69.02,,
+2023-02-20T04:37:44Z,2023-02-20T04:46:09Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-2f5c-3a578d0fb473,SNOMED-CT,430193006,Medication reconciliation (procedure),215.70,,
+2023-02-20T04:46:09Z,2023-02-20T05:03:26Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-2f5c-3a578d0fb473,SNOMED-CT,162676008,Brief general examination (procedure),43.14,,
+2023-03-06T03:54:30Z,2023-03-06T04:16:37Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-92d4-ae7bae347784,CDT,D0140,limited oral evaluation - problem focused,5.42,,
+2023-03-06T04:16:37Z,2023-03-06T04:46:35Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-92d4-ae7bae347784,CDT,D4910,periodontal maintenance,5.44,,
+2026-02-16T03:54:30Z,2026-02-16T04:53:30Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-0af4-8af2002c6a3b,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2026-02-16T04:53:30Z,2026-02-16T05:05:31Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-0af4-8af2002c6a3b,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2026-02-16T05:05:31Z,2026-02-16T05:32:12Z,b49ac07a-ef72-1123-88ff-240ff7e05b4f,b49ac07a-ef72-1123-0af4-8af2002c6a3b,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2016-12-29T02:42:32Z,2016-12-29T03:35:52Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-c9ef-0942c367465a,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2016-12-29T03:35:52Z,2016-12-29T03:46:38Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-c9ef-0942c367465a,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2016-12-29T03:46:38Z,2016-12-29T04:15:49Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-c9ef-0942c367465a,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2018-01-04T02:42:32Z,2018-01-04T02:57:32Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-0d1d-dc98b70bce42,SNOMED-CT,430193006,Medication reconciliation (procedure),215.70,,
+2018-01-04T02:42:32Z,2018-01-04T03:39:35Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-0d1d-dc98b70bce42,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2018-01-04T03:39:35Z,2018-01-04T04:04:21Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-0d1d-dc98b70bce42,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2018-01-04T04:04:21Z,2018-01-04T04:40:40Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-0d1d-dc98b70bce42,SNOMED-CT,866148006,Screening for domestic abuse (procedure),431.40,,
+2018-01-04T04:40:40Z,2018-01-04T04:51:52Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-0d1d-dc98b70bce42,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2018-01-04T04:51:52Z,2018-01-04T05:14:35Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-0d1d-dc98b70bce42,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2018-01-04T05:14:35Z,2018-01-04T05:28:03Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-0d1d-dc98b70bce42,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2018-01-04T05:28:03Z,2018-01-04T05:55:57Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-0d1d-dc98b70bce42,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2018-01-04T05:55:57Z,2018-01-04T06:01:28Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-0d1d-dc98b70bce42,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2018-01-18T02:42:32Z,2018-01-18T03:14:33Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-34f6-2454120ad921,CDT,D7286,incisional biopsy of oral tissue-soft,37.87,,
+2018-01-18T03:14:33Z,2018-01-18T04:04:13Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-34f6-2454120ad921,CDT,D7310,alveoloplasty in conjunction with extractions - four or more teeth or tooth spaces  per quadrant,67.88,,
+2018-01-18T04:04:13Z,2018-01-18T04:25:57Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-34f6-2454120ad921,CDT,D9230,inhalation of nitrous oxide/analgesia  anxiolysis,4.09,,
+2018-10-31T00:42:32Z,2018-10-31T00:57:32Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-a12b-ccaddbc7bf00,SNOMED-CT,117015009,Throat culture (procedure),862.80,195662009,Acute viral pharyngitis (disorder)
+2019-01-10T02:42:32Z,2019-01-10T03:26:35Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-757e-f12821d7f0e8,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2019-01-10T03:26:35Z,2019-01-10T03:45:46Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-757e-f12821d7f0e8,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2019-01-10T03:45:46Z,2019-01-10T04:00:24Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-757e-f12821d7f0e8,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2019-01-10T04:00:24Z,2019-01-10T04:25:20Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-757e-f12821d7f0e8,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2019-01-10T04:25:20Z,2019-01-10T04:30:20Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-757e-f12821d7f0e8,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2019-01-24T02:42:32Z,2019-01-24T03:10:11Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-9276-0aee07da5583,CDT,D0603,caries risk assessment and documentation  with a finding of high risk,0.05,,
+2020-01-16T02:42:32Z,2020-01-16T03:19:59Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-7156-673998b06cec,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2020-01-16T03:19:59Z,2020-01-16T03:41:51Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-7156-673998b06cec,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2020-01-16T03:41:51Z,2020-01-16T03:51:55Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-7156-673998b06cec,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2020-01-16T03:51:55Z,2020-01-16T04:19:25Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-7156-673998b06cec,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2020-01-16T04:19:25Z,2020-01-16T04:26:40Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-7156-673998b06cec,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,66383009,Gingivitis (disorder)
+2020-01-30T02:42:32Z,2020-01-30T03:26:30Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-bf00-d99371217438,CDT,D0601,caries risk assessment and documentation  with a finding of low risk,0.20,,
+2021-01-21T02:42:32Z,2021-01-21T03:29:53Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-5f8b-f0c9ae40fc2e,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2021-01-21T03:29:53Z,2021-01-21T03:41:18Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-5f8b-f0c9ae40fc2e,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2021-01-21T03:41:18Z,2021-01-21T04:04:43Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-5f8b-f0c9ae40fc2e,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2021-01-21T04:04:43Z,2021-01-21T04:14:52Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-5f8b-f0c9ae40fc2e,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2021-01-21T04:14:52Z,2021-01-21T04:39:31Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-5f8b-f0c9ae40fc2e,SNOMED-CT,763302001,Assessment using Alcohol Use Disorders Identification Test - Consumption (procedure),431.40,,
+2022-01-27T02:42:32Z,2022-01-27T02:57:32Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-b3f7-8ecc3f8bf3e0,SNOMED-CT,430193006,Medication reconciliation (procedure),404.26,,
+2022-01-27T02:42:32Z,2022-01-27T03:33:16Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-b3f7-8ecc3f8bf3e0,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2022-01-27T03:33:16Z,2022-01-27T03:43:25Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-b3f7-8ecc3f8bf3e0,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2022-01-27T03:43:25Z,2022-01-27T04:05:39Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-b3f7-8ecc3f8bf3e0,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2022-01-27T04:05:39Z,2022-01-27T04:17:43Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-b3f7-8ecc3f8bf3e0,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2022-01-27T04:17:43Z,2022-01-27T04:43:35Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-b3f7-8ecc3f8bf3e0,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2023-02-02T02:42:32Z,2023-02-02T02:57:32Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-9851-45988229b632,SNOMED-CT,430193006,Medication reconciliation (procedure),862.80,,
+2023-02-02T02:42:32Z,2023-02-02T03:31:52Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-9851-45988229b632,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2023-02-02T03:31:52Z,2023-02-02T03:46:47Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-9851-45988229b632,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2023-02-02T03:46:47Z,2023-02-02T04:11:12Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-9851-45988229b632,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2023-02-02T04:11:12Z,2023-02-02T04:25:43Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-9851-45988229b632,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2023-02-02T04:25:43Z,2023-02-02T04:50:04Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-9851-45988229b632,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2023-02-02T04:50:04Z,2023-02-02T04:59:17Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-9851-45988229b632,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,,
+2023-02-16T02:42:32Z,2023-02-16T03:03:34Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-e1ff-0515635eb9c3,CDT,D1704,Moderna Covid-19 vaccine administration - second dose,0.07,,
+2024-02-08T02:42:32Z,2024-02-08T03:31:50Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-5c16-73bff03d52a7,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2024-02-08T03:31:50Z,2024-02-08T03:46:57Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-5c16-73bff03d52a7,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2024-02-08T03:46:57Z,2024-02-08T04:16:30Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-5c16-73bff03d52a7,SNOMED-CT,866148006,Screening for domestic abuse (procedure),431.40,,
+2024-02-08T04:16:30Z,2024-02-08T04:28:26Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-5c16-73bff03d52a7,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2024-02-08T04:28:26Z,2024-02-08T04:53:19Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-5c16-73bff03d52a7,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2024-02-08T04:53:19Z,2024-02-08T05:08:12Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-5c16-73bff03d52a7,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2024-02-08T05:08:12Z,2024-02-08T05:28:33Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-5c16-73bff03d52a7,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2024-02-08T05:28:33Z,2024-02-08T05:42:26Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-5c16-73bff03d52a7,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,66383009,Gingivitis (disorder)
+2024-02-22T02:42:32Z,2024-02-22T03:12:34Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-9248-ed3f4d95785d,CDT,D6740,retainer crown - porcelain/ceramic,8.05,,
+2024-02-22T03:12:34Z,2024-02-22T03:53:37Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-9248-ed3f4d95785d,CDT,D6750,retainer crown - porcelain fused to high noble metal,1.66,,
+2024-02-22T03:53:37Z,2024-02-22T04:20:50Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-9248-ed3f4d95785d,CDT,D6245,pontic - porcelain/ceramic,58.54,,
+2025-02-13T02:42:32Z,2025-02-13T02:57:32Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-d0cc-66649a962903,SNOMED-CT,430193006,Medication reconciliation (procedure),313.66,,
+2025-02-13T02:42:32Z,2025-02-13T03:12:46Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-d0cc-66649a962903,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2025-02-13T03:12:46Z,2025-02-13T03:30:33Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-d0cc-66649a962903,SNOMED-CT,710841007,Assessment of anxiety (procedure),431.40,,
+2025-02-13T03:30:33Z,2025-02-13T03:45:24Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-d0cc-66649a962903,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2025-02-13T03:45:24Z,2025-02-13T04:12:32Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-d0cc-66649a962903,SNOMED-CT,713106006,Screening for drug abuse (procedure),431.40,,
+2025-02-13T04:12:32Z,2025-02-13T04:20:25Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-d0cc-66649a962903,SNOMED-CT,103697008,Patient referral for dental care (procedure),431.40,66383009,Gingivitis (disorder)
+2025-09-18T02:42:32Z,2025-09-18T03:20:28Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-66fa-5ce9ffb22f8a,SNOMED-CT,73761001,Colonoscopy (procedure),5052.90,,
+2026-02-19T02:42:32Z,2026-02-19T03:37:31Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-10f1-426359a898ec,SNOMED-CT,710824005,Assessment of health and social care needs (procedure),431.40,,
+2026-02-19T03:37:31Z,2026-02-19T03:51:01Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-10f1-426359a898ec,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2026-02-19T03:51:01Z,2026-02-19T04:19:07Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-10f1-426359a898ec,SNOMED-CT,171207006,Depression screening (procedure),431.40,,
+2026-02-19T04:19:07Z,2026-02-19T04:32:14Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-10f1-426359a898ec,SNOMED-CT,428211000124100,Assessment of substance use (procedure),431.40,,
+2026-02-19T04:32:14Z,2026-02-19T05:00:10Z,b6c6ca4f-4821-29fc-a2cd-dd09cf66bfa5,b6c6ca4f-4821-29fc-10f1-426359a898ec,SNOMED-CT,763302001,Assessment using Alcohol Use Disorders Identification Test - Consumption (procedure),431.40,,

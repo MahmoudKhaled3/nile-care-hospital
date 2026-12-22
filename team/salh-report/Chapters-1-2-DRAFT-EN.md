@@ -49,14 +49,14 @@ The project addresses this by:
 
 ### 1.5 Data Used for Testing
 
-All clinical data used for testing is synthetic or public. The current project dataset package is documented under **Mahmoud Khaled** in the [dataset manifest](../mahmoud-data/data-manifest.md). The source folder and its file-level manifest are available in [Google Drive](https://drive.google.com/drive/folders/1ph-r5UQI6AcjxtiWX7ONa8EcFJGpLInh).
+All clinical data used for testing is synthetic or public. The current project dataset package is maintained under **Mahmoud Khaled** in the [project data README](../data/README.md) and [data manifest](../data/data-manifest.md). The source handoff folder is [available on Google Drive](https://drive.google.com/drive/folders/1ph-r5UQI6AcjxtiWX7ONa8EcFJGpLInh).
 
-| Dataset | Contents | Version / seed | Licence and provenance |
+| Dataset | Contents | Version / source | Licence and provenance |
 |---|---|---|---|
-| Synthetic EMR records | 10 synthetic patients; 320 encounters; 4,103 observations; 263 conditions; 704 procedures; 89 medications across 18 CSV tables. | Synthea v4.0.0; seed 20261212. | Apache-2.0. Synthea's default population is US-based and does not represent the population of Egypt (MITRE, *Synthea Synthetic Data Overview*). |
-| CT images | 58 CT images from two TCIA LungCT-Diagnosis series: subject R_172 (24 images) and subject R_157 (34 images). | TCIA LungCT-Diagnosis; DOI 10.7937/K9/TCIA.2015.A6V7JIWX. | CC BY 3.0. These are TCIA's images, de-identified by TCIA and not by us. They belong to no Synthea patient. |
+| Synthetic EMR records | 10 synthetic patients; 320 encounters; 4,103 observations; 263 conditions; 704 procedures; 89 medications; 151 immunisations across 18 CSV tables. | Synthea v4.0.0; seed 20261212; generated 2026-12-12 with Eclipse Temurin JDK 17.0.21.1+2. | Apache-2.0. Synthea uses US Census demographics; its default population is US-based and is not representative of Egypt. |
+| TCIA CT images | 58 CT images from two LungCT-Diagnosis series: subject R_172 (24 images) and subject R_157 (34 images). | The Cancer Imaging Archive (TCIA); DOI 10.7937/K9/TCIA.2015.A6V7JIWX. | CC BY 3.0. The images were de-identified by TCIA before publication, not by this project. The images belong to no Synthea patient and must not be joined to one. |
 
-The Synthea records and TCIA images are separate datasets. Synthea produces EMR records only; it does not produce DICOM images. The TCIA images must not be described as Synthea output or assigned to any Synthea patient. **Observed import counts** for `emr01` and `pacs01` are **MISSING** until verified from the target systems' import logs; the package totals above are not observed import results.
+The Synthea records and TCIA images are separate datasets. Synthea produces EMR records only; it does not produce DICOM images. Synthea's `imaging_studies.csv` contains metadata about Synthea imaging orders, not DICOM images, and is not a substitute for the TCIA images. **Observed import counts** for `emr01` and `pacs01` are **MISSING**: Gate 3 has not run, so the package totals above are not observed import results.
 
 ---
 
@@ -116,7 +116,7 @@ Based on a secondary summary of the law (Andersen, *Law No. 151 of 2020*, Englis
 ### 2.6 Data Licensing and Attribution
 
 - **Synthea:** Apache-2.0. The project dataset uses Synthea v4.0.0 with seed 20261212.
-- **LungCT-Diagnosis (TCIA):** CC BY 3.0. DOI: https://doi.org/10.7937/K9/TCIA.2015.A6V7JIWX. These are TCIA's images, de-identified by TCIA and not by us. They belong to no Synthea patient.
+- **LungCT-Diagnosis (TCIA):** CC BY 3.0. DOI: https://doi.org/10.7937/K9/TCIA.2015.A6V7JIWX. The images were de-identified by TCIA before publication, not by this project. The images belong to no Synthea patient and must not be joined to one.
 
 ---
 

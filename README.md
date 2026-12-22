@@ -13,6 +13,7 @@ This repository contains the reviewed design, runbooks, report text, and team in
 
 - `report/` - design package, runbooks, policies, and report text.
 - `team/` - ownership, handoff, integration, and final assembly plan.
+- [`team/data/`](team/data/README.md) - Mahmoud Khaled's Synthea dataset, provenance, hashes and import scripts; DICOM bytes remain outside Git.
 - [`team/STATUS.md`](team/STATUS.md) - current work-package status for supervision.
 - [`team/09-GITHUB-WORKFLOW.md`](team/09-GITHUB-WORKFLOW.md) - the exact branch, PR, review, and evidence workflow.
 - [`team/EVIDENCE-INDEX.md`](team/EVIDENCE-INDEX.md) - sanitised evidence map and controlled-evidence rules.
